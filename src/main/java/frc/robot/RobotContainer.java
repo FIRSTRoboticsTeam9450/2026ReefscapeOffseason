@@ -6,8 +6,8 @@ package frc.robot;
 
 import frc.robot.Constants.RobotConstants;
 import frc.robot.commands.ResetIMU;
-import frc.robot.subsystems.swerve.CommandSwerveDrivetrain;
-import frc.robot.subsystems.swerve.TunerConstants;
+import frc.robot.generated.TunerConstants;
+import frc.robot.subsystems.CommandSwerveDrivetrain;
 import frc.robot.util.BezierCurve;
 import frc.robot.util.Telemetry;
 
