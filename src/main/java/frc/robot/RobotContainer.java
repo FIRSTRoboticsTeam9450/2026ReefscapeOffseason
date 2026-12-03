@@ -4,7 +4,7 @@
 
 package frc.robot;
 
-import frc.robot.Constants.RobotConstants;
+import frc.robot.RobotConstants;
 import frc.robot.commands.ResetIMU;
 import frc.robot.generated.TunerConstants;
 import frc.robot.subsystems.CommandSwerveDrivetrain;
