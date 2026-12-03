@@ -1,0 +1,33 @@
+Intake
+    Storing
+    Intaking
+
+Funnel
+    Not running
+    Running
+
+Elevator
+    Storing
+    L1
+    L2
+    L3
+    L4
+    Algae level
+
+Arm
+    Storing
+    Coral intake
+    Algae intake
+    Extended
+
+
+Coordination
+    Storing
+    Intaking coral
+    Intaking algae
+    Holding coral/algae
+    L1 level
+    L2 level
+    L3 level
+    L4 level
+    Algae level

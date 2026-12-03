@@ -8,6 +8,7 @@ import frc.robot.Constants.RobotConstants;
 import frc.robot.commands.ResetIMU;
 import frc.robot.generated.TunerConstants;
 import frc.robot.subsystems.CommandSwerveDrivetrain;
+import frc.robot.subsystems.ElevatorSubsystem;
 import frc.robot.util.BezierCurve;
 import frc.robot.util.Telemetry;
 
@@ -37,6 +38,7 @@ import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine.Direction;
 public class RobotContainer {
   // The robot's subsystems and commands are defined here...
   public static final CommandSwerveDrivetrain drivetrain = TunerConstants.createDrivetrain();
+  public static final ElevatorSubsystem elevator = ElevatorSubsystem.getInstance();
 
   // Replace with CommandPS4Controller or CommandJoystick if needed
   public static final CommandXboxController DRIVER = new CommandXboxController(RobotConstants.DRIVER_CONTROLLER_PORT);

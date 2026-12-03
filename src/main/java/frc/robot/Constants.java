@@ -29,4 +29,37 @@ public final class Constants {
     public static final int DRIVER_CONTROLLER_PORT = 0;
     public static final int OPERATOR_CONTROLLER_PORT = 1;
   }
+
+  public static final class IntakeConstants {
+    public static final class DeviceIDs {
+    }
+    public static final class Positions {
+    }
+  }
+  public static final class FunnelConstants {
+    public static final class DeviceIDs {
+    }
+    public static final class Positions {
+    }
+  }
+  public static final class ElevatorConstants {
+    public static final class DeviceIDs {
+      public static final int motorFront = 25;
+      public static final int motorBack = 26;
+    }
+    public static final class Positions {
+      public static final int posStore = -1; // TODO
+      public static final int posL1 = -1; // TODO
+      public static final int posL2 = -1; // TODO
+      public static final int posL3 = -1; // TODO
+      public static final int posL4 = -1; // TODO
+      public static final int posAlgae = -1; // TODO
+    }
+  }
+  public static final class ArmConstants {
+    public static final class DeviceIDs {
+    }
+    public static final class Positions {
+    }
+  }
 }
