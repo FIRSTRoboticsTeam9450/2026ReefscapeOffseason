@@ -69,6 +69,10 @@ public final class Constants {
       public static final int encoderArm = 31;
     }
     public static final class Positions {
+      public static final double posStore = 0.0; // TODO
+      public static final double posCoralIntake = 0.0; // TODO
+      public static final double posAlgaeIntake = 0.0; // TODO
+      public static final double posExtend = 0.0; // TODO
     }
     public static final class Encoders {
       public static final double encoderArmDiscontinuityPoint = 0.5; // TODO

@@ -9,6 +9,7 @@ import frc.robot.commands.ResetIMU;
 import frc.robot.generated.TunerConstants;
 import frc.robot.subsystems.ArmSubsystem;
 import frc.robot.subsystems.CommandSwerveDrivetrain;
+import frc.robot.subsystems.CoordinationSubsystem;
 import frc.robot.subsystems.ElevatorSubsystem;
 import frc.robot.util.BezierCurve;
 import frc.robot.util.Telemetry;
@@ -41,6 +42,7 @@ public class RobotContainer {
   public static final CommandSwerveDrivetrain subDrivetrain = TunerConstants.createDrivetrain();
   public static final ElevatorSubsystem subElevator = ElevatorSubsystem.getInstance();
   public static final ArmSubsystem subArm = ArmSubsystem.getInstance();
+  public static final CoordinationSubsystem subCoord = CoordinationSubsystem.getInstance();
 
   // Replace with CommandPS4Controller or CommandJoystick if needed
   public static final CommandXboxController DRIVER = new CommandXboxController(RobotConstants.DRIVER_CONTROLLER_PORT);
