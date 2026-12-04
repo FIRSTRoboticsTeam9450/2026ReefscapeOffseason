@@ -35,11 +35,15 @@ public final class Constants {
     }
     public static final class Positions {
     }
+    public static final class Encoders {
+    }
   }
   public static final class FunnelConstants {
     public static final class DeviceIDs {
     }
     public static final class Positions {
+    }
+    public static final class Encoders {
     }
   }
   public static final class ElevatorConstants {
@@ -48,18 +52,27 @@ public final class Constants {
       public static final int motorBack = 26;
     }
     public static final class Positions {
-      public static final int posStore = -1; // TODO
-      public static final int posL1 = -1; // TODO
-      public static final int posL2 = -1; // TODO
-      public static final int posL3 = -1; // TODO
-      public static final int posL4 = -1; // TODO
-      public static final int posAlgae = -1; // TODO
+      public static final double posStore = 0.0; // TODO
+      public static final double posL1 = 0.0; // TODO
+      public static final double posL2 = 0.0; // TODO
+      public static final double posL3 = 0.0; // TODO
+      public static final double posL4 = 0.0; // TODO
+      public static final double posAlgae = 0.0; // TODO
+    }
+    public static final class Encoders {
     }
   }
   public static final class ArmConstants {
     public static final class DeviceIDs {
+      public static final int motorArm = 30;
+      public static final int motorEnd = 32;
+      public static final int encoderArm = 31;
     }
     public static final class Positions {
+    }
+    public static final class Encoders {
+      public static final double encoderArmDiscontinuityPoint = 0.5; // TODO
+      public static final double encoderArmMagnetOffset = 0.0; // TODO
     }
   }
 }

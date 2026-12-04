@@ -7,6 +7,7 @@ package frc.robot;
 import frc.robot.Constants.RobotConstants;
 import frc.robot.commands.ResetIMU;
 import frc.robot.generated.TunerConstants;
+import frc.robot.subsystems.ArmSubsystem;
 import frc.robot.subsystems.CommandSwerveDrivetrain;
 import frc.robot.subsystems.ElevatorSubsystem;
 import frc.robot.util.BezierCurve;
@@ -37,8 +38,9 @@ import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine.Direction;
  */
 public class RobotContainer {
   // The robot's subsystems and commands are defined here...
-  public static final CommandSwerveDrivetrain drivetrain = TunerConstants.createDrivetrain();
-  public static final ElevatorSubsystem elevator = ElevatorSubsystem.getInstance();
+  public static final CommandSwerveDrivetrain subDrivetrain = TunerConstants.createDrivetrain();
+  public static final ElevatorSubsystem subElevator = ElevatorSubsystem.getInstance();
+  public static final ArmSubsystem subArm = ArmSubsystem.getInstance();
 
   // Replace with CommandPS4Controller or CommandJoystick if needed
   public static final CommandXboxController DRIVER = new CommandXboxController(RobotConstants.DRIVER_CONTROLLER_PORT);
@@ -94,8 +96,8 @@ public class RobotContainer {
   private void configureBindings() {
     /* ========== SWERVE KEYBINDS ========== */
     // Drive
-    drivetrain.setDefaultCommand(
-      drivetrain.applyRequest(() -> {
+    subDrivetrain.setDefaultCommand(
+      subDrivetrain.applyRequest(() -> {
         // double driveX = driveXAccelLimiter.calculate(-driveBezier.getOutput(DRIVER.getLeftY())  * maxSpeed);
         // double driveY = driveYAccelLimiter.calculate(-driveBezier.getOutput(DRIVER.getLeftX())  * maxSpeed);
         double driveX = DRIVER.getLeftY();
@@ -140,11 +142,11 @@ public class RobotContainer {
     // Idle
     final var idle = new SwerveRequest.Idle();
     RobotModeTriggers.disabled().whileTrue(
-      drivetrain.applyRequest(() -> idle).ignoringDisable(true)
+      subDrivetrain.applyRequest(() -> idle).ignoringDisable(true)
     );
     
     // Log
-    drivetrain.registerTelemetry(logger::telemeterize);
+    subDrivetrain.registerTelemetry(logger::telemeterize);
     
 
     /* ========== DRIVER KEYBINDS ========== */
@@ -152,7 +154,7 @@ public class RobotContainer {
 
     // No SysID
     if (!enableSysIdKeybinds) {
-        DRIVER.y().onTrue(new ResetIMU(drivetrain));
+        DRIVER.y().onTrue(new ResetIMU(subDrivetrain));
     }
     
     
@@ -168,10 +170,10 @@ public class RobotContainer {
     /* ========== TESTING KEYBINDS ========== */
     // SysID
     if (enableSysIdKeybinds) {
-      DRIVER.back().and(DRIVER.y()).whileTrue(drivetrain.sysIdDynamic(Direction.kForward));
-      DRIVER.back().and(DRIVER.x()).whileTrue(drivetrain.sysIdDynamic(Direction.kReverse));
-      DRIVER.start().and(DRIVER.y()).whileTrue(drivetrain.sysIdQuasistatic(Direction.kForward));
-      DRIVER.start().and(DRIVER.x()).whileTrue(drivetrain.sysIdQuasistatic(Direction.kReverse));
+      DRIVER.back().and(DRIVER.y()).whileTrue(subDrivetrain.sysIdDynamic(Direction.kForward));
+      DRIVER.back().and(DRIVER.x()).whileTrue(subDrivetrain.sysIdDynamic(Direction.kReverse));
+      DRIVER.start().and(DRIVER.y()).whileTrue(subDrivetrain.sysIdQuasistatic(Direction.kForward));
+      DRIVER.start().and(DRIVER.x()).whileTrue(subDrivetrain.sysIdQuasistatic(Direction.kReverse));
     }
   }
   private void configureNamedCommands() {
