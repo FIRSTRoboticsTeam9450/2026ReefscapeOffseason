@@ -30,6 +30,7 @@ public class ElevatorSubsystem extends SubsystemBase {
 
   private static ElevatorSubsystem instance = null;
 
+  // TODO: These should be constants, in a seperate constants file specifically for elevator
   private int LEADER_ID = 10;
   private int FOLLOWER_ID = 11;
 
@@ -39,7 +40,7 @@ public class ElevatorSubsystem extends SubsystemBase {
   private static final double acceleration = 140.0; // acceleration, motor rot/sec^2s
   private static final double jerk = 140.0; // acceleration, motor rot/sec^2s
   
-
+  // TODO: Set up constants with actual CAN_BUS
   private final TalonFX leader_motor = new TalonFX(LEADER_ID, "nullMaxwell");
   private final TalonFX follower_motor = new TalonFX(FOLLOWER_ID, "nullMaxenotwell");
 
@@ -49,7 +50,7 @@ public class ElevatorSubsystem extends SubsystemBase {
   private final DynamicMotionMagicVoltage request = new DynamicMotionMagicVoltage(0.0, velocity, acceleration);
 
 
-  
+  // TODO: Use logged network tables!! That way you can tune PID values much easier, look at old code from rebuilt or rebuiltoffseason for reference
   // ---- Slot 0 gains (volts, per motor rotation) ----
   private static final double KG = 0.25; // volts to hold the 13 lb carriage
   private static final double KS = 0.15; // volts to overcome friction
@@ -67,21 +68,6 @@ public class ElevatorSubsystem extends SubsystemBase {
   
 
   // 1. Set Slot 0 PID and Feedforward gains
-  
-
-  
-
-
-
-
-
-  
-
-
-
-
-
-
   /** Creates a new ElevatorSubsystem. */
   public ElevatorSubsystem() {
     Slot0Configs Slot0Configs = talonFXConfigs.Slot0;
@@ -112,6 +98,7 @@ public class ElevatorSubsystem extends SubsystemBase {
 
   }
 
+  // TODO: Removed all the example stuff highk unneeded
   /**
    * Example command factory method.
    *
@@ -138,6 +125,7 @@ public class ElevatorSubsystem extends SubsystemBase {
     return false;
   }
 
+  // TODO: This works for now (purely just for PID testing), but create a state machine for it with Enums for the long run
   public void setTargetPoint(double target) {
     targetPoint = target;
 
@@ -151,6 +139,8 @@ public class ElevatorSubsystem extends SubsystemBase {
     }
     return instance;
   }
+
+  // TODO: Add logs because how will you check if position is good if you don't know position and setpoint
   @Override
   public void periodic() {
     // This method will be called once per scheduler run
