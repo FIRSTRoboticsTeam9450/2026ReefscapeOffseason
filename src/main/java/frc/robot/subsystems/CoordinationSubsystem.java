@@ -7,16 +7,16 @@ package frc.robot.subsystems;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
 public class CoordinationSubsystem extends SubsystemBase { // TODO
-  private CoordinationSubsystem() {
-  }
+    private CoordinationSubsystem() {
+    }
 
-  @Override
-  public void periodic() {
-  }
+    @Override
+    public void periodic() {
+    }
 
-  private static CoordinationSubsystem INSTANCE;
-  public static CoordinationSubsystem getInstance() {
-    if (INSTANCE == null) INSTANCE = new CoordinationSubsystem();
-    return INSTANCE;
-  }
+    private static CoordinationSubsystem INSTANCE;
+    public static CoordinationSubsystem getInstance() {
+        if (INSTANCE == null) INSTANCE = new CoordinationSubsystem();
+        return INSTANCE;
+    }
 }

@@ -1,4 +1,4 @@
-// TODO: Re-generate
+// TODO: Re-generate (And modify slightly (Logs, etc.)?)
 package frc.robot.generated;
 
 import static edu.wpi.first.units.Units.*;

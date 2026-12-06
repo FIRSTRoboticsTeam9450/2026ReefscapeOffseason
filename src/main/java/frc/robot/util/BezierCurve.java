@@ -3,6 +3,7 @@ package frc.robot.util;
 import com.ctre.phoenix6.Utils;
 import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
+import frc.robot.Constants.RobotConstants;
 
 /**
  * BezierCurve gets and manages joystick response curves using cubic Bezier interpolation.
@@ -21,7 +22,7 @@ public class BezierCurve {
     // Dashboard identifiers and state
     private final String identifier;
     private double joystick = -1;
-    private final String base = "2026Reefscape/DriveCurve/";
+    private final String base = RobotConstants.ROOT_LOG_NAME + "/DriveCurve/";
 
     // SmartDashboard keys
     private final String string_x1, string_y1, string_x2, string_y2;

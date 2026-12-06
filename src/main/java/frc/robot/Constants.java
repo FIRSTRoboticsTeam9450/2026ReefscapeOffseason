@@ -15,68 +15,76 @@ import com.ctre.phoenix6.CANBus;
  * constants are needed, to reduce verbosity.
  */
 public final class Constants {
-  public static final class RobotConstants {
-    public static final String DRIVEBASE_CANBUS_NAME = "Drivebase";
-    public static final String MAIN_SYSTEMS_CANBUS_NAME = "UpperCAN";
-    public static final String RIO_BUS_NAME = "rio";
+    public static final class RobotConstants {
+        public static final String DRIVEBASE_CANBUS_NAME = "Drivebase";
+        public static final String MAIN_SYSTEMS_CANBUS_NAME = "UpperCAN";
+        public static final String RIO_BUS_NAME = "rio";
 
-    public static final CANBus DRIVEBASE_CANBUS = new CANBus(DRIVEBASE_CANBUS_NAME);
-    public static final CANBus MAIN_SYSTEMS_CANBUS = new CANBus(MAIN_SYSTEMS_CANBUS_NAME);
-    public static final CANBus RIO_BUS = new CANBus(RIO_BUS_NAME);
+        public static final CANBus DRIVEBASE_CANBUS = new CANBus(DRIVEBASE_CANBUS_NAME);
+        public static final CANBus MAIN_SYSTEMS_CANBUS = new CANBus(MAIN_SYSTEMS_CANBUS_NAME);
+        public static final CANBus RIO_BUS = new CANBus(RIO_BUS_NAME);
 
-    public static final boolean ENABLE_FOC = true;
+        public static final int DRIVER_CONTROLLER_PORT = 0;
+        public static final int OPERATOR_CONTROLLER_PORT = 1;
 
-    public static final int DRIVER_CONTROLLER_PORT = 0;
-    public static final int OPERATOR_CONTROLLER_PORT = 1;
-  }
+        public static final boolean ENABLE_FOC = true;
 
-  public static final class IntakeConstants {
-    public static final class DeviceIDs {
+        public static final String ROOT_LOG_NAME = "2026Reefscape";
+        public static final String TUNE_LOG_NAME = "Tuning";
     }
-    public static final class Positions {
+
+    public static final class IntakeConstants {
+        public static final class DeviceIDs {
+        }
+        public static final class Encoders {
+        }
+        public static final class Controls {
+        }
     }
-    public static final class Encoders {
+    public static final class FunnelConstants {
+        public static final class DeviceIDs {
+        }
+        public static final class Encoders {
+        }
+        public static final class Controls {
+        }
     }
-  }
-  public static final class FunnelConstants {
-    public static final class DeviceIDs {
+    public static final class ElevatorConstants {
+        public static final class DeviceIDs {
+            public static final int motorFront = 25;
+            public static final int motorBack = 26;
+        }
+        public static final class Encoders {
+        }
+        public static final class Controls {
+            public static final double posStore = 0.0; // TODO
+            public static final double posL1 = 0.0; // TODO
+            public static final double posL2 = 0.0; // TODO
+            public static final double posL3 = 0.0; // TODO
+            public static final double posL4 = 0.0; // TODO
+            public static final double posAlgae = 0.0; // TODO
+        }
     }
-    public static final class Positions {
+    public static final class ArmConstants {
+        public static final class DeviceIDs {
+            public static final int motorArm = 30;
+            public static final int motorEnd = 32;
+            public static final int encoderArm = 31;
+        }
+        public static final class Encoders {
+            public static final double encoderArmDiscontinuityPoint = 0.5; // TODO
+            public static final double encoderArmMagnetOffset = 0.0; // TODO
+        }
+        public static final class Controls {
+            public static final double posStore = 0.0; // TODO
+            public static final double posCoralIntake = 0.0; // TODO
+            public static final double posAlgaeIntake = 0.0; // TODO
+            public static final double posExtend = 0.0; // TODO
+
+            public static final double voltsStore = 0.0; // TODO
+            public static final double voltsCoralIntake = 0.0; // TODO
+            public static final double voltsAlgaeIntake = 0.0; // TODO
+            public static final double voltsExtend = 0.0; // TODO
+        }
     }
-    public static final class Encoders {
-    }
-  }
-  public static final class ElevatorConstants {
-    public static final class DeviceIDs {
-      public static final int motorFront = 25;
-      public static final int motorBack = 26;
-    }
-    public static final class Positions {
-      public static final double posStore = 0.0; // TODO
-      public static final double posL1 = 0.0; // TODO
-      public static final double posL2 = 0.0; // TODO
-      public static final double posL3 = 0.0; // TODO
-      public static final double posL4 = 0.0; // TODO
-      public static final double posAlgae = 0.0; // TODO
-    }
-    public static final class Encoders {
-    }
-  }
-  public static final class ArmConstants {
-    public static final class DeviceIDs {
-      public static final int motorArm = 30;
-      public static final int motorEnd = 32;
-      public static final int encoderArm = 31;
-    }
-    public static final class Positions {
-      public static final double posStore = 0.0; // TODO
-      public static final double posCoralIntake = 0.0; // TODO
-      public static final double posAlgaeIntake = 0.0; // TODO
-      public static final double posExtend = 0.0; // TODO
-    }
-    public static final class Encoders {
-      public static final double encoderArmDiscontinuityPoint = 0.5; // TODO
-      public static final double encoderArmMagnetOffset = 0.0; // TODO
-    }
-  }
 }

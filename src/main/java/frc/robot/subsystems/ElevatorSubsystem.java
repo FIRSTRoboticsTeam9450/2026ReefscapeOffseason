@@ -4,9 +4,10 @@
 
 package frc.robot.subsystems;
 
+import org.littletonrobotics.junction.Logger;
+
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
-import com.ctre.phoenix6.controls.Follower;
-import com.ctre.phoenix6.hardware.TalonFX;
+import com.ctre.phoenix6.signals.GravityTypeValue;
 import com.ctre.phoenix6.signals.InvertedValue;
 import com.ctre.phoenix6.signals.MotorAlignmentValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
@@ -14,61 +15,91 @@ import com.ctre.phoenix6.signals.NeutralModeValue;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants.ElevatorConstants;
 import frc.robot.Constants.RobotConstants;
+import frc.robot.util.LoggedMotionMagicVoltage;
+import frc.robot.util.LoggedTalonFX;
+import frc.robot.util.LoggedTalonFX.TalonFXLogType;
 
 public class ElevatorSubsystem extends SubsystemBase {
-  public enum ElevatorPos {
-    STORE,
-    L1,
-    L2,
-    L3,
-    L4,
-    ALGAE
-  }
-  private ElevatorPos currentState = ElevatorPos.STORE;
+    public final String logName = "Elevator";
 
-  private TalonFX motorFront = new TalonFX(ElevatorConstants.DeviceIDs.motorFront, RobotConstants.MAIN_SYSTEMS_CANBUS);
-  private TalonFX motorBackFollow = new TalonFX(ElevatorConstants.DeviceIDs.motorBack, RobotConstants.MAIN_SYSTEMS_CANBUS);
-
-  private TalonFXConfiguration motorConfig = new TalonFXConfiguration();
-
-  private ElevatorSubsystem() {
-    configureMotors();
-  }
-  private void configureMotors() {
-    motorConfig.MotorOutput.Inverted = InvertedValue.Clockwise_Positive;
-    motorConfig.MotorOutput.NeutralMode = NeutralModeValue.Brake;
-    motorFront.getConfigurator().apply(motorConfig);
-    motorBackFollow.getConfigurator().apply(motorConfig);
-    motorBackFollow.setControl(new Follower(motorFront.getDeviceID(), MotorAlignmentValue.Opposed));
-  }
-
-  @Override
-  public void periodic() {
-    applyState();
-    publishLogs();
-  }
-  private void applyState() { // TODO
-    switch (currentState) {
-      case STORE:
-        break;
-      case L1:
-        break;
-      case L2:
-        break;
-      case L3:
-        break;
-      case L4:
-        break;
-      case ALGAE:
-        break;
+    public enum ElevatorState {
+        STORE,
+        L1,
+        L2,
+        L3,
+        L4,
+        ALGAE
     }
-  }
-  private void publishLogs() { // TODO
-  }
 
-  private static ElevatorSubsystem INSTANCE;
-  public static ElevatorSubsystem getInstance() {
-    if (INSTANCE == null) INSTANCE = new ElevatorSubsystem();
-    return INSTANCE;
-  }
+    private ElevatorState currentState = ElevatorState.STORE;
+
+    private LoggedTalonFX motorFront = new LoggedTalonFX(ElevatorConstants.DeviceIDs.motorFront, RobotConstants.MAIN_SYSTEMS_CANBUS);
+    private LoggedTalonFX motorBackFollow = new LoggedTalonFX(ElevatorConstants.DeviceIDs.motorBack, RobotConstants.MAIN_SYSTEMS_CANBUS);
+
+    private TalonFXConfiguration motorConfig = new TalonFXConfiguration();
+
+    private LoggedMotionMagicVoltage requestPos = new LoggedMotionMagicVoltage(
+        RobotConstants.TUNE_LOG_NAME + "/" + logName, RobotConstants.ROOT_LOG_NAME + "/" + logName, RobotConstants.ENABLE_FOC, ElevatorConstants.Controls.posStore,
+        0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0
+    ); // TODO
+
+    private ElevatorSubsystem() {
+        configureMotors();
+        configureEncoders();
+    }
+    private void configureMotors() {
+        motorConfig.MotorOutput.Inverted = InvertedValue.Clockwise_Positive;
+        motorConfig.MotorOutput.NeutralMode = NeutralModeValue.Brake;
+        // motorConfig.CurrentLimits; // TODO
+        requestPos.applyConfigAndInit(
+            motorConfig, GravityTypeValue.Elevator_Static,
+            motorFront, motorBackFollow
+        );
+        requestPos.setFollower(MotorAlignmentValue.Opposed);
+        motorFront.initLogging(
+            RobotConstants.TUNE_LOG_NAME + "/" + logName, RobotConstants.ROOT_LOG_NAME + "/" + logName,
+            TalonFXLogType.MECHANISM_POSITION, false
+        );
+    }
+    private void configureEncoders() {
+    }
+
+    @Override
+    public void periodic() {
+        applyState();
+        publishLogs();
+    }
+    private void applyState() {
+        switch (currentState) {
+            case STORE:
+                requestPos.setPos(ElevatorConstants.Controls.posStore);
+                break;
+            case L1:
+                requestPos.setPos(ElevatorConstants.Controls.posL1);
+                break;
+            case L2:
+                requestPos.setPos(ElevatorConstants.Controls.posL2);
+                break;
+            case L3:
+                requestPos.setPos(ElevatorConstants.Controls.posL3);
+                break;
+            case L4:
+                requestPos.setPos(ElevatorConstants.Controls.posL4);
+                break;
+            case ALGAE:
+                requestPos.setPos(ElevatorConstants.Controls.posAlgae);
+                break;
+        }
+    }
+    private void publishLogs() {
+        Logger.recordOutput(RobotConstants.ROOT_LOG_NAME + "/" + logName + "/State", currentState);
+        requestPos.publishLogs();
+        motorFront.publishLogs();
+    }
+
+    private static ElevatorSubsystem INSTANCE;
+    public static ElevatorSubsystem getInstance() {
+        if (INSTANCE == null) INSTANCE = new ElevatorSubsystem();
+        return INSTANCE;
+    }
 }
