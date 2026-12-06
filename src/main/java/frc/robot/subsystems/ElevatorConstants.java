@@ -4,7 +4,7 @@ public class ElevatorConstants {
         // CAN configuration
         public static final int LEADER_ID = 20;
         public static final int FOLLOWER_ID = 21;
-        public static final String CAN_BUS = "CANivore";
+        // public static final String CAN_BUS = "CANivore";
 
         // Mechanical configuration
         public static final double GEAR_RATIO = 4.5;

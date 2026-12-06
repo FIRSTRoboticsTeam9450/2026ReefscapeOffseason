@@ -7,6 +7,8 @@ package frc.robot;
 import frc.robot.RobotConstants;
 import frc.robot.commands.ResetIMU;
 import frc.robot.generated.TunerConstants;
+import frc.robot.subsystems.Elevator;
+import frc.robot.subsystems.Elevator.Position;
 import frc.robot.subsystems.CommandSwerveDrivetrain;
 import frc.robot.util.BezierCurve;
 import frc.robot.util.Telemetry;
@@ -23,6 +25,7 @@ import com.ctre.phoenix6.swerve.SwerveRequest;
 import edu.wpi.first.math.filter.SlewRateLimiter;
 import edu.wpi.first.math.kinematics.ChassisSpeeds;
 import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.RobotModeTriggers;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
@@ -37,6 +40,9 @@ import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine.Direction;
 public class RobotContainer {
   // The robot's subsystems and commands are defined here...
   public static final CommandSwerveDrivetrain drivetrain = TunerConstants.createDrivetrain();
+  
+  // Elevator Subsystem
+  private final Elevator elevator = new Elevator();
 
   // Replace with CommandPS4Controller or CommandJoystick if needed
   public static final CommandXboxController DRIVER = new CommandXboxController(RobotConstants.DRIVER_CONTROLLER_PORT);
@@ -94,8 +100,6 @@ public class RobotContainer {
     // Drive
     drivetrain.setDefaultCommand(
       drivetrain.applyRequest(() -> {
-        // double driveX = driveXAccelLimiter.calculate(-driveBezier.getOutput(DRIVER.getLeftY())  * maxSpeed);
-        // double driveY = driveYAccelLimiter.calculate(-driveBezier.getOutput(DRIVER.getLeftX())  * maxSpeed);
         double driveX = DRIVER.getLeftY();
         double driveY = DRIVER.getLeftX();
         boolean xNegative = driveX < 0;
@@ -115,12 +119,10 @@ public class RobotContainer {
         else if(joyY < 0 && joyX == 0) rotation = Math.PI/2;
         else if(joyY == 0 && joyX < 0) rotation = Math.PI;
         else if (joyY == 0 && joyX > 0) rotation = 0;
-        else if(joyY == 0 && joyX > 0) rotation = 0;
         else if(joyY == 0 && joyX == 0) rotation = 0;
         double xUsed = speed * Math.cos(rotation);
         double yUsed = speed * Math.sin(rotation);
         
-        // double rotate = -rotateBezier.getOutput(DRIVER.getRightX()) * maxAngularRate;
         double rotate = DRIVER.getRightX();
         boolean xRotatePositive = rotate > 0;
         rotate = xRotatePositive ? (Math.pow(rotate, 2) * -1.0) * maxAngularRate : Math.pow(rotate, 2) * maxAngularRate;
@@ -128,10 +130,6 @@ public class RobotContainer {
         return drive.withVelocityX(slewMode ? driveX : yUsed) // Drive forward with negative Y (forward)
           .withVelocityY(slewMode ? driveY : xUsed) // Drive left with negative X (left)
           .withRotationalRate(slewMode ? driveRotate : rotate); // Drive counterclockwise with negative X (left)
-        
-        // return drive.withVelocityX(slewMode ? driveX : -driveBezier.getOutput(DRIVER.getLeftY())  * maxSpeed) // Drive forward with negative Y (forward)
-        //   .withVelocityY(slewMode ? driveY : (-driveBezier.getOutput(DRIVER.getLeftX()) * maxSpeed)) // Drive left with negative X (left)
-        //   .withRotationalRate(slewMode ? driveRotate : -rotateBezier.getOutput(DRIVER.getRightX()) * maxAngularRate); // Drive counterclockwise with negative X (left)
       })
     );
     
@@ -155,8 +153,39 @@ public class RobotContainer {
     
     
 
-    /* ========== OPERATOR KEYBINDS ========== */
+    /* ========== elevtor KEYBINDS ========== */
     // Normal
+    // D-pad down: Level 1
+    OPERATOR.povDown().onTrue(
+        Commands.runOnce(
+            () -> elevator.setState(Position.L1), 
+            elevator
+        ).withName("Select L1")
+    );
+
+    // D-pad left: Level 2
+    OPERATOR.povLeft().onTrue(
+        Commands.runOnce(
+            () -> elevator.setState(Position.L2), 
+            elevator
+        ).withName("Select L2")
+    );
+
+    // D-pad right: Level 3
+    OPERATOR.povRight().onTrue(
+        Commands.runOnce(
+            () -> elevator.setState(Position.L3), 
+            elevator
+        ).withName("Select L3")
+    );
+
+    // D-pad up: Level 4
+    OPERATOR.povUp().onTrue(
+        Commands.runOnce(
+            () -> elevator.setState(Position.L4), 
+            elevator
+        ).withName("Select L4")
+    );
 
     // No SysID
     if (!enableSysIdKeybinds) {
@@ -172,8 +201,10 @@ public class RobotContainer {
       DRIVER.start().and(DRIVER.x()).whileTrue(drivetrain.sysIdQuasistatic(Direction.kReverse));
     }
   }
+
   private void configureNamedCommands() {
   }
+
   private void configureAutos() {
   }
 

@@ -1,6 +1,7 @@
 package frc.robot.subsystems;
 
 import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import java.util.function.DoubleSupplier;
 
@@ -17,8 +18,6 @@ import com.ctre.phoenix6.signals.MotorAlignmentValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
 
 import frc.robot.RobotConstants;
-
-import java.util.function.DoubleSupplier;
 
 public class Elevator extends SubsystemBase {
 
@@ -50,35 +49,16 @@ public class Elevator extends SubsystemBase {
 
     private final NeutralOut neutralRequest = new NeutralOut();
 
-    private final Follower followerRequest =
-        new Follower(
-            ElevatorConstants.LEADER_ID,
-            MotorAlignmentValue.Aligned
-        );
-
-    // Cached sensor signals
-    // private final varPlaceholder unused = null;
+    private final Follower followerRequest = new Follower(ElevatorConstants.LEADER_ID, MotorAlignmentValue.Aligned);
     
     private Position selectedPosition = Position.STORE;
 
-    private double targetHeight = ElevatorConstants.STORE;
-
-    private boolean homed = false;
-
-    private boolean configured = false;
 
     public Elevator() {
-
-        configured = configureMotors();
-
-        // Store position whenever no other command
-        // is controlling the elevator.
-        setDefaultCommand(
-            moveTo(Position.STORE)
-        );
+        configureMotors();
     }
 
-    private boolean configureMotors() {
+    private void configureMotors() {
 
         TalonFXConfiguration config = new TalonFXConfiguration();
 
@@ -128,7 +108,7 @@ public class Elevator extends SubsystemBase {
 
         config.SoftwareLimitSwitch.ReverseSoftLimitEnable = true;
 
-        StatusCode leaderStatus = leader.getConfigurator().apply(config);
+        leader.getConfigurator().apply(config);
 
         // The follower does not use its own position
         // to enforce travel limits.
@@ -136,15 +116,13 @@ public class Elevator extends SubsystemBase {
 
         config.SoftwareLimitSwitch.ReverseSoftLimitEnable = false;
 
-        StatusCode followerStatus =follower.getConfigurator().apply(config);
+        follower.getConfigurator().apply(config);
 
         // Keep the leader's output signal fast enough
         // for the follower to track.
-        StatusCode voltageStatus =leader.getMotorVoltage().setUpdateFrequency(100);
+        leader.getMotorVoltage().setUpdateFrequency(100);
 
-        StatusCode followStatus = follower.setControl(followerRequest);
-
-        return leaderStatus.isOK()&& followerStatus.isOK()&& voltageStatus.isOK()&& followStatus.isOK();
+        follower.setControl(followerRequest);
     }
 
     // -----------------------------
@@ -168,27 +146,12 @@ public class Elevator extends SubsystemBase {
     }
 
     public double getVelocity() {
-        return rotationsToInches(leader.getVelocity().getValueAsDouble());
-    }
-
-    public double getTargetHeight() {
-        return targetHeight;
-    }
-
-    public boolean isHomed() {
-        return homed;
+        return leader.getVelocity().getValueAsDouble();
     }
 
     public boolean isAtTarget() {
-
-        return configured
-            && homed
-            && leader.getPosition().getStatus().isOK()
-            && leader.getVelocity().getStatus().isOK()
-            && Math.abs(targetHeight - getHeight())
-                <= ElevatorConstants.POSITION_TOLERANCE
-            && Math.abs(getVelocity())
-                <= ElevatorConstants.VELOCITY_TOLERANCE;
+        return Math.abs(selectedPosition.inches - getHeight()) <= ElevatorConstants.POSITION_TOLERANCE
+            && Math.abs(getVelocity()) <= ElevatorConstants.VELOCITY_TOLERANCE;
     }
 
     // -----------------------------
@@ -197,11 +160,15 @@ public class Elevator extends SubsystemBase {
 
     // Only call when the carriage is physically
     // confirmed to be at its bottom reference.
-    public void zeroAtBottom() {
-
-        StatusCode status = leader.setPosition(0);
-
-        homed = configured && status.isOK();
+    public boolean zeroing() {
+        leader.setVoltage(-1);
+        
+        if (getVelocity() < 1) {
+            leader.setVoltage(0);
+            leader.setPosition(0);
+            return true;    
+        }
+        return false;
     }
 
     // -----------------------------
@@ -220,77 +187,40 @@ public class Elevator extends SubsystemBase {
     // Dynamic Motion Magic
     // -----------------------------
 
-    private void setHeight(double requestedHeight) {
+    private void moveToHeight() {
+        leader.setControl(motionRequest.withPosition(inchesToRotations(selectedPosition.inches)));
+    }
 
-        if (!configured || !homed
-            || !leader.getPosition().getStatus().isOK()) {
-
-            leader.setControl(neutralRequest);
-            return;
+    public Command moveTo() {
+        return  Commands.runOnce(
+                () -> moveToHeight())
+        .andThen(
+            Commands.waitUntil(
+                ()->isAtTarget())
+        ).andThen(
+            Commands.runOnce(
+                ()-> leader.setControl(neutralRequest)
+            )
+        ).withName("Elevator move");
         }
 
-        targetHeight = Math.max(
-            ElevatorConstants.MIN_HEIGHT,
-            Math.min(ElevatorConstants.MAX_HEIGHT, requestedHeight)
-        );
-
-        boolean raising = targetHeight >= getHeight();
-
-        double velocity = raising
-            ? ElevatorConstants.UP_VELOCITY
-            : ElevatorConstants.DOWN_VELOCITY;
-
-        double acceleration = raising
-            ? ElevatorConstants.UP_ACCELERATION
-            : ElevatorConstants.DOWN_ACCELERATION;
-
-        double jerk = raising
-            ? ElevatorConstants.UP_JERK
-            : ElevatorConstants.DOWN_JERK;
-
-        // Convert linear motion parameters into
-        // pulley rotations for CTRE.
-        StatusCode status = leader.setControl(
-            motionRequest
-                .withPosition(
-                    inchesToRotations(targetHeight)
-                )
-                .withVelocity(
-                    inchesToRotations(velocity)
-                )
-                .withAcceleration(
-                    inchesToRotations(acceleration)
-                )
-                .withJerk(
-                    inchesToRotations(jerk)
-                )
-        );
-
-        if (!status.isOK()) {
-            configured = false;
-            leader.setControl(neutralRequest);
-        }
+    public Command zero() {
+        var command = Commands.waitUntil(() -> zeroing())
+            .withInterruptBehavior(Command.InterruptionBehavior.kCancelIncoming) // Blocks other commands from interrupting it
+            .withName("Zero");
+        
+        // Assigns ownership of this subsystem to the command
+        command.addRequirements(this); 
+        
+        return command;
     }
 
-    public Command moveTo(Position position) {
-    return run(
-        () -> setHeight(position.inches)
-    ).withName("Elevator " + position.name());
-    }
+    public Command setState(Position position) {
 
-    public Command moveToHeight(DoubleSupplier height) {
-    return run(
-        () -> setHeight(height.getAsDouble())
-    ).withName("Elevator Dynamic Height");
-    }
-
-    public Command scoreSelected() {
-    return run(
-        () -> setHeight(selectedPosition.inches)
-    ).withName("Elevator Scoring");
-    }
-
-    public Command store() {
-    return moveTo(Position.STORE);
+        return Commands.runOnce(
+            ()-> selectedPosition = position
+        ).andThen(
+            Commands.runOnce(()-> moveTo())
+        ).withName("Set State: "+position);
     }
 }
