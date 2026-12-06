@@ -12,6 +12,8 @@ import com.ctre.phoenix6.signals.InvertedValue;
 import com.ctre.phoenix6.signals.MotorAlignmentValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
 
+import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants.ElevatorConstants;
 import frc.robot.Constants.RobotConstants;
@@ -31,7 +33,7 @@ public class ElevatorSubsystem extends SubsystemBase {
         ALGAE
     }
 
-    private ElevatorState currentState = ElevatorState.STORE;
+    private ElevatorState state = ElevatorState.STORE;
 
     private LoggedTalonFX motorFront = new LoggedTalonFX(ElevatorConstants.DeviceIDs.motorFront, RobotConstants.MAIN_SYSTEMS_CANBUS);
     private LoggedTalonFX motorBackFollow = new LoggedTalonFX(ElevatorConstants.DeviceIDs.motorBack, RobotConstants.MAIN_SYSTEMS_CANBUS);
@@ -70,7 +72,7 @@ public class ElevatorSubsystem extends SubsystemBase {
         publishLogs();
     }
     private void applyState() {
-        switch (currentState) {
+        switch (state) {
             case STORE:
                 requestPos.setPos(ElevatorConstants.Controls.posStore);
                 break;
@@ -92,9 +94,16 @@ public class ElevatorSubsystem extends SubsystemBase {
         }
     }
     private void publishLogs() {
-        Logger.recordOutput(RobotConstants.ROOT_LOG_NAME + "/" + logName + "/State", currentState);
+        Logger.recordOutput(RobotConstants.ROOT_LOG_NAME + "/" + logName + "/State", state);
         requestPos.publishLogs();
         motorFront.publishLogs();
+    }
+
+    public void setState(ElevatorState newState) {
+        state = newState;
+    }
+    public Command setStateCmd(ElevatorState newState) {
+        return new InstantCommand(() -> setState(newState));
     }
 
     private static ElevatorSubsystem INSTANCE;

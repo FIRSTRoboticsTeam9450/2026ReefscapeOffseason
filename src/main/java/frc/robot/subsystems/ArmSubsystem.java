@@ -13,6 +13,8 @@ import com.ctre.phoenix6.signals.InvertedValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
 import com.ctre.phoenix6.signals.SensorDirectionValue;
 
+import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants.ArmConstants;
 import frc.robot.Constants.RobotConstants;
@@ -25,14 +27,20 @@ import frc.robot.util.LoggedTalonFX.TalonFXLogType;
 public class ArmSubsystem extends SubsystemBase {
     public final String logName = "Arm";
 
-    public enum ArmState {
+    public enum ArmArmState {
         STORE,
         CORAL_INTAKE,
         ALGAE_INTAKE,
         EXTEND,
     }
+    public enum ArmEndState {
+        HOLD,
+        INTAKE,
+        OUTTAKE
+    }
     
-    private ArmState currentState = ArmState.STORE;
+    private ArmArmState stateArm = ArmArmState.STORE;
+    private ArmEndState stateEnd = ArmEndState.HOLD;
 
     private LoggedTalonFX motorArm = new LoggedTalonFX(ArmConstants.DeviceIDs.motorArm, RobotConstants.MAIN_SYSTEMS_CANBUS);
     private LoggedTalonFX motorEnd = new LoggedTalonFX(ArmConstants.DeviceIDs.motorEnd, RobotConstants.MAIN_SYSTEMS_CANBUS);
@@ -47,7 +55,7 @@ public class ArmSubsystem extends SubsystemBase {
         0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0
     ); // TODO
     private LoggedVoltageOut requestVoltsEnd = new LoggedVoltageOut(
-        RobotConstants.TUNE_LOG_NAME + "/" + logName + "/End", RobotConstants.ROOT_LOG_NAME + "/" + logName + "/End", RobotConstants.ENABLE_FOC, ArmConstants.Controls.voltsStore
+        RobotConstants.TUNE_LOG_NAME + "/" + logName + "/End", RobotConstants.ROOT_LOG_NAME + "/" + logName + "/End", RobotConstants.ENABLE_FOC, ArmConstants.Controls.voltsHold
     );
 
     private ArmSubsystem() {
@@ -95,32 +103,54 @@ public class ArmSubsystem extends SubsystemBase {
         publishLogs();
     }
     private void applyState() {
-        switch (currentState) {
+        switch (stateArm) {
             case STORE:
                 requestPosArm.setPos(ArmConstants.Controls.posStore);
-                requestVoltsEnd.setVolts(ArmConstants.Controls.voltsStore);
                 break;
             case CORAL_INTAKE:
                 requestPosArm.setPos(ArmConstants.Controls.posCoralIntake);
-                requestVoltsEnd.setVolts(ArmConstants.Controls.voltsCoralIntake);
                 break;
             case ALGAE_INTAKE:
                 requestPosArm.setPos(ArmConstants.Controls.posAlgaeIntake);
-                requestVoltsEnd.setVolts(ArmConstants.Controls.voltsAlgaeIntake);
                 break;
             case EXTEND:
                 requestPosArm.setPos(ArmConstants.Controls.posExtend);
-                requestVoltsEnd.setVolts(ArmConstants.Controls.voltsExtend);
+                break;
+        }
+        
+        switch (stateEnd) {
+            case HOLD:
+                requestVoltsEnd.setVolts(ArmConstants.Controls.voltsHold);
+                break;
+            case INTAKE:
+                requestVoltsEnd.setVolts(ArmConstants.Controls.voltsIntake);
+                break;
+            case OUTTAKE:
+                requestVoltsEnd.setVolts(ArmConstants.Controls.voltsOuttake);
                 break;
         }
     }
     private void publishLogs() {
-        Logger.recordOutput(RobotConstants.ROOT_LOG_NAME + "/" + logName + "/State", currentState);
+        Logger.recordOutput(RobotConstants.ROOT_LOG_NAME + "/" + logName + "/Arm State", stateArm);
+        Logger.recordOutput(RobotConstants.ROOT_LOG_NAME + "/" + logName + "/End State", stateEnd);
         requestPosArm.publishLogs();
         requestVoltsEnd.publishLogs();
         motorArm.publishLogs();
         motorEnd.publishLogs();
         encoderArm.publishLogs();
+    }
+
+    public void setStateArm(ArmArmState newStateArm) {
+        stateArm = newStateArm;
+    }
+    public Command setStateArmCmd(ArmArmState newStateArm) {
+        return new InstantCommand(() -> setStateArm(newStateArm));
+    }
+    public void setStateEnd(ArmEndState newStateEnd) {
+        stateEnd = newStateEnd;
+    }
+    public Command setStateEndCmd(ArmEndState newStateEnd) {
+        return new InstantCommand(() -> setStateEnd(newStateEnd));
     }
 
     private static ArmSubsystem INSTANCE;
