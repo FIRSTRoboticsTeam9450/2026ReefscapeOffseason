@@ -82,7 +82,7 @@ public class ArmSubsystem extends SubsystemBase {
     private void configureEncoders() {
         encoderConfig.MagnetSensor.AbsoluteSensorDiscontinuityPoint = ArmConstants.Encoders.encoderArmDiscontinuityPoint;
         encoderConfig.MagnetSensor.MagnetOffset = ArmConstants.Encoders.encoderArmMagnetOffset;
-        encoderConfig.MagnetSensor.SensorDirection = SensorDirectionValue.Clockwise_Positive; // TODO
+        encoderConfig.MagnetSensor.SensorDirection = SensorDirectionValue.CounterClockwise_Positive; // TODO
         encoderArm.getConfigurator().apply(encoderConfig);
         encoderArm.initLogging(
             RobotConstants.TUNE_LOG_NAME + "/" + logName + "/Arm Enc", RobotConstants.ROOT_LOG_NAME + "/" + logName + "/Arm Enc"

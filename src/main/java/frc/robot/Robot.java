@@ -18,7 +18,7 @@ import frc.robot.util.LoggedMotionMagicVoltage;
  * the TimedRobot documentation. If you change the name of this class or the package after creating
  * this project, you must also update the Main.java file in the project.
  */
-public class Robot extends LoggedRobot {
+public class Robot extends LoggedRobot { // TODO: Vision, Account for Pigeon 2.0 being rotated
     private Command m_autonomousCommand;
     private final RobotContainer m_robotContainer;
 
