@@ -17,7 +17,7 @@ import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants.ElevatorConstants;
 import frc.robot.Constants.RobotConstants;
-import frc.robot.util.LoggedMotionMagicVoltage;
+import frc.robot.util.LoggedDynamicMotionMagicVoltage;
 import frc.robot.util.LoggedTalonFX;
 import frc.robot.util.LoggedTalonFX.TalonFXLogType;
 
@@ -40,7 +40,7 @@ public class ElevatorSubsystem extends SubsystemBase { // TODO: Automatic zeroin
 
     private TalonFXConfiguration motorConfig = new TalonFXConfiguration();
 
-    private LoggedMotionMagicVoltage requestPos = new LoggedMotionMagicVoltage(
+    private LoggedDynamicMotionMagicVoltage requestPos = new LoggedDynamicMotionMagicVoltage(
         RobotConstants.LOG_TUNE + "/" + logName, RobotConstants.LOG_ROOT + "/" + logName, RobotConstants.ENABLE_FOC, ElevatorConstants.Controls.posStore,
         0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0
     ); // TODO
@@ -53,7 +53,10 @@ public class ElevatorSubsystem extends SubsystemBase { // TODO: Automatic zeroin
         // Zero: Lowest position, Positive: Moving up
         motorConfig.MotorOutput.Inverted = InvertedValue.Clockwise_Positive;
         motorConfig.MotorOutput.NeutralMode = NeutralModeValue.Brake;
-        // motorConfig.CurrentLimits; // TODO
+        motorConfig.CurrentLimits.StatorCurrentLimitEnable = true;
+        motorConfig.CurrentLimits.SupplyCurrentLimitEnable = true;
+        motorConfig.CurrentLimits.StatorCurrentLimit = 60;
+        motorConfig.CurrentLimits.SupplyCurrentLimit = 60;
         motorConfig.SoftwareLimitSwitch.ForwardSoftLimitEnable = true;
         motorConfig.SoftwareLimitSwitch.ReverseSoftLimitEnable = true;
         motorConfig.SoftwareLimitSwitch.ForwardSoftLimitThreshold = ElevatorConstants.Encoders.motorLimitForward;

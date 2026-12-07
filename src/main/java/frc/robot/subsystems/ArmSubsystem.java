@@ -20,7 +20,7 @@ import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants.ArmConstants;
 import frc.robot.Constants.RobotConstants;
 import frc.robot.util.LoggedCANcoder;
-import frc.robot.util.LoggedMotionMagicVoltage;
+import frc.robot.util.LoggedDynamicMotionMagicVoltage;
 import frc.robot.util.LoggedTalonFX;
 import frc.robot.util.LoggedVoltageOut;
 import frc.robot.util.LoggedTalonFX.TalonFXLogType;
@@ -51,7 +51,7 @@ public class ArmSubsystem extends SubsystemBase {
     private TalonFXConfiguration motorEndConfig = new TalonFXConfiguration();
     private CANcoderConfiguration encoderConfig = new CANcoderConfiguration();
     
-    private LoggedMotionMagicVoltage requestPosArm = new LoggedMotionMagicVoltage(
+    private LoggedDynamicMotionMagicVoltage requestPosArm = new LoggedDynamicMotionMagicVoltage(
         RobotConstants.LOG_TUNE + "/" + logName + "/Arm", RobotConstants.LOG_ROOT + "/" + logName + "/Arm", RobotConstants.ENABLE_FOC, ArmConstants.Controls.posStore,
         0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0
     ); // TODO
@@ -67,7 +67,10 @@ public class ArmSubsystem extends SubsystemBase {
         // Zero: Pointed up, Positive: From pointed up to pointed at the robot's back
         motorArmConfig.MotorOutput.Inverted = InvertedValue.CounterClockwise_Positive; // TODO
         motorArmConfig.MotorOutput.NeutralMode = NeutralModeValue.Brake;
-        // motorArmConfig.CurrentLimits; // TODO
+        motorArmConfig.CurrentLimits.StatorCurrentLimitEnable = true;
+        motorArmConfig.CurrentLimits.SupplyCurrentLimitEnable = true;
+        motorArmConfig.CurrentLimits.StatorCurrentLimit = 60;
+        motorArmConfig.CurrentLimits.SupplyCurrentLimit = 60;
         motorArmConfig.Feedback.FeedbackSensorSource = FeedbackSensorSourceValue.FusedCANcoder;
         motorArmConfig.Feedback.FeedbackRemoteSensorID = ArmConstants.DeviceIDs.encoderArm;
         motorArmConfig.Feedback.RotorToSensorRatio = ArmConstants.Encoders.motorArmRotorToSensor;
@@ -83,7 +86,10 @@ public class ArmSubsystem extends SubsystemBase {
         // Zero: Unused, Positive: Intaking
         motorEndConfig.MotorOutput.Inverted = InvertedValue.Clockwise_Positive; // TODO
         motorEndConfig.MotorOutput.NeutralMode = NeutralModeValue.Coast;
-        // motorEndConfig.CurrentLimits; // TODO
+        motorEndConfig.CurrentLimits.StatorCurrentLimitEnable = true;
+        motorEndConfig.CurrentLimits.SupplyCurrentLimitEnable = true;
+        motorEndConfig.CurrentLimits.StatorCurrentLimit = 60;
+        motorEndConfig.CurrentLimits.SupplyCurrentLimit = 60;
         requestVoltsEnd.applyConfigAndInit(
             motorEndConfig,
             motorEnd

@@ -3,19 +3,20 @@ package frc.robot.util;
 import java.util.ArrayList;
 
 import org.littletonrobotics.junction.Logger;
+import org.littletonrobotics.junction.networktables.LoggedNetworkBoolean;
 import org.littletonrobotics.junction.networktables.LoggedNetworkNumber;
 
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
+import com.ctre.phoenix6.controls.DynamicMotionMagicVoltage;
 import com.ctre.phoenix6.controls.Follower;
-import com.ctre.phoenix6.controls.MotionMagicVoltage;
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.signals.GravityTypeValue;
 import com.ctre.phoenix6.signals.MotorAlignmentValue;
 
 /** Automatically configures the Motion Magic constants of motors from logs. */
-public class LoggedMotionMagicVoltage {
+public class LoggedDynamicMotionMagicVoltage {
     private double coreSetpoint;
-    private MotionMagicVoltage coreRequest;
+    private DynamicMotionMagicVoltage coreRequest;
     private String coreOutput;
     
     private double lastVel;
@@ -38,16 +39,18 @@ public class LoggedMotionMagicVoltage {
     private LoggedNetworkNumber logKd;
     private LoggedNetworkNumber logKg;
 
+    private LoggedNetworkBoolean logTune;
+
     private TalonFXConfiguration cfgConfig;
     private GravityTypeValue cfgGravity;
     private TalonFX[] cfgMotors;
 
-    public LoggedMotionMagicVoltage(
+    public LoggedDynamicMotionMagicVoltage(
         String inLog, String outLog, boolean FOC, double pos,
         double Vel, double Acc, double Ks, double Kv, double Ka, double Kp, double Ki, double Kd, double Kg
     ) {
         coreSetpoint = pos;
-        coreRequest = new MotionMagicVoltage(coreSetpoint).withEnableFOC(FOC).withSlot(0);
+        coreRequest = new DynamicMotionMagicVoltage(pos, Vel, Acc).withEnableFOC(FOC).withSlot(0);
         coreOutput = outLog;
         publishLogs();
         
@@ -70,6 +73,8 @@ public class LoggedMotionMagicVoltage {
         logKi = new LoggedNetworkNumber(inLog + "/Ki", lastKi);
         logKd = new LoggedNetworkNumber(inLog + "/Kd", lastKd);
         logKg = new LoggedNetworkNumber(inLog + "/Kg", lastKg);
+
+        logTune = new LoggedNetworkBoolean(inLog + "/Tune Code Vals", false);
     }
     public void applyConfigAndInit(TalonFXConfiguration config, GravityTypeValue gravity, TalonFX... motors) {
         cfgConfig = config;
@@ -85,9 +90,6 @@ public class LoggedMotionMagicVoltage {
 
     public void applyConfig() {
         if (cfgConfig == null || cfgGravity == null || cfgMotors == null) return;
-        
-        cfgConfig.MotionMagic.MotionMagicCruiseVelocity = lastVel;
-        cfgConfig.MotionMagic.MotionMagicAcceleration = lastAcc;
 
         cfgConfig.Slot0.kS = lastKs;
         cfgConfig.Slot0.kV = lastKv;
@@ -102,17 +104,70 @@ public class LoggedMotionMagicVoltage {
         for (TalonFX cfgMotor : cfgMotors) cfgMotor.getConfigurator().apply(cfgConfig);
     }
     public void applyConfigIfChanged() {
+        double valVel = logVel.get();
+        double valAcc = logAcc.get();
+        double valKs = logKs.get();
+        double valKv = logKv.get();
+        double valKa = logKa.get();
+        double valKp = logKp.get();
+        double valKi = logKi.get();
+        double valKd = logKd.get();
+        double valKg = logKg.get();
+        
         if (
-            lastVel != logVel.get() ||
-            lastAcc != logAcc.get() ||
-            lastKs != logKs.get() ||
-            lastKv != logKv.get() ||
-            lastKa != logKa.get() ||
-            lastKp != logKp.get() ||
-            lastKi != logKi.get() ||
-            lastKd != logKd.get() ||
-            lastKg != logKg.get()
-        ) applyConfig();
+            lastVel != valVel ||
+            lastAcc != valAcc
+        ) {
+            if (logTune.get()) {
+                lastVel = valVel;
+                lastAcc = valAcc;
+
+                coreRequest.withVelocity(lastVel);
+                coreRequest.withAcceleration(lastAcc);
+            } else {
+                logVel.set(lastVel);
+                logAcc.set(lastAcc);
+            }
+        }
+        
+        if (
+            lastKs != valKs ||
+            lastKv != valKv ||
+            lastKa != valKa ||
+            lastKp != valKp ||
+            lastKi != valKi ||
+            lastKd != valKd ||
+            lastKg != valKg
+        ) {
+            lastKs = valKs;
+            lastKv = valKv;
+            lastKa = valKa;
+            lastKp = valKp;
+            lastKi = valKi;
+            lastKd = valKd;
+            lastKg = valKg;
+
+            applyConfig();
+        }
+    }
+
+    public LoggedDynamicMotionMagicVoltage withVel(double vel) {
+        if (!logTune.get()) {
+            lastVel = vel;
+            coreRequest.withVelocity(lastVel);
+            logVel.set(lastVel);
+        }
+
+        return this;
+    }
+    public LoggedDynamicMotionMagicVoltage withAcc(double acc) {
+        if (!logTune.get()) {
+            lastAcc = acc;
+            coreRequest.withAcceleration(lastAcc);
+            logAcc.set(lastAcc);
+        }
+
+        return this;
     }
 
     /** The first motor in the configured list is the leader, and the second is the follower. */
@@ -132,8 +187,8 @@ public class LoggedMotionMagicVoltage {
     
     private boolean isInited = false;
     // Periodic updating logic, called in: Robot.java -> robotPeriodic()
-    private static ArrayList<LoggedMotionMagicVoltage> updateList = new ArrayList<>();
+    private static ArrayList<LoggedDynamicMotionMagicVoltage> updateList = new ArrayList<>();
     public static void updateAll() {
-        for (LoggedMotionMagicVoltage obj : updateList) obj.applyConfigIfChanged();
+        for (LoggedDynamicMotionMagicVoltage obj : updateList) obj.applyConfigIfChanged();
     }
 }
