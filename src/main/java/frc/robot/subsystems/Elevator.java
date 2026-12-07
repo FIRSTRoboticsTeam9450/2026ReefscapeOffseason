@@ -19,6 +19,8 @@ import com.ctre.phoenix6.signals.NeutralModeValue;
 
 import frc.robot.RobotConstants;
 
+// TODO: General thoughts: Add a logger so you can tune, use logged network numbers so you don't have to change it all in code over and over again
+// TODO: Add a way you can just go from close to max elevator height to 0 so that way you can PID tune
 public class Elevator extends SubsystemBase {
 
     // Elevator states
@@ -99,6 +101,7 @@ public class Elevator extends SubsystemBase {
         // Never wrap elevator position
         config.ClosedLoopGeneral.ContinuousWrap = false;
 
+        // TODO: Don't use inches just use rotations and revs that can be measured easily with logging!
         // Software travel limits
         config.SoftwareLimitSwitch.ForwardSoftLimitThreshold =inchesToRotations(ElevatorConstants.MAX_HEIGHT);
 
@@ -129,6 +132,7 @@ public class Elevator extends SubsystemBase {
     // Unit conversions
     // -----------------------------
 
+    // TODO: Don't use inches just use rotations and revs that can be measured easily with logging!
     public static double inchesToRotations(double inches) {
         return inches / ElevatorConstants.INCHES_PER_ROTATION;
     }
@@ -191,6 +195,7 @@ public class Elevator extends SubsystemBase {
         leader.setControl(motionRequest.withPosition(inchesToRotations(selectedPosition.inches)));
     }
 
+    // TODO: Motion magic handles this for you, all you need to do is setControl you don't need to manually check tolerances and stuff
     public Command moveTo() {
         return  Commands.runOnce(
                 () -> moveToHeight())
