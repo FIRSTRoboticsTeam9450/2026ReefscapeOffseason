@@ -5,6 +5,7 @@
 package frc.robot.subsystems;
 
 import org.littletonrobotics.junction.Logger;
+import org.littletonrobotics.junction.networktables.LoggedNetworkNumber;
 
 import com.ctre.phoenix6.configs.CANcoderConfiguration;
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
@@ -33,6 +34,7 @@ public class ArmSubsystem extends SubsystemBase {
         CORAL_INTAKE,
         ALGAE_INTAKE,
         EXTEND,
+        MANUAL
     }
     public enum ArmEndState {
         HOLD,
@@ -57,6 +59,10 @@ public class ArmSubsystem extends SubsystemBase {
     ); // TODO
     private LoggedVoltageOut requestVoltsEnd = new LoggedVoltageOut(
         RobotConstants.LOG_TUNE + "/" + logName + "/End", RobotConstants.LOG_ROOT + "/" + logName + "/End", RobotConstants.ENABLE_FOC, ArmConstants.Controls.voltsHold
+    );
+
+    private LoggedNetworkNumber logManualPosArm = new LoggedNetworkNumber(
+        RobotConstants.LOG_TUNE + "/" + logName + "/Arm/Manual Set Pos", 0.0
     );
 
     private ArmSubsystem() {
@@ -128,6 +134,9 @@ public class ArmSubsystem extends SubsystemBase {
                 break;
             case EXTEND:
                 requestPosArm.setPos(ArmConstants.Controls.posExtend);
+                break;
+            case MANUAL:
+                requestPosArm.setPos(logManualPosArm.get());
                 break;
         }
         

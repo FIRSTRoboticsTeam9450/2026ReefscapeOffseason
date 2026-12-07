@@ -5,6 +5,7 @@
 package frc.robot.subsystems;
 
 import org.littletonrobotics.junction.Logger;
+import org.littletonrobotics.junction.networktables.LoggedNetworkNumber;
 
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.signals.GravityTypeValue;
@@ -30,7 +31,8 @@ public class ElevatorSubsystem extends SubsystemBase { // TODO: Automatic zeroin
         L2,
         L3,
         L4,
-        ALGAE
+        ALGAE,
+        MANUAL
     }
 
     private ElevatorState state = ElevatorState.STORE;
@@ -44,6 +46,10 @@ public class ElevatorSubsystem extends SubsystemBase { // TODO: Automatic zeroin
         RobotConstants.LOG_TUNE + "/" + logName, RobotConstants.LOG_ROOT + "/" + logName, RobotConstants.ENABLE_FOC, ElevatorConstants.Controls.posStore,
         0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0
     ); // TODO
+
+    private LoggedNetworkNumber logManualPos = new LoggedNetworkNumber(
+        RobotConstants.LOG_TUNE + "/" + logName + "/Manual Set Pos", 0.0
+    );
 
     private ElevatorSubsystem() {
         configureMotors();
@@ -98,6 +104,9 @@ public class ElevatorSubsystem extends SubsystemBase { // TODO: Automatic zeroin
                 break;
             case ALGAE:
                 requestPos.setPos(ElevatorConstants.Controls.posAlgae);
+                break;
+            case MANUAL:
+                requestPos.setPos(logManualPos.get());
                 break;
         }
     }
