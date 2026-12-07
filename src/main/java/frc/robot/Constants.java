@@ -85,7 +85,7 @@ public final class Constants {
             public static final double posAlgaeIntake = 0.0; // TODO
             public static final double posExtend = 0.0; // TODO
 
-            public static final double voltsHold = 0.0; // TODO
+            public static final double voltsHold = 0.0;
             public static final double voltsIntake = 0.0; // TODO
             public static final double voltsOuttake = 0.0; // TODO
         }
