@@ -5,12 +5,15 @@
 package frc.robot;
 
 import frc.robot.Constants.RobotConstants;
-import frc.robot.commands.ResetIMU;
+import frc.robot.commands.ResetIMUCommand;
 import frc.robot.generated.TunerConstants;
 import frc.robot.subsystems.ArmSubsystem;
 import frc.robot.subsystems.CommandSwerveDrivetrain;
 import frc.robot.subsystems.CoordinationSubsystem;
 import frc.robot.subsystems.ElevatorSubsystem;
+import frc.robot.subsystems.ArmSubsystem.ArmArmState;
+import frc.robot.subsystems.ArmSubsystem.ArmEndState;
+import frc.robot.subsystems.ElevatorSubsystem.ElevatorState;
 import frc.robot.util.BezierCurve;
 import frc.robot.util.Telemetry;
 
@@ -45,8 +48,8 @@ public class RobotContainer { // TODO: Re-generate swerve code (And modify sligh
     public static final CoordinationSubsystem subCoord = CoordinationSubsystem.getInstance();
 
     // Replace with CommandPS4Controller or CommandJoystick if needed
-    public static final CommandXboxController DRIVER = new CommandXboxController(RobotConstants.PORT_DRIVER);
-    public static final CommandXboxController OPERATOR = new CommandXboxController(RobotConstants.PORT_OPERATOR);
+    public static final CommandXboxController contDrive = new CommandXboxController(RobotConstants.PORT_DRIVER);
+    public static final CommandXboxController contOp = new CommandXboxController(RobotConstants.PORT_OPERATOR);
     
     public static final boolean enableSysIdKeybinds = false; // Enable SysID keybinds, and disable conflicting keybinds
 
@@ -95,22 +98,22 @@ public class RobotContainer { // TODO: Re-generate swerve code (And modify sligh
      * PS4} controllers or {@link edu.wpi.first.wpilibj2.command.button.CommandJoystick Flight
      * joysticks}.
      */
-    private void configureBindings() { // TODO
+    private void configureBindings() {
         /* ========== SWERVE KEYBINDS ========== */
         // Drive
         subDrivetrain.setDefaultCommand(
             subDrivetrain.applyRequest(() -> {
-                // double driveX = driveXAccelLimiter.calculate(-driveBezier.getOutput(DRIVER.getLeftY())  * maxSpeed);
-                // double driveY = driveYAccelLimiter.calculate(-driveBezier.getOutput(DRIVER.getLeftX())  * maxSpeed);
-                double driveX = DRIVER.getLeftY();
-                double driveY = DRIVER.getLeftX();
+                // double driveX = driveXAccelLimiter.calculate(-driveBezier.getOutput(contDrive.getLeftY())  * maxSpeed);
+                // double driveY = driveYAccelLimiter.calculate(-driveBezier.getOutput(contDrive.getLeftX())  * maxSpeed);
+                double driveX = contDrive.getLeftY();
+                double driveY = contDrive.getLeftX();
                 boolean xNegative = driveX < 0;
                 boolean yNegative = driveY < 0;
                 driveX = xNegative ? (Math.pow(driveX, 2) * -1.0) : Math.pow(driveX, 2);
                 driveY = yNegative ? (Math.pow(driveY, 2) * -1.0) : Math.pow(driveY, 2);
-                double driveRotate = rotationAccelLimiter.calculate(-rotateBezier.getOutput(DRIVER.getRightX()) * maxAngularRate);
-                double joyX = -DRIVER.getLeftX();
-                double joyY = DRIVER.getLeftY();
+                double driveRotate = rotationAccelLimiter.calculate(-rotateBezier.getOutput(contDrive.getRightX()) * maxAngularRate);
+                double joyX = -contDrive.getLeftX();
+                double joyY = contDrive.getLeftY();
                 double speed = driveBezier.getOutput(Math.hypot(joyX, joyY)) * maxSpeed;
                 double rotation = Math.atan(joyY / joyX);
                 if(joyY < 0 && joyX < 0) rotation = Math.PI - rotation;
@@ -126,8 +129,8 @@ public class RobotContainer { // TODO: Re-generate swerve code (And modify sligh
                 double xUsed = speed * Math.cos(rotation);
                 double yUsed = speed * Math.sin(rotation);
                 
-                // double rotate = -rotateBezier.getOutput(DRIVER.getRightX()) * maxAngularRate;
-                double rotate = DRIVER.getRightX();
+                // double rotate = -rotateBezier.getOutput(contDrive.getRightX()) * maxAngularRate;
+                double rotate = contDrive.getRightX();
                 boolean xRotatePositive = rotate > 0;
                 rotate = xRotatePositive ? (Math.pow(rotate, 2) * -1.0) * maxAngularRate : Math.pow(rotate, 2) * maxAngularRate;
 
@@ -135,9 +138,9 @@ public class RobotContainer { // TODO: Re-generate swerve code (And modify sligh
                 .withVelocityY(slewMode ? driveY : xUsed) // Drive left with negative X (left)
                 .withRotationalRate(slewMode ? driveRotate : rotate); // Drive counterclockwise with negative X (left)
                 
-                // return drive.withVelocityX(slewMode ? driveX : -driveBezier.getOutput(DRIVER.getLeftY())  * maxSpeed) // Drive forward with negative Y (forward)
-                //     .withVelocityY(slewMode ? driveY : (-driveBezier.getOutput(DRIVER.getLeftX()) * maxSpeed)) // Drive left with negative X (left)
-                //     .withRotationalRate(slewMode ? driveRotate : -rotateBezier.getOutput(DRIVER.getRightX()) * maxAngularRate); // Drive counterclockwise with negative X (left)
+                // return drive.withVelocityX(slewMode ? driveX : -driveBezier.getOutput(contDrive.getLeftY())  * maxSpeed) // Drive forward with negative Y (forward)
+                //     .withVelocityY(slewMode ? driveY : (-driveBezier.getOutput(contDrive.getLeftX()) * maxSpeed)) // Drive left with negative X (left)
+                //     .withRotationalRate(slewMode ? driveRotate : -rotateBezier.getOutput(contDrive.getRightX()) * maxAngularRate); // Drive counterclockwise with negative X (left)
             })
         );
         
@@ -153,16 +156,30 @@ public class RobotContainer { // TODO: Re-generate swerve code (And modify sligh
 
         /* ========== DRIVER KEYBINDS ========== */
         // Normal
+        contDrive.povDown().onTrue(subElevator.setStateCmd(ElevatorState.L1));
+        contDrive.povLeft().onTrue(subElevator.setStateCmd(ElevatorState.L2));
+        contDrive.povRight().onTrue(subElevator.setStateCmd(ElevatorState.L3));
+        contDrive.povUp().onTrue(subElevator.setStateCmd(ElevatorState.L4));
+        contDrive.a().onTrue(subElevator.setStateCmd(ElevatorState.STORE));
+        contDrive.x().onTrue(subElevator.setStateCmd(ElevatorState.ALGAE));
+        // contDrive.b().onTrue(subElevator.setStateCmd(ElevatorState.));
 
         // No SysID
         if (!enableSysIdKeybinds) {
-            DRIVER.y().onTrue(new ResetIMU(subDrivetrain));
+            contDrive.y().onTrue(new ResetIMUCommand(subDrivetrain));
         }
         
         
 
         /* ========== OPERATOR KEYBINDS ========== */
         // Normal
+        contOp.povDown().onTrue(subArm.setStateArmCmd(ArmArmState.CORAL_INTAKE));
+        contOp.povLeft().onTrue(subArm.setStateArmCmd(ArmArmState.EXTEND));
+        contOp.povRight().onTrue(subArm.setStateArmCmd(ArmArmState.ALGAE_INTAKE));
+        contOp.povUp().onTrue(subArm.setStateArmCmd(ArmArmState.STORE));
+        contOp.a().onTrue(subArm.setStateEndCmd(ArmEndState.HOLD));
+        contOp.x().onTrue(subArm.setStateEndCmd(ArmEndState.INTAKE));
+        contOp.b().onTrue(subArm.setStateEndCmd(ArmEndState.OUTTAKE));
 
         // No SysID
         if (!enableSysIdKeybinds) {
@@ -172,22 +189,22 @@ public class RobotContainer { // TODO: Re-generate swerve code (And modify sligh
         /* ========== TESTING KEYBINDS ========== */
         // SysID
         if (enableSysIdKeybinds) {
-            DRIVER.back().and(DRIVER.y()).whileTrue(subDrivetrain.sysIdDynamic(Direction.kForward));
-            DRIVER.back().and(DRIVER.x()).whileTrue(subDrivetrain.sysIdDynamic(Direction.kReverse));
-            DRIVER.start().and(DRIVER.y()).whileTrue(subDrivetrain.sysIdQuasistatic(Direction.kForward));
-            DRIVER.start().and(DRIVER.x()).whileTrue(subDrivetrain.sysIdQuasistatic(Direction.kReverse));
+            contDrive.back().and(contDrive.y()).whileTrue(subDrivetrain.sysIdDynamic(Direction.kForward));
+            contDrive.back().and(contDrive.x()).whileTrue(subDrivetrain.sysIdDynamic(Direction.kReverse));
+            contDrive.start().and(contDrive.y()).whileTrue(subDrivetrain.sysIdQuasistatic(Direction.kForward));
+            contDrive.start().and(contDrive.x()).whileTrue(subDrivetrain.sysIdQuasistatic(Direction.kReverse));
         }
     }
-    private void configureNamedCommands() { // TODO
+    private void configureNamedCommands() {
     }
-    private void configureAutos() { // TODO
+    private void configureAutos() {
     }
 
     public ChassisSpeeds getRobotFieldCentricVeloc() {
         return new ChassisSpeeds(
-            -driveBezier.getOutput(DRIVER.getLeftY()) * maxSpeed,
-            -driveBezier.getOutput(DRIVER.getLeftX()) * maxSpeed,
-            -rotateBezier.getOutput(DRIVER.getRightX()) * maxAngularRate
+            -driveBezier.getOutput(contDrive.getLeftY()) * maxSpeed,
+            -driveBezier.getOutput(contDrive.getLeftX()) * maxSpeed,
+            -rotateBezier.getOutput(contDrive.getRightX()) * maxAngularRate
         );
     }
 
@@ -197,7 +214,7 @@ public class RobotContainer { // TODO: Re-generate swerve code (And modify sligh
      * @return the command to run in autonomous
      */
     public Command getAutonomousCommand() {
-        // The chosen command will be run in autonomous
+        // The chosen command will be run in autonomous. This can be null
         return autoChooser.get();
     }
 }
