@@ -37,6 +37,8 @@ public class Elevator extends SubsystemBase {
         }
     }
 
+    private static Elevator instance;
+    
     // CAN hardware
     private final CANBus canBus = new CANBus(RobotConstants.RIO_BUS_NAME);
 
@@ -183,6 +185,12 @@ public class Elevator extends SubsystemBase {
         return selectedPosition;
     }
 
+    public static Elevator getInstance() {
+        if (instance == null) {
+            instance = new Elevator();
+        }
+        return instance;
+    }
     // -----------------------------
     // Dynamic Motion Magic
     // -----------------------------

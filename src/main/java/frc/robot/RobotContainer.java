@@ -42,7 +42,7 @@ public class RobotContainer {
   public static final CommandSwerveDrivetrain drivetrain = TunerConstants.createDrivetrain();
   
   // Elevator Subsystem
-  private final Elevator elevator = new Elevator();
+  private final Elevator elevator = Elevator.getInstance();
 
   // Replace with CommandPS4Controller or CommandJoystick if needed
   public static final CommandXboxController DRIVER = new CommandXboxController(RobotConstants.DRIVER_CONTROLLER_PORT);
