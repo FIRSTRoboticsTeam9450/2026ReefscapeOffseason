@@ -70,7 +70,7 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
             Volts.of(4), // Reduce dynamic step voltage to 4 V to prevent brownout
             null,        // Use default timeout (10 s)
             // Log state with SignalLogger class
-            state -> Logger.recordOutput(RobotConstants.ROOT_LOG_NAME + "/SysIdTranslation_State", state.toString())//SignalLogger.writeString("SysIdTranslation_State", state.toString())
+            state -> Logger.recordOutput(RobotConstants.LOG_ROOT + "/SysIdTranslation_State", state.toString())//SignalLogger.writeString("SysIdTranslation_State", state.toString())
         ),
         new SysIdRoutine.Mechanism(
             output -> setControl(m_translationCharacterization.withVolts(output)),
@@ -87,7 +87,7 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
             Volts.of(7), // Use dynamic voltage of 7 V
             null,        // Use default timeout (10 s)
             // Log state with SignalLogger class
-            state -> Logger.recordOutput(RobotConstants.ROOT_LOG_NAME + "/SysIdSteer_State", state.toString())//SignalLogger.writeString("SysIdSteer_State", state.toString())
+            state -> Logger.recordOutput(RobotConstants.LOG_ROOT + "/SysIdSteer_State", state.toString())//SignalLogger.writeString("SysIdSteer_State", state.toString())
         ),
         new SysIdRoutine.Mechanism(
             volts -> setControl(m_steerCharacterization.withVolts(volts)),
@@ -110,7 +110,7 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
             Volts.of(Math.PI),
             null, // Use default timeout (10 s)
             // Log state with SignalLogger class
-            state -> Logger.recordOutput(RobotConstants.ROOT_LOG_NAME + "/SysIdRotation_State", state.toString()) //SignalLogger.writeString("SysIdRotation_State", state.toString())
+            state -> Logger.recordOutput(RobotConstants.LOG_ROOT + "/SysIdRotation_State", state.toString()) //SignalLogger.writeString("SysIdRotation_State", state.toString())
         ),
         new SysIdRoutine.Mechanism(
             output -> {

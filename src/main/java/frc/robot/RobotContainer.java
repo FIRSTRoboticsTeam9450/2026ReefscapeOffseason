@@ -45,8 +45,8 @@ public class RobotContainer { // TODO: Re-generate swerve code (And modify sligh
     public static final CoordinationSubsystem subCoord = CoordinationSubsystem.getInstance();
 
     // Replace with CommandPS4Controller or CommandJoystick if needed
-    public static final CommandXboxController DRIVER = new CommandXboxController(RobotConstants.DRIVER_CONTROLLER_PORT);
-    public static final CommandXboxController OPERATOR = new CommandXboxController(RobotConstants.OPERATOR_CONTROLLER_PORT);
+    public static final CommandXboxController DRIVER = new CommandXboxController(RobotConstants.PORT_DRIVER);
+    public static final CommandXboxController OPERATOR = new CommandXboxController(RobotConstants.PORT_OPERATOR);
     
     public static final boolean enableSysIdKeybinds = false; // Enable SysID keybinds, and disable conflicting keybinds
 
@@ -76,7 +76,7 @@ public class RobotContainer { // TODO: Re-generate swerve code (And modify sligh
 
     private final Telemetry logger = new Telemetry(maxSpeed);
 
-    private final LoggedDashboardChooser<Command> autoChooser = new LoggedDashboardChooser<>(RobotConstants.ROOT_LOG_NAME + "/Auto Chooser");
+    private final LoggedDashboardChooser<Command> autoChooser = new LoggedDashboardChooser<>(RobotConstants.LOG_ROOT + "/Auto Chooser");
 
     /** The container for the robot. Contains subsystems, IO devices, and commands. */
     public RobotContainer() {

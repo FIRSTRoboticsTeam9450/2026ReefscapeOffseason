@@ -21,7 +21,7 @@ import frc.robot.util.LoggedMotionMagicVoltage;
 import frc.robot.util.LoggedTalonFX;
 import frc.robot.util.LoggedTalonFX.TalonFXLogType;
 
-public class ElevatorSubsystem extends SubsystemBase {
+public class ElevatorSubsystem extends SubsystemBase { // TODO: Automatic zeroing (including a state)
     public final String logName = "Elevator";
 
     public enum ElevatorState {
@@ -35,13 +35,13 @@ public class ElevatorSubsystem extends SubsystemBase {
 
     private ElevatorState state = ElevatorState.STORE;
 
-    private LoggedTalonFX motorFront = new LoggedTalonFX(ElevatorConstants.DeviceIDs.motorFront, RobotConstants.MAIN_SYSTEMS_CANBUS);
-    private LoggedTalonFX motorBackFollow = new LoggedTalonFX(ElevatorConstants.DeviceIDs.motorBack, RobotConstants.MAIN_SYSTEMS_CANBUS);
+    private LoggedTalonFX motorFront = new LoggedTalonFX(ElevatorConstants.DeviceIDs.motorFront, RobotConstants.CANBUS_MAIN);
+    private LoggedTalonFX motorBackFollow = new LoggedTalonFX(ElevatorConstants.DeviceIDs.motorBack, RobotConstants.CANBUS_MAIN);
 
     private TalonFXConfiguration motorConfig = new TalonFXConfiguration();
 
     private LoggedMotionMagicVoltage requestPos = new LoggedMotionMagicVoltage(
-        RobotConstants.TUNE_LOG_NAME + "/" + logName, RobotConstants.ROOT_LOG_NAME + "/" + logName, RobotConstants.ENABLE_FOC, ElevatorConstants.Controls.posStore,
+        RobotConstants.LOG_TUNE + "/" + logName, RobotConstants.LOG_ROOT + "/" + logName, RobotConstants.ENABLE_FOC, ElevatorConstants.Controls.posStore,
         0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0
     ); // TODO
 
@@ -50,16 +50,21 @@ public class ElevatorSubsystem extends SubsystemBase {
         configureEncoders();
     }
     private void configureMotors() {
+        // Zero: Lowest position, Positive: Moving up
         motorConfig.MotorOutput.Inverted = InvertedValue.Clockwise_Positive;
         motorConfig.MotorOutput.NeutralMode = NeutralModeValue.Brake;
         // motorConfig.CurrentLimits; // TODO
+        motorConfig.SoftwareLimitSwitch.ForwardSoftLimitEnable = true;
+        motorConfig.SoftwareLimitSwitch.ReverseSoftLimitEnable = true;
+        motorConfig.SoftwareLimitSwitch.ForwardSoftLimitThreshold = ElevatorConstants.Encoders.motorLimitForward;
+        motorConfig.SoftwareLimitSwitch.ReverseSoftLimitThreshold = ElevatorConstants.Encoders.motorLimitReverse;
         requestPos.applyConfigAndInit(
             motorConfig, GravityTypeValue.Elevator_Static,
             motorFront, motorBackFollow
         );
         requestPos.setFollower(MotorAlignmentValue.Opposed);
         motorFront.initLogging(
-            RobotConstants.TUNE_LOG_NAME + "/" + logName, RobotConstants.ROOT_LOG_NAME + "/" + logName,
+            RobotConstants.LOG_TUNE + "/" + logName, RobotConstants.LOG_ROOT + "/" + logName,
             TalonFXLogType.MECHANISM_POSITION, false
         );
     }
@@ -94,7 +99,7 @@ public class ElevatorSubsystem extends SubsystemBase {
         }
     }
     private void publishLogs() {
-        Logger.recordOutput(RobotConstants.ROOT_LOG_NAME + "/" + logName + "/State", state);
+        Logger.recordOutput(RobotConstants.LOG_ROOT + "/" + logName + "/State", state);
         requestPos.publishLogs();
         motorFront.publishLogs();
     }
@@ -104,6 +109,11 @@ public class ElevatorSubsystem extends SubsystemBase {
     }
     public Command setStateCmd(ElevatorState newState) {
         return new InstantCommand(() -> setState(newState));
+    }
+
+    public void setZero() {
+        motorFront.setPosition(0.0);
+        motorBackFollow.setPosition(0.0);
     }
 
     private static ElevatorSubsystem INSTANCE;

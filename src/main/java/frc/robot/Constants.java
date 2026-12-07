@@ -16,21 +16,21 @@ import com.ctre.phoenix6.CANBus;
  */
 public final class Constants {
     public static final class RobotConstants {
-        public static final String DRIVEBASE_CANBUS_NAME = "Drivebase";
-        public static final String MAIN_SYSTEMS_CANBUS_NAME = "UpperCAN";
-        public static final String RIO_BUS_NAME = "rio";
+        public static final String CANBUS_NAME_DRIVEBASE = "Drivebase";
+        public static final String CANBUS_NAME_MAIN = "UpperCAN";
+        public static final String CANBUS_NAME_RIO = "rio";
 
-        public static final CANBus DRIVEBASE_CANBUS = new CANBus(DRIVEBASE_CANBUS_NAME);
-        public static final CANBus MAIN_SYSTEMS_CANBUS = new CANBus(MAIN_SYSTEMS_CANBUS_NAME);
-        public static final CANBus RIO_BUS = new CANBus(RIO_BUS_NAME);
+        public static final CANBus CANBUS_DRIVEBASE = new CANBus(CANBUS_NAME_DRIVEBASE);
+        public static final CANBus CANBUS_MAIN = new CANBus(CANBUS_NAME_MAIN);
+        public static final CANBus CANBUS_RIO = new CANBus(CANBUS_NAME_RIO);
 
-        public static final int DRIVER_CONTROLLER_PORT = 0;
-        public static final int OPERATOR_CONTROLLER_PORT = 1;
+        public static final int PORT_DRIVER = 0;
+        public static final int PORT_OPERATOR = 1;
+
+        public static final String LOG_ROOT = "2026Reefscape";
+        public static final String LOG_TUNE = "Tuning";
 
         public static final boolean ENABLE_FOC = true;
-
-        public static final String ROOT_LOG_NAME = "2026Reefscape";
-        public static final String TUNE_LOG_NAME = "Tuning";
     }
 
     public static final class IntakeConstants {
@@ -55,6 +55,8 @@ public final class Constants {
             public static final int motorBack = 26;
         }
         public static final class Encoders {
+            public static final double motorLimitForward = 0.0; // TODO
+            public static final double motorLimitReverse = 0.0;
         }
         public static final class Controls {
             public static final double posStore = 0.0; // TODO
@@ -72,6 +74,8 @@ public final class Constants {
             public static final int encoderArm = 31;
         }
         public static final class Encoders {
+            public static final double motorArmRotorToSensor = 1.0; // TODO
+
             public static final double encoderArmDiscontinuityPoint = 0.5; // TODO
             public static final double encoderArmMagnetOffset = 0.0; // TODO
         }

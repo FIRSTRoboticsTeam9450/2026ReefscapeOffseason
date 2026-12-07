@@ -27,7 +27,7 @@ public class Robot extends LoggedRobot { // TODO: Vision, Account for Pigeon 2.0
      * initialization code.
      */
     public Robot() {
-        Logger.recordMetadata("ProjectName", RobotConstants.ROOT_LOG_NAME);
+        Logger.recordMetadata("ProjectName", RobotConstants.LOG_ROOT);
         Logger.addDataReceiver(new NT4Publisher());
         Logger.start();
 

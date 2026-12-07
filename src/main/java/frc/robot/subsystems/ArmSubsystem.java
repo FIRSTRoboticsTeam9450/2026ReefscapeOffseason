@@ -8,6 +8,7 @@ import org.littletonrobotics.junction.Logger;
 
 import com.ctre.phoenix6.configs.CANcoderConfiguration;
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
+import com.ctre.phoenix6.signals.FeedbackSensorSourceValue;
 import com.ctre.phoenix6.signals.GravityTypeValue;
 import com.ctre.phoenix6.signals.InvertedValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
@@ -42,20 +43,20 @@ public class ArmSubsystem extends SubsystemBase {
     private ArmArmState stateArm = ArmArmState.STORE;
     private ArmEndState stateEnd = ArmEndState.HOLD;
 
-    private LoggedTalonFX motorArm = new LoggedTalonFX(ArmConstants.DeviceIDs.motorArm, RobotConstants.MAIN_SYSTEMS_CANBUS);
-    private LoggedTalonFX motorEnd = new LoggedTalonFX(ArmConstants.DeviceIDs.motorEnd, RobotConstants.MAIN_SYSTEMS_CANBUS);
-    private LoggedCANcoder encoderArm = new LoggedCANcoder(ArmConstants.DeviceIDs.encoderArm, RobotConstants.MAIN_SYSTEMS_CANBUS);
+    private LoggedTalonFX motorArm = new LoggedTalonFX(ArmConstants.DeviceIDs.motorArm, RobotConstants.CANBUS_MAIN);
+    private LoggedTalonFX motorEnd = new LoggedTalonFX(ArmConstants.DeviceIDs.motorEnd, RobotConstants.CANBUS_MAIN);
+    private LoggedCANcoder encoderArm = new LoggedCANcoder(ArmConstants.DeviceIDs.encoderArm, RobotConstants.CANBUS_MAIN);
 
     private TalonFXConfiguration motorArmConfig = new TalonFXConfiguration();
     private TalonFXConfiguration motorEndConfig = new TalonFXConfiguration();
     private CANcoderConfiguration encoderConfig = new CANcoderConfiguration();
     
     private LoggedMotionMagicVoltage requestPosArm = new LoggedMotionMagicVoltage(
-        RobotConstants.TUNE_LOG_NAME + "/" + logName + "/Arm", RobotConstants.ROOT_LOG_NAME + "/" + logName + "/Arm", RobotConstants.ENABLE_FOC, ArmConstants.Controls.posStore,
+        RobotConstants.LOG_TUNE + "/" + logName + "/Arm", RobotConstants.LOG_ROOT + "/" + logName + "/Arm", RobotConstants.ENABLE_FOC, ArmConstants.Controls.posStore,
         0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0
     ); // TODO
     private LoggedVoltageOut requestVoltsEnd = new LoggedVoltageOut(
-        RobotConstants.TUNE_LOG_NAME + "/" + logName + "/End", RobotConstants.ROOT_LOG_NAME + "/" + logName + "/End", RobotConstants.ENABLE_FOC, ArmConstants.Controls.voltsHold
+        RobotConstants.LOG_TUNE + "/" + logName + "/End", RobotConstants.LOG_ROOT + "/" + logName + "/End", RobotConstants.ENABLE_FOC, ArmConstants.Controls.voltsHold
     );
 
     private ArmSubsystem() {
@@ -63,18 +64,23 @@ public class ArmSubsystem extends SubsystemBase {
         configureEncoders();
     }
     private void configureMotors() {
-        motorArmConfig.MotorOutput.Inverted = InvertedValue.Clockwise_Positive; // TODO
+        // Zero: Pointed up, Positive: From pointed up to pointed at the robot's back
+        motorArmConfig.MotorOutput.Inverted = InvertedValue.CounterClockwise_Positive; // TODO
         motorArmConfig.MotorOutput.NeutralMode = NeutralModeValue.Brake;
         // motorArmConfig.CurrentLimits; // TODO
+        motorArmConfig.Feedback.FeedbackSensorSource = FeedbackSensorSourceValue.FusedCANcoder;
+        motorArmConfig.Feedback.FeedbackRemoteSensorID = ArmConstants.DeviceIDs.encoderArm;
+        motorArmConfig.Feedback.RotorToSensorRatio = ArmConstants.Encoders.motorArmRotorToSensor;
         requestPosArm.applyConfigAndInit(
             motorArmConfig, GravityTypeValue.Arm_Cosine,
             motorArm
         );
         motorArm.initLogging(
-            RobotConstants.TUNE_LOG_NAME + "/" + logName + "/Arm", RobotConstants.ROOT_LOG_NAME + "/" + logName + "/Arm",
+            RobotConstants.LOG_TUNE + "/" + logName + "/Arm", RobotConstants.LOG_ROOT + "/" + logName + "/Arm",
             TalonFXLogType.MECHANISM_POSITION, false
         );
 
+        // Zero: Unused, Positive: Intaking
         motorEndConfig.MotorOutput.Inverted = InvertedValue.Clockwise_Positive; // TODO
         motorEndConfig.MotorOutput.NeutralMode = NeutralModeValue.Coast;
         // motorEndConfig.CurrentLimits; // TODO
@@ -83,17 +89,18 @@ public class ArmSubsystem extends SubsystemBase {
             motorEnd
         );
         motorEnd.initLogging(
-            RobotConstants.TUNE_LOG_NAME + "/" + logName + "/End", RobotConstants.ROOT_LOG_NAME + "/" + logName + "/End",
+            RobotConstants.LOG_TUNE + "/" + logName + "/End", RobotConstants.LOG_ROOT + "/" + logName + "/End",
             TalonFXLogType.FLYWHEEL_VELOCITY, false
         );
     }
     private void configureEncoders() {
+        // Matches the motor
         encoderConfig.MagnetSensor.AbsoluteSensorDiscontinuityPoint = ArmConstants.Encoders.encoderArmDiscontinuityPoint;
         encoderConfig.MagnetSensor.MagnetOffset = ArmConstants.Encoders.encoderArmMagnetOffset;
-        encoderConfig.MagnetSensor.SensorDirection = SensorDirectionValue.CounterClockwise_Positive; // TODO
+        encoderConfig.MagnetSensor.SensorDirection = SensorDirectionValue.Clockwise_Positive; // TODO
         encoderArm.getConfigurator().apply(encoderConfig);
         encoderArm.initLogging(
-            RobotConstants.TUNE_LOG_NAME + "/" + logName + "/Arm Enc", RobotConstants.ROOT_LOG_NAME + "/" + logName + "/Arm Enc"
+            RobotConstants.LOG_TUNE + "/" + logName + "/Arm Enc", RobotConstants.LOG_ROOT + "/" + logName + "/Arm Enc"
         );
     }
 
@@ -131,8 +138,8 @@ public class ArmSubsystem extends SubsystemBase {
         }
     }
     private void publishLogs() {
-        Logger.recordOutput(RobotConstants.ROOT_LOG_NAME + "/" + logName + "/Arm State", stateArm);
-        Logger.recordOutput(RobotConstants.ROOT_LOG_NAME + "/" + logName + "/End State", stateEnd);
+        Logger.recordOutput(RobotConstants.LOG_ROOT + "/" + logName + "/Arm State", stateArm);
+        Logger.recordOutput(RobotConstants.LOG_ROOT + "/" + logName + "/End State", stateEnd);
         requestPosArm.publishLogs();
         requestVoltsEnd.publishLogs();
         motorArm.publishLogs();
