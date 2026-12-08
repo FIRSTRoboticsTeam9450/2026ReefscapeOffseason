@@ -21,6 +21,7 @@ import frc.robot.RobotConstants;
 
 // TODO: General thoughts: Add a logger so you can tune, use logged network numbers so you don't have to change it all in code over and over again
 // TODO: Add a way you can just go from close to max elevator height to 0 so that way you can PID tune
+    // Question: Are you asking add a method to go from store to max to test
 public class Elevator extends SubsystemBase {
 
     // Elevator states
@@ -32,10 +33,10 @@ public class Elevator extends SubsystemBase {
         L3(ElevatorConstants.LEVEL_3),
         L4(ElevatorConstants.LEVEL_4);
 
-        public final double inches;
+        public final double rotations;
 
-        Position(double inches) {
-            this.inches = inches;
+        Position(double rotations) {
+            this.rotations = rotations;
         }
     }
 
@@ -50,8 +51,6 @@ public class Elevator extends SubsystemBase {
 
     // Reusable control requests
     private final DynamicMotionMagicVoltage motionRequest = new DynamicMotionMagicVoltage(0, 0, 0).withSlot(0);
-
-    private final NeutralOut neutralRequest = new NeutralOut();
 
     private final Follower followerRequest = new Follower(ElevatorConstants.LEADER_ID, MotorAlignmentValue.Aligned);
     
@@ -103,11 +102,10 @@ public class Elevator extends SubsystemBase {
         // Never wrap elevator position
         config.ClosedLoopGeneral.ContinuousWrap = false;
 
-        // TODO: Don't use inches just use rotations and revs that can be measured easily with logging!
         // Software travel limits
-        config.SoftwareLimitSwitch.ForwardSoftLimitThreshold =inchesToRotations(ElevatorConstants.MAX_HEIGHT);
+        config.SoftwareLimitSwitch.ForwardSoftLimitThreshold = ElevatorConstants.MAX_HEIGHT;
 
-        config.SoftwareLimitSwitch.ReverseSoftLimitThreshold = inchesToRotations(ElevatorConstants.MIN_HEIGHT);
+        config.SoftwareLimitSwitch.ReverseSoftLimitThreshold = ElevatorConstants.MIN_HEIGHT;
 
         config.SoftwareLimitSwitch.ForwardSoftLimitEnable = true;
 
@@ -131,24 +129,11 @@ public class Elevator extends SubsystemBase {
     }
 
     // -----------------------------
-    // Unit conversions
-    // -----------------------------
-
-    // TODO: Don't use inches just use rotations and revs that can be measured easily with logging!
-    public static double inchesToRotations(double inches) {
-        return inches / ElevatorConstants.INCHES_PER_ROTATION;
-    }
-
-    public static double rotationsToInches(double rotations) {
-        return rotations * ElevatorConstants.INCHES_PER_ROTATION;
-    }
-
-    // -----------------------------
     // Sensor measurements
     // -----------------------------
 
     public double getHeight() {
-        return rotationsToInches(leader.getPosition().getValueAsDouble());
+        return leader.getPosition().getValueAsDouble();
     }
 
     public double getVelocity() {
@@ -156,16 +141,13 @@ public class Elevator extends SubsystemBase {
     }
 
     public boolean isAtTarget() {
-        return Math.abs(selectedPosition.inches - getHeight()) <= ElevatorConstants.POSITION_TOLERANCE
+        return Math.abs(selectedPosition.rotations - getHeight()) <= ElevatorConstants.POSITION_TOLERANCE
             && Math.abs(getVelocity()) <= ElevatorConstants.VELOCITY_TOLERANCE;
     }
 
     // -----------------------------
     // Elevator zeroing
     // -----------------------------
-
-    // Only call when the carriage is physically
-    // confirmed to be at its bottom reference.
     public boolean zeroing() {
         leader.setVoltage(-1);
         
@@ -200,22 +182,14 @@ public class Elevator extends SubsystemBase {
     // -----------------------------
 
     private void moveToHeight() {
-        leader.setControl(motionRequest.withPosition(inchesToRotations(selectedPosition.inches)));
+        leader.setControl(motionRequest.withPosition(selectedPosition.rotations));
     }
 
-    // TODO: Motion magic handles this for you, all you need to do is setControl you don't need to manually check tolerances and stuff
     public Command moveTo() {
         return  Commands.runOnce(
-                () -> moveToHeight())
-        .andThen(
-            Commands.waitUntil(
-                ()->isAtTarget())
-        ).andThen(
-            Commands.runOnce(
-                ()-> leader.setControl(neutralRequest)
-            )
+                () -> moveToHeight()
         ).withName("Elevator move");
-        }
+    }
 
     public Command zero() {
         var command = Commands.waitUntil(() -> zeroing())

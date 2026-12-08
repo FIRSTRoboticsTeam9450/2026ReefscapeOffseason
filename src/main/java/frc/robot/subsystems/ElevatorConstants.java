@@ -4,7 +4,6 @@ public class ElevatorConstants {
         // CAN configuration
         public static final int LEADER_ID = 20;
         public static final int FOLLOWER_ID = 21;
-        // public static final String CAN_BUS = "CANivore";
 
         // Mechanical configuration
         public static final double GEAR_RATIO = 4.5;
@@ -24,15 +23,10 @@ public class ElevatorConstants {
         public static final double LEVEL_4 = 70.0;
         public static final double STORE = 24.0;
 
-        // Raising motion profile
+        // motion profile
         public static final double UP_VELOCITY = 60.0;
         public static final double UP_ACCELERATION = 120.0;
         public static final double UP_JERK = 600.0;
-
-        // Lowering motion profile
-        public static final double DOWN_VELOCITY = 45.0;
-        public static final double DOWN_ACCELERATION = 90.0;
-        public static final double DOWN_JERK = 450.0;
 
         // PID and feedforward - initial estimates
         public static final double KP = 5.0;
