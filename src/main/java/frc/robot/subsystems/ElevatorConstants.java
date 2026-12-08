@@ -24,9 +24,9 @@ public class ElevatorConstants {
         public static final double STORE = 24.0;
 
         // motion profile
-        public static final double UP_VELOCITY = 60.0;
-        public static final double UP_ACCELERATION = 120.0;
-        public static final double UP_JERK = 600.0;
+        public static final double VELOCITY = 60.0;
+        public static final double ACCELERATION = 120.0;
+        public static final double JERK = 600.0;
 
         // PID and feedforward - initial estimates
         public static final double KP = 5.0;

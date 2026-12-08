@@ -1,9 +1,14 @@
 package frc.robot.subsystems;
 
+import edu.wpi.first.units.measure.Acceleration;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import java.util.function.DoubleSupplier;
+
+import javax.accessibility.AccessibleRelation;
+
+import org.littletonrobotics.junction.networktables.LoggedNetworkNumber;
 
 import com.ctre.phoenix6.CANBus;
 import com.ctre.phoenix6.StatusCode;
@@ -16,6 +21,9 @@ import com.ctre.phoenix6.signals.GravityTypeValue;
 import com.ctre.phoenix6.signals.InvertedValue;
 import com.ctre.phoenix6.signals.MotorAlignmentValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
+
+import org.littletonrobotics.junction.Logger;
+import org.littletonrobotics.junction.networktables.LoggedNetworkNumber;
 
 import frc.robot.RobotConstants;
 
@@ -45,25 +53,36 @@ public class Elevator extends SubsystemBase {
     // CAN hardware
     private final CANBus canBus = new CANBus(RobotConstants.RIO_BUS_NAME);
 
-    private final TalonFX leader = new TalonFX(ElevatorConstants.LEADER_ID, canBus);
+    private final TalonFX leaderMotor = new TalonFX(ElevatorConstants.LEADER_ID, canBus);
 
-    private final TalonFX follower = new TalonFX(ElevatorConstants.FOLLOWER_ID, canBus);
+    private final TalonFX followerMotor = new TalonFX(ElevatorConstants.FOLLOWER_ID, canBus);
 
     // Reusable control requests
-    private final DynamicMotionMagicVoltage motionRequest = new DynamicMotionMagicVoltage(0, 0, 0).withSlot(0);
-
-    private final Follower followerRequest = new Follower(ElevatorConstants.LEADER_ID, MotorAlignmentValue.Aligned);
+    private final DynamicMotionMagicVoltage motionRequest = new DynamicMotionMagicVoltage(0, ElevatorConstants.VELOCITY, ElevatorConstants.ACCELERATION).withSlot(0);
     
     private Position selectedPosition = Position.STORE;
 
+    TalonFXConfiguration config = new TalonFXConfiguration();
+
+    private LoggedNetworkNumber logMMVeloc = new LoggedNetworkNumber("/Tuning/Intake/Angle/Velocity", 50);
+    private LoggedNetworkNumber logMMAccel = new LoggedNetworkNumber("/Tuning/Intake/Angle/Acceleration", 28);
+    private LoggedNetworkNumber logMMKS = new LoggedNetworkNumber("/Tuning/Intake/Angle/KS", 0);
+    private LoggedNetworkNumber logMMKV = new LoggedNetworkNumber("/Tuning/Intake/Angle/KV", 0);
+    private LoggedNetworkNumber logMMKA = new LoggedNetworkNumber("/Tuning/Intake/Angle/KA", 0);
+    private LoggedNetworkNumber logMMKP = new LoggedNetworkNumber("/Tuning/Intake/Angle/KP", 30);
+    private LoggedNetworkNumber logMMKI = new LoggedNetworkNumber("/Tuning/Intake/Angle/KI", 0);
+    private LoggedNetworkNumber logMMKD = new LoggedNetworkNumber("/Tuning/Intake/Angle/KD", 0);
+    private LoggedNetworkNumber logMMKG = new LoggedNetworkNumber("/Tuning/Intake/Angle/KG", 0);
+
+    private double Acceleration = logMMAccel.get();
+    private double Velocity = logMMVeloc.get();
 
     public Elevator() {
         configureMotors();
+        debug().schedule();
     }
 
     private void configureMotors() {
-
-        TalonFXConfiguration config = new TalonFXConfiguration();
 
         // Motor direction and neutral behavior
         config.MotorOutput.NeutralMode = NeutralModeValue.Brake;
@@ -74,15 +93,15 @@ public class Elevator extends SubsystemBase {
         config.Feedback.SensorToMechanismRatio = ElevatorConstants.GEAR_RATIO;
 
         // PID gains
-        config.Slot0.kP = ElevatorConstants.KP;
-        config.Slot0.kI = ElevatorConstants.KI;
-        config.Slot0.kD = ElevatorConstants.KD;
+        config.Slot0.kP = logMMKP.get();
+        config.Slot0.kI = logMMKI.get();
+        config.Slot0.kD = logMMKD.get();
 
         // Feedforward gains
-        config.Slot0.kS = ElevatorConstants.KS;
-        config.Slot0.kG = ElevatorConstants.KG;
-        config.Slot0.kV = ElevatorConstants.KV;
-        config.Slot0.kA = ElevatorConstants.KA;
+        config.Slot0.kS = logMMKS.get();
+        config.Slot0.kG = logMMKG.get();
+        config.Slot0.kV = logMMKV.get();
+        config.Slot0.kA = logMMKA.get();
 
         config.Slot0.GravityType = GravityTypeValue.Elevator_Static;
 
@@ -111,7 +130,7 @@ public class Elevator extends SubsystemBase {
 
         config.SoftwareLimitSwitch.ReverseSoftLimitEnable = true;
 
-        leader.getConfigurator().apply(config);
+        leaderMotor.getConfigurator().apply(config);
 
         // The follower does not use its own position
         // to enforce travel limits.
@@ -119,13 +138,15 @@ public class Elevator extends SubsystemBase {
 
         config.SoftwareLimitSwitch.ReverseSoftLimitEnable = false;
 
-        follower.getConfigurator().apply(config);
+        followerMotor.getConfigurator().apply(config);
 
         // Keep the leader's output signal fast enough
         // for the follower to track.
-        leader.getMotorVoltage().setUpdateFrequency(100);
+        leaderMotor.getMotorVoltage().setUpdateFrequency(100);
+        followerMotor.setControl(new Follower(ElevatorConstants.LEADER_ID, MotorAlignmentValue.Opposed));
 
-        follower.setControl(followerRequest);
+        motionRequest.withAcceleration(logMMAccel.get());
+        motionRequest.withVelocity(logMMVeloc.get());
     }
 
     // -----------------------------
@@ -133,11 +154,11 @@ public class Elevator extends SubsystemBase {
     // -----------------------------
 
     public double getHeight() {
-        return leader.getPosition().getValueAsDouble();
+        return leaderMotor.getPosition().getValueAsDouble();
     }
 
     public double getVelocity() {
-        return leader.getVelocity().getValueAsDouble();
+        return leaderMotor.getVelocity().getValueAsDouble();
     }
 
     public boolean isAtTarget() {
@@ -146,14 +167,42 @@ public class Elevator extends SubsystemBase {
     }
 
     // -----------------------------
+    // logger
+    // -----------------------------
+    private void publishLogs() {
+        Logger.recordOutput("Rebuilt/Intake/Arm/position",leaderMotor.getPosition().getValueAsDouble());
+        Logger.recordOutput("Rebuilt/Intake/State/intakePos",selectedPosition);
+        Logger.recordOutput("Rebuilt/Intake/wheels/veloc",leaderMotor.getVelocity().getValueAsDouble());
+    }
+
+    public void updateIntakeConstants() {
+
+        boolean updateIntakeVals = false;
+
+        updateIntakeVals = (config.Slot0.kS != logMMKS.get())
+                    || (config.Slot0.kV != logMMKV.get())
+                    || (config.Slot0.kA != logMMKA.get())
+                    || (config.Slot0.kP != logMMKP.get())
+                    || (config.Slot0.kD != logMMKD.get())
+                    || (config.Slot0.kI != logMMKI.get())
+                    || (config.Slot0.kG != logMMKG.get())
+                    || (Velocity != logMMVeloc.get())
+                    || (Acceleration != logMMAccel.get());
+        
+        if (updateIntakeVals) {
+            configureMotors();
+        }
+    }
+
+    // -----------------------------
     // Elevator zeroing
     // -----------------------------
     public boolean zeroing() {
-        leader.setVoltage(-1);
+        leaderMotor.setVoltage(-1);
         
-        if (getVelocity() < 1) {
-            leader.setVoltage(0);
-            leader.setPosition(0);
+        if (getVelocity() < 0.5 && getVelocity() > -0.5) {
+            leaderMotor.setVoltage(0);
+            leaderMotor.setPosition(0);
             return true;    
         }
         return false;
@@ -171,7 +220,7 @@ public class Elevator extends SubsystemBase {
         return selectedPosition;
     }
 
-    public static Elevator getInstance() {
+    public static synchronized Elevator getInstance() {
         if (instance == null) {
             instance = new Elevator();
         }
@@ -182,13 +231,7 @@ public class Elevator extends SubsystemBase {
     // -----------------------------
 
     private void moveToHeight() {
-        leader.setControl(motionRequest.withPosition(selectedPosition.rotations));
-    }
-
-    public Command moveTo() {
-        return  Commands.runOnce(
-                () -> moveToHeight()
-        ).withName("Elevator move");
+        leaderMotor.setControl(motionRequest.withPosition(selectedPosition.rotations));
     }
 
     public Command zero() {
@@ -201,13 +244,18 @@ public class Elevator extends SubsystemBase {
         
         return command;
     }
+    private Command debug() {
+        return Commands.run(()-> {
+            publishLogs();
+            updateIntakeConstants();
+        }).withName("Elevator Debug");
+    }
 
     public Command setState(Position position) {
 
         return Commands.runOnce(
-            ()-> selectedPosition = position
-        ).andThen(
-            Commands.runOnce(()-> moveTo())
+            ()-> {selectedPosition = position;
+            moveToHeight();}
         ).withName("Set State: "+position);
     }
 }
