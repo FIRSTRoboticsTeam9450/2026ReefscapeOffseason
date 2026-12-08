@@ -56,7 +56,6 @@ public class ElevatorSubsystem extends SubsystemBase { // TODO: Automatic zeroin
         configureEncoders();
     }
     private void configureMotors() {
-        // Zero: Lowest position, Positive: Moving up
         motorConfig.MotorOutput.Inverted = InvertedValue.Clockwise_Positive;
         motorConfig.MotorOutput.NeutralMode = NeutralModeValue.Brake;
         motorConfig.CurrentLimits.StatorCurrentLimitEnable = true;

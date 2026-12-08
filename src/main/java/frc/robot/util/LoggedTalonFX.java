@@ -113,9 +113,9 @@ public class LoggedTalonFX extends TalonFX {
         if (loggingPath == null || loggingType == null || loggingVerboseToggle == null) return;
         
         if (loggingType == TalonFXLogType.MECHANISM_POSITION) {
-            Logger.recordOutput(loggingPath + "/Vel", this.getVelocity().getValueAsDouble());
+            Logger.recordOutput(loggingPath + "/Verbose/Vel", this.getVelocity().getValueAsDouble());
         } else if (loggingType == TalonFXLogType.FLYWHEEL_VELOCITY) {
-            Logger.recordOutput(loggingPath + "/Rel Pos", this.getPosition().getValueAsDouble());
+            Logger.recordOutput(loggingPath + "/Verbose/Rel Pos", this.getPosition().getValueAsDouble());
         }
 
         Logger.recordOutput(loggingPath + "/Verbose/Voltage", this.getMotorVoltage().getValueAsDouble());

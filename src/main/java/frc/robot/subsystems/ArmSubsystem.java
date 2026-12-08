@@ -70,14 +70,13 @@ public class ArmSubsystem extends SubsystemBase {
         configureEncoders();
     }
     private void configureMotors() {
-        // Zero: Pointed up, Positive: From pointed up to pointed at the robot's back
-        motorArmConfig.MotorOutput.Inverted = InvertedValue.CounterClockwise_Positive; // TODO
+        motorArmConfig.MotorOutput.Inverted = InvertedValue.CounterClockwise_Positive;
         motorArmConfig.MotorOutput.NeutralMode = NeutralModeValue.Brake;
         motorArmConfig.CurrentLimits.StatorCurrentLimitEnable = true;
         motorArmConfig.CurrentLimits.SupplyCurrentLimitEnable = true;
         motorArmConfig.CurrentLimits.StatorCurrentLimit = 60;
         motorArmConfig.CurrentLimits.SupplyCurrentLimit = 60;
-        motorArmConfig.Feedback.FeedbackSensorSource = FeedbackSensorSourceValue.FusedCANcoder;
+        motorArmConfig.Feedback.FeedbackSensorSource = FeedbackSensorSourceValue.RemoteCANcoder;
         motorArmConfig.Feedback.FeedbackRemoteSensorID = ArmConstants.DeviceIDs.encoderArm;
         motorArmConfig.Feedback.RotorToSensorRatio = ArmConstants.Encoders.motorArmRotorToSensor;
         requestPosArm.applyConfigAndInit(
@@ -89,8 +88,7 @@ public class ArmSubsystem extends SubsystemBase {
             TalonFXLogType.MECHANISM_POSITION, false
         );
 
-        // Zero: Unused, Positive: Intaking
-        motorEndConfig.MotorOutput.Inverted = InvertedValue.Clockwise_Positive; // TODO
+        motorEndConfig.MotorOutput.Inverted = InvertedValue.Clockwise_Positive;
         motorEndConfig.MotorOutput.NeutralMode = NeutralModeValue.Coast;
         motorEndConfig.CurrentLimits.StatorCurrentLimitEnable = true;
         motorEndConfig.CurrentLimits.SupplyCurrentLimitEnable = true;
@@ -106,10 +104,9 @@ public class ArmSubsystem extends SubsystemBase {
         );
     }
     private void configureEncoders() {
-        // Matches the motor
         encoderConfig.MagnetSensor.AbsoluteSensorDiscontinuityPoint = ArmConstants.Encoders.encoderArmDiscontinuityPoint;
         encoderConfig.MagnetSensor.MagnetOffset = ArmConstants.Encoders.encoderArmMagnetOffset;
-        encoderConfig.MagnetSensor.SensorDirection = SensorDirectionValue.Clockwise_Positive; // TODO
+        encoderConfig.MagnetSensor.SensorDirection = SensorDirectionValue.CounterClockwise_Positive;
         encoderArm.getConfigurator().apply(encoderConfig);
         encoderArm.initLogging(
             RobotConstants.LOG_TUNE + "/" + logName + "/Arm Enc", RobotConstants.LOG_ROOT + "/" + logName + "/Arm Enc"

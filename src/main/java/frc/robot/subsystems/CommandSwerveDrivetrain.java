@@ -300,16 +300,16 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
         // Logger.recordOutput(RobotConstants.ROOT_LOG_NAME + "/SYSID/Steer Motor Velocity", getModule(0).getSteerMotor().getVelocity(true).getValueAsDouble());
         // Logger.recordOutput(RobotConstants.ROOT_LOG_NAME + "/SYSID/Steer Motor Voltage", getModule(0).getSteerMotor().getMotorVoltage(true).getValueAsDouble());
 
-        Logger.recordOutput("Rebuilt/Drive/FL/Drive/Motor Volts", getModule(0).getDriveMotor().getMotorVoltage().getValueAsDouble());
-        Logger.recordOutput("Rebuilt/Drive/FL/Drive/Motor Supply Amps", getModule(0).getDriveMotor().getSupplyCurrent().getValueAsDouble());
-        Logger.recordOutput("Rebuilt/Drive/FL/Drive/Motor Stator Amps", getModule(0).getDriveMotor().getTorqueCurrent().getValueAsDouble());
+        Logger.recordOutput("2026Reefscape/Drive/FL/Drive/Motor Volts", getModule(0).getDriveMotor().getMotorVoltage().getValueAsDouble());
+        Logger.recordOutput("2026Reefscape/Drive/FL/Drive/Motor Supply Amps", getModule(0).getDriveMotor().getSupplyCurrent().getValueAsDouble());
+        Logger.recordOutput("2026Reefscape/Drive/FL/Drive/Motor Stator Amps", getModule(0).getDriveMotor().getTorqueCurrent().getValueAsDouble());
 
-        // Logger.recordOutput("Rebuilt/Drive/FL/Steer/Motor Position", getModule(0).getSteerMotor().getPosition().getValueAsDouble());
-        // Logger.recordOutput("Rebuilt/Drive/FL/Steer/Target Position", getModule(0).getTargetState().angle.getRotations());
-        // Logger.recordOutput("Rebuilt/Drive/FL/Steer/Motor Supply Amps", getModule(0).getSteerMotor().getSupplyCurrent().getValueAsDouble());
-        // Logger.recordOutput("Rebuilt/Drive/FL/Steer/Motor Stator Amps", getModule(0).getSteerMotor().getTorqueCurrent().getValueAsDouble());
-        // Logger.recordOutput("Rebuilt/Drive/FL/Drive/Motor Supply Amps", getModule(0).getDriveMotor().getSupplyCurrent().getValueAsDouble());
-        Logger.recordOutput("Rebuilt/Drive/FL/ Swerve Module Drive Speed", getModule(0).getDriveMotor().getVelocity().getValueAsDouble());
+        // Logger.recordOutput("2026Reefscape/Drive/FL/Steer/Motor Position", getModule(0).getSteerMotor().getPosition().getValueAsDouble());
+        // Logger.recordOutput("2026Reefscape/Drive/FL/Steer/Target Position", getModule(0).getTargetState().angle.getRotations());
+        // Logger.recordOutput("2026Reefscape/Drive/FL/Steer/Motor Supply Amps", getModule(0).getSteerMotor().getSupplyCurrent().getValueAsDouble());
+        // Logger.recordOutput("2026Reefscape/Drive/FL/Steer/Motor Stator Amps", getModule(0).getSteerMotor().getTorqueCurrent().getValueAsDouble());
+        // Logger.recordOutput("2026Reefscape/Drive/FL/Drive/Motor Supply Amps", getModule(0).getDriveMotor().getSupplyCurrent().getValueAsDouble());
+        Logger.recordOutput("2026Reefscape/Drive/FL/ Swerve Module Drive Speed", getModule(0).getDriveMotor().getVelocity().getValueAsDouble());
 
 
     }

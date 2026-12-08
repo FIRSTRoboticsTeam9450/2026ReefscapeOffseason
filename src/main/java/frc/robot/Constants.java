@@ -17,7 +17,7 @@ import com.ctre.phoenix6.CANBus;
 public final class Constants {
     public static final class RobotConstants {
         public static final String CANBUS_NAME_DRIVEBASE = "Drivebase";
-        public static final String CANBUS_NAME_MAIN = "UpperCAN";
+        public static final String CANBUS_NAME_MAIN = "CantShoot";
         public static final String CANBUS_NAME_RIO = "rio";
 
         public static final CANBus CANBUS_DRIVEBASE = new CANBus(CANBUS_NAME_DRIVEBASE);
@@ -74,10 +74,10 @@ public final class Constants {
             public static final int encoderArm = 31;
         }
         public static final class Encoders {
-            public static final double motorArmRotorToSensor = 1.0; // TODO
+            public static final double motorArmRotorToSensor = 34.9714285714;
 
-            public static final double encoderArmDiscontinuityPoint = 0.5; // TODO
-            public static final double encoderArmMagnetOffset = 0.0; // TODO
+            public static final double encoderArmDiscontinuityPoint = 0.5;
+            public static final double encoderArmMagnetOffset = 0.023681640625;
         }
         public static final class Controls {
             public static final double posStore = 0.0; // TODO
