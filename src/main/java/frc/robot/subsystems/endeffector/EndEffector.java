@@ -21,20 +21,12 @@ public class EndEffector extends SubsystemBase {
         FAULTED
     }
 
-    private final TalonFX[] motors = createMotors();
+    private final TalonFX motor = new TalonFX(
+            EndEffectorConstants.DeviceIDs.kMotorID, RobotConstants.MAIN_SYSTEMS_CANBUS);
     private final VoltageOut voltageRequest = new VoltageOut(0)
             .withEnableFOC(RobotConstants.ENABLE_FOC);
 
     private EndEffectorState state = EndEffectorState.IDLE;
-
-    private TalonFX[] createMotors() {
-        int[] motorIDs = EndEffectorConstants.DeviceIDs.kMotorIDs;
-        TalonFX[] createdMotors = new TalonFX[motorIDs.length];
-        for (int i = 0; i < motorIDs.length; i++) {
-            createdMotors[i] = new TalonFX(motorIDs[i], RobotConstants.MAIN_SYSTEMS_CANBUS);
-        }
-        return createdMotors;
-    }
 
     public void intakeCoral() {
         state = EndEffectorState.INTAKING_CORAL;
@@ -73,11 +65,11 @@ public class EndEffector extends SubsystemBase {
     }
 
     public double getMotorCurrent() {
-        return motors.length == 0 ? 0.0 : motors[0].getSupplyCurrent().getValueAsDouble();
+        return motor.getSupplyCurrent().getValueAsDouble();
     }
 
     public double getMotorVelocity() {
-        return motors.length == 0 ? 0.0 : motors[0].getVelocity().getValueAsDouble();
+        return motor.getVelocity().getValueAsDouble();
     }
 
     /** Returns a provisional current-and-velocity estimate, not proof of possession. */
@@ -112,9 +104,7 @@ public class EndEffector extends SubsystemBase {
         }
 
         double requestedVoltage = getRequestedVoltage();
-        for (TalonFX motor : motors) {
-            motor.setControl(voltageRequest.withOutput(requestedVoltage));
-        }
+        motor.setControl(voltageRequest.withOutput(requestedVoltage));
 
         Logger.recordOutput("EndEffector/State", state.name());
         Logger.recordOutput("EndEffector/RequestedVoltage", requestedVoltage);

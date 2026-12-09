@@ -5,8 +5,7 @@ public final class EndEffectorConstants {
     private EndEffectorConstants() {}
 
     public static final class DeviceIDs {
-        // Add the actual motor IDs when the end-effector motor count and wiring are confirmed.
-        public static final int[] kMotorIDs = {};
+        public static final int kMotorID = -1; // TODO: Fill in the end-effector motor CAN ID.
     }
 
     // Fill these in after checking roller direction and testing the mechanism.
