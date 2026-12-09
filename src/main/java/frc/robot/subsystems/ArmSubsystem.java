@@ -109,7 +109,7 @@ public class ArmSubsystem extends SubsystemBase {
         encoderConfig.MagnetSensor.SensorDirection = SensorDirectionValue.CounterClockwise_Positive;
         encoderArm.getConfigurator().apply(encoderConfig);
         encoderArm.initLogging(
-            RobotConstants.LOG_TUNE + "/" + logName + "/Arm Enc", RobotConstants.LOG_ROOT + "/" + logName + "/Arm Enc"
+            RobotConstants.LOG_TUNE + "/" + logName + "/Arm Encoder", RobotConstants.LOG_ROOT + "/" + logName + "/Arm Encoder"
         );
     }
 

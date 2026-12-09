@@ -92,11 +92,11 @@ public class LoggedTalonFX extends TalonFX {
         if (loggingPath == null || loggingType == null || loggingVerboseToggle == null) return;
 
         if (loggingType == TalonFXLogType.MECHANISM_POSITION) {
-            Logger.recordOutput(loggingPath + "/Rel Pos", this.getPosition().getValueAsDouble());
+            Logger.recordOutput(loggingPath + "/Rel Pos", this.getPosition().getValueAsDouble() * 360.0, Units.Degrees);
         } else if (loggingType == TalonFXLogType.FLYWHEEL_VELOCITY) {
-            Logger.recordOutput(loggingPath + "/Vel", this.getVelocity().getValueAsDouble());
+            Logger.recordOutput(loggingPath + "/Vel", this.getVelocity().getValueAsDouble() * 360.0, Units.DegreesPerSecond);
         }
-        Logger.recordOutput(loggingPath + "/Accel", this.getAcceleration().getValueAsDouble());
+        Logger.recordOutput(loggingPath + "/Accel", this.getAcceleration().getValueAsDouble() * 360.0, Units.DegreesPerSecondPerSecond);
 
         boolean loggingIsVerbose = loggingVerboseToggle.get();
         if (!loggingIsVerbose && loggingWasVerbose) {
@@ -113,16 +113,16 @@ public class LoggedTalonFX extends TalonFX {
         if (loggingPath == null || loggingType == null || loggingVerboseToggle == null) return;
         
         if (loggingType == TalonFXLogType.MECHANISM_POSITION) {
-            Logger.recordOutput(loggingPath + "/Verbose/Vel", this.getVelocity().getValueAsDouble());
+            Logger.recordOutput(loggingPath + "/Verbose/Vel", this.getVelocity().getValueAsDouble() * 360.0, Units.DegreesPerSecond);
         } else if (loggingType == TalonFXLogType.FLYWHEEL_VELOCITY) {
-            Logger.recordOutput(loggingPath + "/Verbose/Rel Pos", this.getPosition().getValueAsDouble());
+            Logger.recordOutput(loggingPath + "/Verbose/Rel Pos", this.getPosition().getValueAsDouble() * 360.0, Units.Degrees);
         }
 
-        Logger.recordOutput(loggingPath + "/Verbose/Voltage", this.getMotorVoltage().getValueAsDouble());
-        Logger.recordOutput(loggingPath + "/Verbose/Current", this.getSupplyCurrent().getValueAsDouble());
+        Logger.recordOutput(loggingPath + "/Verbose/Voltage", this.getMotorVoltage().getValueAsDouble(), Units.Volts);
+        Logger.recordOutput(loggingPath + "/Verbose/Current", this.getSupplyCurrent().getValueAsDouble(), Units.Amps);
         double tempC = this.getDeviceTemp().getValueAsDouble();
-        Logger.recordOutput(loggingPath + "/Verbose/Temp C", tempC);
-        Logger.recordOutput(loggingPath + "/Verbose/Temp F", Units.Fahrenheit.convertFrom(tempC, Units.Celsius));
+        Logger.recordOutput(loggingPath + "/Verbose/Temp C", tempC, Units.Celsius);
+        Logger.recordOutput(loggingPath + "/Verbose/Temp F", Units.Fahrenheit.convertFrom(tempC, Units.Celsius), Units.Fahrenheit);
     }
 
     /** Verbose logging latches to true after being set to true once. */

@@ -5,6 +5,8 @@ import org.littletonrobotics.junction.Logger;
 import com.ctre.phoenix6.CANBus;
 import com.ctre.phoenix6.hardware.CANcoder;
 
+import edu.wpi.first.units.Units;
+
 public class LoggedCANcoder extends CANcoder {
     // ========== Constructors copied from the CANcoder code ========== //
 
@@ -70,8 +72,8 @@ public class LoggedCANcoder extends CANcoder {
     public void publishLogs() {
         if (loggingPath == null) return;
 
-        Logger.recordOutput(loggingPath + "/Rel Pos", this.getPosition().getValueAsDouble());
-        Logger.recordOutput(loggingPath + "/Abs Pos", this.getAbsolutePosition().getValueAsDouble());
-        Logger.recordOutput(loggingPath + "/Vel", this.getVelocity().getValueAsDouble());
+        Logger.recordOutput(loggingPath + "/Rel Pos", this.getPosition().getValueAsDouble() * 360.0, Units.Degrees);
+        Logger.recordOutput(loggingPath + "/Abs Pos", this.getAbsolutePosition().getValueAsDouble() * 360.0, Units.Degrees);
+        Logger.recordOutput(loggingPath + "/Vel", this.getVelocity().getValueAsDouble() * 360.0, Units.DegreesPerSecond);
     }
 }
