@@ -31,6 +31,10 @@ public final class ElevatorConstants {
     public static final double kCarriageMetersPerMotorRotation = kBeltMetersPerMotorRotation;
     public static final double kPositionToleranceMeters = 0.025; // Tune after measuring the carriage.
 
+    // Placeholder motor-rotation bounds. Measure after confirming the belt conversion and elevator zero.
+    public static final double kMinimumMotorPositionRotations = 0.0;
+    public static final double kMaximumMotorPositionRotations = 0.0;
+
     // Named Reefscape positions. Values stay separate so the team can tune every goal.
     public static final double kEmptyArmDefaultHeightMeters = Double.NaN; // Slightly raised for coral readiness.
     public static final double kCoralPickupHeightMeters = Double.NaN;

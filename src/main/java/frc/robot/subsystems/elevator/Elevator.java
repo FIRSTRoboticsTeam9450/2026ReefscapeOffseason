@@ -70,6 +70,11 @@ public class Elevator extends SubsystemBase {
         motorConfig.Slot0.GravityType = GravityTypeValue.Elevator_Static;
         motorConfig.MotionMagic.MotionMagicCruiseVelocity = ElevatorConstants.kMotionMagicCruiseVelocity;
         motorConfig.MotionMagic.MotionMagicAcceleration = ElevatorConstants.kMotionMagicAcceleration;
+        motorConfig.SoftwareLimitSwitch.ReverseSoftLimitThreshold =
+                ElevatorConstants.kMinimumMotorPositionRotations;
+        motorConfig.SoftwareLimitSwitch.ForwardSoftLimitThreshold =
+                ElevatorConstants.kMaximumMotorPositionRotations;
+        // TODO: Enable both soft-limit flags after the carriage scale and zero are measured.
         leaderMotor.getConfigurator().apply(motorConfig);
 
         TalonFXConfiguration followerConfig = new TalonFXConfiguration();

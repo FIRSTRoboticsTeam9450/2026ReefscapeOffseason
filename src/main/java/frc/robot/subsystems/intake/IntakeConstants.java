@@ -12,6 +12,9 @@ public final class IntakeConstants {
     // Deployment motor positions in integrated motor rotations. Set after measuring the mechanism.
     public static final double kStowedPositionRotations = 0.0;
     public static final double kDeployedPositionRotations = 0.0;
+    // Placeholder integrated-motor-rotation bounds for the deployment motor.
+    public static final double kMinimumDeploymentPositionRotations = 0.0;
+    public static final double kMaximumDeploymentPositionRotations = 0.0;
     public static final double kDeploymentKp = 0.0;
     public static final double kDeploymentCruiseVelocity = 0.0;
     public static final double kDeploymentAcceleration = 0.0;

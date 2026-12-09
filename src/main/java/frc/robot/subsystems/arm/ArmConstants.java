@@ -25,6 +25,10 @@ public final class ArmConstants {
         return kMotorRotationsPerArmRotation / kMotorRotationsPerCANcoderRotation;
     }
 
+    // Placeholder arm rotations, as reported through the Talon's CANcoder feedback.
+    public static final double kMinimumArmPositionRotations = 0.0;
+    public static final double kMaximumArmPositionRotations = 0.0;
+
     // Reefscape arm angles in degrees. Fill these in from the robot's measured positions.
     public static final double kEmptyArmDefaultAngleDegrees = Double.NaN;
     public static final double kCoralPickupAngleDegrees = Double.NaN;

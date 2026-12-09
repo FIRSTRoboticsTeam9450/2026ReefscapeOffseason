@@ -53,6 +53,11 @@ public class Intake extends SubsystemBase {
         deploymentConfig.Slot0.kP = IntakeConstants.kDeploymentKp;
         deploymentConfig.MotionMagic.MotionMagicCruiseVelocity = IntakeConstants.kDeploymentCruiseVelocity;
         deploymentConfig.MotionMagic.MotionMagicAcceleration = IntakeConstants.kDeploymentAcceleration;
+        deploymentConfig.SoftwareLimitSwitch.ReverseSoftLimitThreshold =
+                IntakeConstants.kMinimumDeploymentPositionRotations;
+        deploymentConfig.SoftwareLimitSwitch.ForwardSoftLimitThreshold =
+                IntakeConstants.kMaximumDeploymentPositionRotations;
+        // TODO: Enable both soft-limit flags after the deployment range and sensor zero are measured.
         deploymentMotor.getConfigurator().apply(deploymentConfig);
 
         TalonFXConfiguration rollerConfig = new TalonFXConfiguration();

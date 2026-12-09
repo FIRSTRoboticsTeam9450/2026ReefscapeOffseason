@@ -88,6 +88,11 @@ public class Arm extends SubsystemBase {
         motorConfig.Slot0.GravityType = GravityTypeValue.Arm_Cosine;
         motorConfig.MotionMagic.MotionMagicCruiseVelocity = ArmConstants.kMotionMagicCruiseVelocity;
         motorConfig.MotionMagic.MotionMagicAcceleration = ArmConstants.kMotionMagicAcceleration;
+        motorConfig.SoftwareLimitSwitch.ReverseSoftLimitThreshold =
+                ArmConstants.kMinimumArmPositionRotations;
+        motorConfig.SoftwareLimitSwitch.ForwardSoftLimitThreshold =
+                ArmConstants.kMaximumArmPositionRotations;
+        // TODO: Enable both soft-limit flags after the CANcoder scale, offset, and arm bounds are measured.
         armMotor.getConfigurator().apply(motorConfig);
 
         if (armFollower != null) {
