@@ -19,10 +19,11 @@ import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants.ElevatorConstants;
 import frc.robot.Constants.RobotConstants;
 import frc.robot.util.LoggedDynamicMotionMagicVoltage;
+import frc.robot.util.LoggedTalonFXZeroer;
 import frc.robot.util.LoggedTalonFX;
 import frc.robot.util.LoggedTalonFX.TalonFXLogType;
 
-public class ElevatorSubsystem extends SubsystemBase { // TODO: Automatic zeroing (including a state)
+public class ElevatorSubsystem extends SubsystemBase {
     public final String logName = "Elevator";
 
     public enum ElevatorState {
@@ -32,10 +33,11 @@ public class ElevatorSubsystem extends SubsystemBase { // TODO: Automatic zeroin
         L3,
         L4,
         ALGAE,
+        ZEROING,
         MANUAL
     }
 
-    private ElevatorState state = ElevatorState.STORE;
+    private ElevatorState state = ElevatorState.ZEROING;
 
     private LoggedTalonFX motorFront = new LoggedTalonFX(ElevatorConstants.DeviceIDs.motorFront, RobotConstants.CANBUS_MAIN);
     private LoggedTalonFX motorBackFollow = new LoggedTalonFX(ElevatorConstants.DeviceIDs.motorBack, RobotConstants.CANBUS_MAIN);
@@ -45,7 +47,10 @@ public class ElevatorSubsystem extends SubsystemBase { // TODO: Automatic zeroin
     private LoggedDynamicMotionMagicVoltage requestPos = new LoggedDynamicMotionMagicVoltage(
         RobotConstants.LOG_TUNE + "/" + logName, RobotConstants.LOG_ROOT + "/" + logName, RobotConstants.ENABLE_FOC, ElevatorConstants.Controls.posStore,
         0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0
-    ); // TODO
+    ); // TODO: Tuning
+    private LoggedTalonFXZeroer requestZero = new LoggedTalonFXZeroer(
+        RobotConstants.LOG_TUNE + "/" + logName, RobotConstants.LOG_ROOT + "/" + logName, RobotConstants.ENABLE_FOC, ElevatorConstants.Controls.voltsZeroing, ElevatorConstants.Controls.timeZeroing
+    );
 
     private LoggedNetworkNumber logManualPos = new LoggedNetworkNumber(
         RobotConstants.LOG_TUNE + "/" + logName + "/Manual Set Pos", 0.0
@@ -75,6 +80,7 @@ public class ElevatorSubsystem extends SubsystemBase { // TODO: Automatic zeroin
             RobotConstants.LOG_TUNE + "/" + logName, RobotConstants.LOG_ROOT + "/" + logName,
             TalonFXLogType.MECHANISM_POSITION, false
         );
+        requestZero.setZeroing(motorFront);
     }
     private void configureEncoders() {
     }
@@ -104,6 +110,15 @@ public class ElevatorSubsystem extends SubsystemBase { // TODO: Automatic zeroin
             case ALGAE:
                 requestPos.setPos(ElevatorConstants.Controls.posAlgae);
                 break;
+
+            case ZEROING:
+                requestZero.updateZeroing();
+                if (requestZero.getZeroed()) {
+                    motorFront.setPosition(0.0);
+                    motorBackFollow.setPosition(0.0);
+                    state = ElevatorState.STORE;
+                }
+                break;
             case MANUAL:
                 requestPos.setPos(logManualPos.get());
                 break;
@@ -112,6 +127,7 @@ public class ElevatorSubsystem extends SubsystemBase { // TODO: Automatic zeroin
     private void publishLogs() {
         Logger.recordOutput(RobotConstants.LOG_ROOT + "/" + logName + "/State", state);
         requestPos.publishLogs();
+        requestZero.publishLogs();
         motorFront.publishLogs();
     }
 
@@ -120,11 +136,6 @@ public class ElevatorSubsystem extends SubsystemBase { // TODO: Automatic zeroin
     }
     public Command setStateCmd(ElevatorState newState) {
         return new InstantCommand(() -> setState(newState));
-    }
-
-    public void setZero() {
-        motorFront.setPosition(0.0);
-        motorBackFollow.setPosition(0.0);
     }
 
     private static ElevatorSubsystem INSTANCE;
