@@ -33,20 +33,11 @@ import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.RobotModeTriggers;
-import edu.wpi.first.wpilibj2.command.button.Trigger;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine.Direction;
 
-/**
- * This class is where the bulk of the robot should be declared. Since Command-based is a
- * "declarative" paradigm, very little robot logic should actually be handled in the {@link Robot}
- * periodic methods (other than the scheduler calls). Instead, the structure of the robot (including
- * subsystems, commands, and trigger mappings) should be declared here.
- */
 public class RobotContainer {
-  // The robot's subsystems and commands are defined here...
   public static final CommandSwerveDrivetrain drivetrain = TunerConstants.createDrivetrain();
 
-  // Replace with CommandPS4Controller or CommandJoystick if needed
   public static final CommandXboxController DRIVER = new CommandXboxController(RobotConstants.DRIVER_CONTROLLER_PORT);
   public static final CommandXboxController OPERATOR = new CommandXboxController(RobotConstants.OPERATOR_CONTROLLER_PORT);
 
@@ -59,10 +50,6 @@ public class RobotContainer {
   
   public static final boolean enableSysIdKeybinds = false; // Enable SysID keybinds, and disable conflicting keybinds!
 
-  /**
-   * Woojins Drive: 117.4, 0.054, 91.4, 0.76, 0.1, 0.01
-   * Woojins Rotate: 120.1, 0.145, 92.2, 0.362, 0.035, 0.03
-   */
   public static BezierCurve driveBezier = new BezierCurve("drive", 151.0, 0.137, 116, 0.646, 0.1, 0.01);
   public static BezierCurve rotateBezier = new BezierCurve("rotate", 164.8, 0.093, 100, 0.84, 0.035, 0.03);
   
@@ -87,30 +74,15 @@ public class RobotContainer {
 
   private final LoggedDashboardChooser<Command> autoChooser = new LoggedDashboardChooser<>("2026Reefscape/Auto Chooser");
 
-  /** The container for the robot. Contains subsystems, IO devices, and commands. */
   public RobotContainer() {
-    // Configure the trigger bindings
     configureBindings();
-    configureNamedCommands();
     configureAutos();
   }
 
-  /**
-   * Use this method to define your trigger->command mappings. Triggers can be created via the
-   * {@link Trigger#Trigger(java.util.function.BooleanSupplier)} constructor with an arbitrary
-   * predicate, or via the named factories in {@link
-   * edu.wpi.first.wpilibj2.command.button.CommandGenericHID}'s subclasses for {@link
-   * CommandXboxController Xbox}/{@link edu.wpi.first.wpilibj2.command.button.CommandPS4Controller
-   * PS4} controllers or {@link edu.wpi.first.wpilibj2.command.button.CommandJoystick Flight
-   * joysticks}.
-   */
   private void configureBindings() {
-    /* ========== SWERVE KEYBINDS ========== */
-    // Drive
+    // Swerve
     drivetrain.setDefaultCommand(
       drivetrain.applyRequest(() -> {
-        // double driveX = driveXAccelLimiter.calculate(-driveBezier.getOutput(DRIVER.getLeftY())  * maxSpeed);
-        // double driveY = driveYAccelLimiter.calculate(-driveBezier.getOutput(DRIVER.getLeftX())  * maxSpeed);
         double driveX = DRIVER.getLeftY();
         double driveY = DRIVER.getLeftX();
         boolean xNegative = driveX < 0;
@@ -135,43 +107,26 @@ public class RobotContainer {
         double xUsed = speed * Math.cos(rotation);
         double yUsed = speed * Math.sin(rotation);
         
-        // double rotate = -rotateBezier.getOutput(DRIVER.getRightX()) * maxAngularRate;
         double rotate = DRIVER.getRightX();
         boolean xRotatePositive = rotate > 0;
         rotate = xRotatePositive ? (Math.pow(rotate, 2) * -1.0) * maxAngularRate : Math.pow(rotate, 2) * maxAngularRate;
 
-        return drive.withVelocityX(slewMode ? driveX : yUsed) // Drive forward with negative Y (forward)
-          .withVelocityY(slewMode ? driveY : xUsed) // Drive left with negative X (left)
-          .withRotationalRate(slewMode ? driveRotate : rotate); // Drive counterclockwise with negative X (left)
-        
-        // return drive.withVelocityX(slewMode ? driveX : -driveBezier.getOutput(DRIVER.getLeftY())  * maxSpeed) // Drive forward with negative Y (forward)
-        //   .withVelocityY(slewMode ? driveY : (-driveBezier.getOutput(DRIVER.getLeftX()) * maxSpeed)) // Drive left with negative X (left)
-        //   .withRotationalRate(slewMode ? driveRotate : -rotateBezier.getOutput(DRIVER.getRightX()) * maxAngularRate); // Drive counterclockwise with negative X (left)
+        return drive.withVelocityX(slewMode ? driveX : yUsed)
+          .withVelocityY(slewMode ? driveY : xUsed)
+          .withRotationalRate(slewMode ? driveRotate : rotate);
       })
     );
-    
-    // Idle
+
     final var idle = new SwerveRequest.Idle();
     RobotModeTriggers.disabled().whileTrue(
       drivetrain.applyRequest(() -> idle).ignoringDisable(true)
     );
-    
-    // Log
     drivetrain.registerTelemetry(logger::telemeterize);
-    
 
-    /* ========== DRIVER KEYBINDS ========== */
-    // Normal
-
-    // No SysID
     if (!enableSysIdKeybinds) {
         DRIVER.y().onTrue(new ResetIMU(drivetrain));
     }
-    
-    
 
-    /* ========== TESTING KEYBINDS ========== */
-    // SysID
     if (enableSysIdKeybinds) {
       DRIVER.back().and(DRIVER.y()).whileTrue(drivetrain.sysIdDynamic(Direction.kForward));
       DRIVER.back().and(DRIVER.x()).whileTrue(drivetrain.sysIdDynamic(Direction.kReverse));
@@ -182,9 +137,7 @@ public class RobotContainer {
     configureMechanismBindings();
   }
 
-  /** Operator controls call subsystem methods here; mechanism code does not read controllers. */
   private void configureMechanismBindings() {
-    // Arm and elevator requests should go through Coordination once its transition logic is added.
     OPERATOR.a().onTrue(new InstantCommand(intake::deploy, intake));
     OPERATOR.b().onTrue(new InstantCommand(intake::stow, intake));
     OPERATOR.rightBumper()
@@ -224,15 +177,8 @@ public class RobotContainer {
         .onFalse(new InstantCommand(endEffector::stop, endEffector));
   }
 
-  private void configureNamedCommands() {
-    // Register short mechanism actions here for PathPlanner event markers.
-    // Keep multi-mechanism sequencing in Coordination, which you can build next.
-  }
-
   private void configureAutos() {
     autoChooser.addDefaultOption("Do Nothing", Commands.none());
-    // Add autos as they are created, for example:
-    // autoChooser.addOption("Example Auto", drivetrain.getAutoPath("Example Auto", false));
   }
 
   public ChassisSpeeds getRobotFieldCentricVeloc() {
@@ -243,13 +189,7 @@ public class RobotContainer {
       );
   }
 
-  /**
-   * Use this to pass the autonomous command to the main {@link Robot} class.
-   *
-   * @return the command to run in autonomous
-   */
   public Command getAutonomousCommand() {
-    // An example command will be run in autonomous
     return autoChooser.get();
   }
 }

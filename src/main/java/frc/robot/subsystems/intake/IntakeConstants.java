@@ -1,6 +1,5 @@
 package frc.robot.subsystems.intake;
 
-/** Intake hardware values and motor setpoints. */
 public final class IntakeConstants {
     private IntakeConstants() {}
 

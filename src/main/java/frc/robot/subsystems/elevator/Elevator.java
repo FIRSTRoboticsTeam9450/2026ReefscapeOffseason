@@ -13,7 +13,6 @@ import com.ctre.phoenix6.signals.NeutralModeValue;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants.RobotConstants;
 
-/** Controls the two-motor Reefscape elevator. */
 public class Elevator extends SubsystemBase {
     public enum ElevatorState {
         IDLE,
@@ -74,7 +73,7 @@ public class Elevator extends SubsystemBase {
                 ElevatorConstants.kMinimumMotorPositionRotations;
         motorConfig.SoftwareLimitSwitch.ForwardSoftLimitThreshold =
                 ElevatorConstants.kMaximumMotorPositionRotations;
-        // TODO: Enable both soft-limit flags after the carriage scale and zero are measured.
+        // Enable the limits after measuring the carriage scale and zero.
         leaderMotor.getConfigurator().apply(motorConfig);
 
         TalonFXConfiguration followerConfig = new TalonFXConfiguration();
@@ -90,7 +89,6 @@ public class Elevator extends SubsystemBase {
         state = ElevatorState.MOVING;
     }
 
-    /** Requests one of the named elevator goals. */
     public void moveToGoal(ElevatorGoal goal) {
         switch (goal) {
             case STORE -> setTargetHeightMeters(ElevatorConstants.kStoreHeightMeters);
@@ -115,7 +113,6 @@ public class Elevator extends SubsystemBase {
         }
     }
 
-    /** Holds the current encoder position. */
     public void holdCurrentPosition() {
         targetHeightMeters = getHeightMeters();
         state = ElevatorState.HOLDING;

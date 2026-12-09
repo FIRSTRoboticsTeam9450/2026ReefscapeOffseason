@@ -12,7 +12,6 @@ import edu.wpi.first.wpilibj.DigitalInput;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants.RobotConstants;
 
-/** Runs coral through the transfer and reads the existing cradle beam break. */
 public class Transfer extends SubsystemBase {
     public enum TransferState {
         INTAKING,
@@ -54,7 +53,6 @@ public class Transfer extends SubsystemBase {
         return state;
     }
 
-    /** True when the cradle beam break reports coral present. */
     public boolean isCoralInCradle() {
         if (cradleBeamBreak == null) {
             return false;

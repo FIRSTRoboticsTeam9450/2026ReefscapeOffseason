@@ -6,23 +6,13 @@ package frc.robot;
 
 import com.ctre.phoenix6.CANBus;
 
-/**
- * The Constants class provides a convenient place for teams to hold robot-wide numerical or boolean
- * constants. This class should not be used for any other purpose. All constants should be declared
- * globally (i.e. public static). Do not put anything functional in this class.
- *
- * <p>It is advised to statically import this class (or one of its inner classes) wherever the
- * constants are needed, to reduce verbosity.
- */
 public final class Constants {
   public static final class RobotConstants {
     public static final String DRIVEBASE_CANBUS_NAME = "Drivebase";
     public static final String MAIN_SYSTEMS_CANBUS_NAME = "UpperCAN";
-    public static final String RIO_BUS_NAME = "rio";
 
     public static final CANBus DRIVEBASE_CANBUS = new CANBus(DRIVEBASE_CANBUS_NAME);
     public static final CANBus MAIN_SYSTEMS_CANBUS = new CANBus(MAIN_SYSTEMS_CANBUS_NAME);
-    public static final CANBus RIO_BUS = new CANBus(RIO_BUS_NAME);
 
     public static final boolean ENABLE_FOC = true;
 

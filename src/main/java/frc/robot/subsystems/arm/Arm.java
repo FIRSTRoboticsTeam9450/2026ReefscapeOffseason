@@ -17,7 +17,6 @@ import com.ctre.phoenix6.signals.SensorDirectionValue;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants.RobotConstants;
 
-/** Controls arm rotation. End-effector rollers are controlled by EndEffector. */
 public class Arm extends SubsystemBase {
     public enum ArmState {
         IDLE,
@@ -92,7 +91,7 @@ public class Arm extends SubsystemBase {
                 ArmConstants.kMinimumArmPositionRotations;
         motorConfig.SoftwareLimitSwitch.ForwardSoftLimitThreshold =
                 ArmConstants.kMaximumArmPositionRotations;
-        // TODO: Enable both soft-limit flags after the CANcoder scale, offset, and arm bounds are measured.
+        // Enable the limits after measuring the CANcoder scale, offset, and arm range.
         armMotor.getConfigurator().apply(motorConfig);
 
         if (armFollower != null) {
@@ -110,7 +109,6 @@ public class Arm extends SubsystemBase {
         state = ArmState.MOVING;
     }
 
-    /** Requests one of the named Reefscape arm positions. */
     public void moveToGoal(ArmGoal goal) {
         requestedGoal = goal;
         targetAngleDegrees = switch (goal) {
@@ -136,7 +134,6 @@ public class Arm extends SubsystemBase {
         state = ArmState.MOVING;
     }
 
-    /** Holds the current CANcoder position. */
     public void holdCurrentPosition() {
         targetAngleDegrees = getAngleDegrees();
         state = ArmState.HOLDING;

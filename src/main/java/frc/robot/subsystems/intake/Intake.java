@@ -12,7 +12,6 @@ import com.ctre.phoenix6.signals.NeutralModeValue;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants.RobotConstants;
 
-/** Controls intake deployment and intake rollers independently. */
 public class Intake extends SubsystemBase {
     public enum DeploymentState {
         IDLE,
@@ -57,7 +56,7 @@ public class Intake extends SubsystemBase {
                 IntakeConstants.kMinimumDeploymentPositionRotations;
         deploymentConfig.SoftwareLimitSwitch.ForwardSoftLimitThreshold =
                 IntakeConstants.kMaximumDeploymentPositionRotations;
-        // TODO: Enable both soft-limit flags after the deployment range and sensor zero are measured.
+        // Enable the limits after measuring the deployment range and sensor zero.
         deploymentMotor.getConfigurator().apply(deploymentConfig);
 
         TalonFXConfiguration rollerConfig = new TalonFXConfiguration();

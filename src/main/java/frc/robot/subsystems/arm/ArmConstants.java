@@ -3,7 +3,6 @@ package frc.robot.subsystems.arm;
 import com.ctre.phoenix6.signals.MotorAlignmentValue;
 import com.ctre.phoenix6.signals.InvertedValue;
 
-/** Arm hardware values and Motion Magic tuning. */
 public final class ArmConstants {
     private ArmConstants() {}
 

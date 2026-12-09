@@ -4,7 +4,6 @@ import org.littletonrobotics.junction.Logger;
 
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
-/** Stores the selected Reefscape coral level and side. */
 public class Coordination extends SubsystemBase {
     public enum CoralLevel {
         L1,
@@ -22,14 +21,10 @@ public class Coordination extends SubsystemBase {
     private CoralLevel selectedCoralLevel = CoralLevel.L1;
     private ScoringSide selectedScoringSide = ScoringSide.UNSELECTED;
 
-    public Coordination() {}
-
-    /** Selects a coral height only. It does not move or score the mechanisms. */
     public void selectCoralLevel(CoralLevel level) {
         selectedCoralLevel = level;
     }
 
-    /** Side selection is kept separate from the coral level. */
     public void selectScoringSide(ScoringSide side) {
         selectedScoringSide = side;
     }

@@ -1,6 +1,5 @@
 package frc.robot.subsystems.endeffector;
 
-/** End-effector motor IDs, voltages, and provisional possession thresholds. */
 public final class EndEffectorConstants {
     private EndEffectorConstants() {}
 
@@ -16,7 +15,4 @@ public final class EndEffectorConstants {
     public static final double kCoralOuttakeVoltage = 0.0;
     public static final double kAlgaeOuttakeVoltage = 0.0;
 
-    // Optional, provisional evidence only; this does not prove possession.
-    public static final double kPossiblePieceCurrentAmps = Double.NaN;
-    public static final double kPossiblePieceMaxVelocityRotationsPerSecond = Double.NaN;
 }

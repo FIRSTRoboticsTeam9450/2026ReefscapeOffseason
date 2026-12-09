@@ -1,6 +1,5 @@
 package frc.robot.subsystems.transfer;
 
-/** Transfer motor and cradle beam-break values. */
 public final class TransferConstants {
     private TransferConstants() {}
 

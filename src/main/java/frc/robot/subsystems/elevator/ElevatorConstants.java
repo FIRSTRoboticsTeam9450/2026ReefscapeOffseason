@@ -5,7 +5,6 @@ import com.ctre.phoenix6.signals.InvertedValue;
 
 import edu.wpi.first.math.util.Units;
 
-/** Elevator hardware values and Motion Magic tuning. */
 public final class ElevatorConstants {
     private ElevatorConstants() {}
 
@@ -18,7 +17,6 @@ public final class ElevatorConstants {
     public static final MotorAlignmentValue kFollowerAlignment = MotorAlignmentValue.Aligned;
     public static final InvertedValue kLeaderInverted = InvertedValue.CounterClockwise_Positive;
 
-    // Supplied Reefscape measurements.
     public static final double kGearReduction = 4.5;
     public static final double kPulleyDiameterInches = 1.5;
     public static final double kBeltMetersPerMotorRotation =
@@ -35,7 +33,7 @@ public final class ElevatorConstants {
     public static final double kMinimumMotorPositionRotations = 0.0;
     public static final double kMaximumMotorPositionRotations = 0.0;
 
-    // Named Reefscape positions. Values stay separate so the team can tune every goal.
+    // Reefscape scoring positions.
     public static final double kEmptyArmDefaultHeightMeters = Double.NaN; // Slightly raised for coral readiness.
     public static final double kCoralPickupHeightMeters = Double.NaN;
 
@@ -48,7 +46,6 @@ public final class ElevatorConstants {
     public static final double kCoralL4IntakeSideHeightMeters = Double.NaN;
     public static final double kCoralL4NonIntakeSideHeightMeters = Double.NaN;
 
-    // ALGAE_INTAKE is also the ground / processor positioning height from the original spec.
     public static final double kAlgaeIntakeHeightMeters = Double.NaN;
     public static final double kAlgaeStoreHeightMeters = Double.NaN;
     public static final double kAlgaeBetweenL2L3IntakeSideHeightMeters = Double.NaN;

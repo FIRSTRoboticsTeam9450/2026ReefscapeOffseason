@@ -8,7 +8,6 @@ import com.ctre.phoenix6.hardware.TalonFX;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants.RobotConstants;
 
-/** Controls coral and algae rollers independently from arm rotation. */
 public class EndEffector extends SubsystemBase {
     public enum EndEffectorState {
         IDLE,
@@ -17,8 +16,7 @@ public class EndEffector extends SubsystemBase {
         INTAKING_ALGAE,
         HOLDING_ALGAE,
         OUTTAKING_CORAL,
-        OUTTAKING_ALGAE,
-        FAULTED
+        OUTTAKING_ALGAE
     }
 
     private final TalonFX motor = new TalonFX(
@@ -56,10 +54,6 @@ public class EndEffector extends SubsystemBase {
         state = EndEffectorState.IDLE;
     }
 
-    public void setState(EndEffectorState newState) {
-        state = newState;
-    }
-
     public EndEffectorState getState() {
         return state;
     }
@@ -72,17 +66,6 @@ public class EndEffector extends SubsystemBase {
         return motor.getVelocity().getValueAsDouble();
     }
 
-    /** Returns a provisional current-and-velocity estimate, not proof of possession. */
-    public boolean isGamePiecePossiblyHeld() {
-        double currentThreshold = EndEffectorConstants.kPossiblePieceCurrentAmps;
-        double velocityThreshold = EndEffectorConstants.kPossiblePieceMaxVelocityRotationsPerSecond;
-        if (!Double.isFinite(currentThreshold) || !Double.isFinite(velocityThreshold)) {
-            return false;
-        }
-        return getMotorCurrent() >= currentThreshold
-                && Math.abs(getMotorVelocity()) <= velocityThreshold;
-    }
-
     private double getRequestedVoltage() {
         return switch (state) {
             case INTAKING_CORAL -> EndEffectorConstants.kCoralIntakeVoltage;
@@ -91,18 +74,12 @@ public class EndEffector extends SubsystemBase {
             case HOLDING_ALGAE -> EndEffectorConstants.kAlgaeHoldVoltage;
             case OUTTAKING_CORAL -> EndEffectorConstants.kCoralOuttakeVoltage;
             case OUTTAKING_ALGAE -> EndEffectorConstants.kAlgaeOuttakeVoltage;
-            case IDLE, FAULTED -> 0.0;
+            case IDLE -> 0.0;
         };
     }
 
     @Override
     public void periodic() {
-        if (state == EndEffectorState.INTAKING_CORAL && isGamePiecePossiblyHeld()) {
-            state = EndEffectorState.HOLDING_CORAL;
-        } else if (state == EndEffectorState.INTAKING_ALGAE && isGamePiecePossiblyHeld()) {
-            state = EndEffectorState.HOLDING_ALGAE;
-        }
-
         double requestedVoltage = getRequestedVoltage();
         motor.setControl(voltageRequest.withOutput(requestedVoltage));
 
@@ -110,6 +87,5 @@ public class EndEffector extends SubsystemBase {
         Logger.recordOutput("EndEffector/RequestedVoltage", requestedVoltage);
         Logger.recordOutput("EndEffector/MotorCurrent", getMotorCurrent());
         Logger.recordOutput("EndEffector/MotorVelocity", getMotorVelocity());
-        Logger.recordOutput("EndEffector/PossiblyHasGamePiece", isGamePiecePossiblyHeld());
     }
 }

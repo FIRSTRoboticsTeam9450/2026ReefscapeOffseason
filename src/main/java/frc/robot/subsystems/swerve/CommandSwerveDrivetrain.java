@@ -68,8 +68,7 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
             null,        // Use default ramp rate (1 V/s)
             Volts.of(4), // Reduce dynamic step voltage to 4 V to prevent brownout
             null,        // Use default timeout (10 s)
-            // Log state with SignalLogger class
-            state -> Logger.recordOutput("2026Reefscape/SysIdTranslation_State", state.toString())//SignalLogger.writeString("SysIdTranslation_State", state.toString())
+            state -> Logger.recordOutput("2026Reefscape/SysIdTranslation_State", state.toString())
         ),
         new SysIdRoutine.Mechanism(
             output -> setControl(m_translationCharacterization.withVolts(output)),
@@ -85,8 +84,7 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
             null,        // Use default ramp rate (1 V/s)
             Volts.of(7), // Use dynamic voltage of 7 V
             null,        // Use default timeout (10 s)
-            // Log state with SignalLogger class
-            state -> Logger.recordOutput("2026Reefscape/SysIdSteer_State", state.toString())//SignalLogger.writeString("SysIdSteer_State", state.toString())
+            state -> Logger.recordOutput("2026Reefscape/SysIdSteer_State", state.toString())
         ),
         new SysIdRoutine.Mechanism(
             volts -> setControl(m_steerCharacterization.withVolts(volts)),
@@ -108,8 +106,7 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
             /* This is in radians per second, but SysId only supports "volts" */
             Volts.of(Math.PI),
             null, // Use default timeout (10 s)
-            // Log state with SignalLogger class
-            state -> Logger.recordOutput("2026Reefscape/SysIdRotation_State", state.toString()) //SignalLogger.writeString("SysIdRotation_State", state.toString())
+            state -> Logger.recordOutput("2026Reefscape/SysIdRotation_State", state.toString())
         ),
         new SysIdRoutine.Mechanism(
             output -> {
@@ -291,26 +288,6 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
                 m_hasAppliedOperatorPerspective = true;
             });
         }
-        // Logger.recordOutput("2026Reefscape/SYSID/Motor Position", getModule(0).getDriveMotor().getPosition(true).getValueAsDouble());
-        // Logger.recordOutput("2026Reefscape/SYSID/Motor Velocity", getModule(0).getDriveMotor().getVelocity(true).getValueAsDouble());
-        // Logger.recordOutput("2026Reefscape/SYSID/Motor Voltage", getModule(0).getDriveMotor().getMotorVoltage(true).getValueAsDouble());
-
-        // Logger.recordOutput("2026Reefscape/SYSID/Steer Motor Position", getModule(0).getSteerMotor().getPosition(true).getValueAsDouble());
-        // Logger.recordOutput("2026Reefscape/SYSID/Steer Motor Velocity", getModule(0).getSteerMotor().getVelocity(true).getValueAsDouble());
-        // Logger.recordOutput("2026Reefscape/SYSID/Steer Motor Voltage", getModule(0).getSteerMotor().getMotorVoltage(true).getValueAsDouble());
-
-        Logger.recordOutput("Rebuilt/Drive/FL/Drive/Motor Volts", getModule(0).getDriveMotor().getMotorVoltage().getValueAsDouble());
-        Logger.recordOutput("Rebuilt/Drive/FL/Drive/Motor Supply Amps", getModule(0).getDriveMotor().getSupplyCurrent().getValueAsDouble());
-        Logger.recordOutput("Rebuilt/Drive/FL/Drive/Motor Stator Amps", getModule(0).getDriveMotor().getTorqueCurrent().getValueAsDouble());
-
-        // Logger.recordOutput("Rebuilt/Drive/FL/Steer/Motor Position", getModule(0).getSteerMotor().getPosition().getValueAsDouble());
-        // Logger.recordOutput("Rebuilt/Drive/FL/Steer/Target Position", getModule(0).getTargetState().angle.getRotations());
-        // Logger.recordOutput("Rebuilt/Drive/FL/Steer/Motor Supply Amps", getModule(0).getSteerMotor().getSupplyCurrent().getValueAsDouble());
-        // Logger.recordOutput("Rebuilt/Drive/FL/Steer/Motor Stator Amps", getModule(0).getSteerMotor().getTorqueCurrent().getValueAsDouble());
-        // Logger.recordOutput("Rebuilt/Drive/FL/Drive/Motor Supply Amps", getModule(0).getDriveMotor().getSupplyCurrent().getValueAsDouble());
-        Logger.recordOutput("Rebuilt/Drive/FL/ Swerve Module Drive Speed", getModule(0).getDriveMotor().getVelocity().getValueAsDouble());
-
-
     }
 
     private void startSimThread() {
