@@ -1,3 +1,4 @@
+// TODO: Re-generate
 package frc.robot.subsystems.swerve;
 
 import static edu.wpi.first.units.Units.*;
@@ -31,8 +32,7 @@ import edu.wpi.first.wpilibj.RobotController;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Subsystem;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
-
-import frc.robot.subsystems.swerve.TunerConstants.TunerSwerveDrivetrain;
+import frc.robot.generated.TunerConstants.TunerSwerveDrivetrain;
 
 /**
  * Class that extends the Phoenix 6 SwerveDrivetrain class and implements
@@ -69,7 +69,7 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
             Volts.of(4), // Reduce dynamic step voltage to 4 V to prevent brownout
             null,        // Use default timeout (10 s)
             // Log state with SignalLogger class
-            state -> Logger.recordOutput("NewHopper/SysIdTranslation_State", state.toString())//SignalLogger.writeString("SysIdTranslation_State", state.toString())
+            state -> Logger.recordOutput("2026Reefscape/SysIdTranslation_State", state.toString())//SignalLogger.writeString("SysIdTranslation_State", state.toString())
         ),
         new SysIdRoutine.Mechanism(
             output -> setControl(m_translationCharacterization.withVolts(output)),
@@ -86,7 +86,7 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
             Volts.of(7), // Use dynamic voltage of 7 V
             null,        // Use default timeout (10 s)
             // Log state with SignalLogger class
-            state -> Logger.recordOutput("NewHopper/SysIdSteer_State", state.toString())//SignalLogger.writeString("SysIdSteer_State", state.toString())
+            state -> Logger.recordOutput("2026Reefscape/SysIdSteer_State", state.toString())//SignalLogger.writeString("SysIdSteer_State", state.toString())
         ),
         new SysIdRoutine.Mechanism(
             volts -> setControl(m_steerCharacterization.withVolts(volts)),
@@ -109,7 +109,7 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
             Volts.of(Math.PI),
             null, // Use default timeout (10 s)
             // Log state with SignalLogger class
-            state -> Logger.recordOutput("NewHopper/SysIdRotation_State", state.toString()) //SignalLogger.writeString("SysIdRotation_State", state.toString())
+            state -> Logger.recordOutput("2026Reefscape/SysIdRotation_State", state.toString()) //SignalLogger.writeString("SysIdRotation_State", state.toString())
         ),
         new SysIdRoutine.Mechanism(
             output -> {
@@ -291,13 +291,13 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
                 m_hasAppliedOperatorPerspective = true;
             });
         }
-        // Logger.recordOutput("NewHopper/SYSID/Motor Position", getModule(0).getDriveMotor().getPosition(true).getValueAsDouble());
-        // Logger.recordOutput("NewHopper/SYSID/Motor Velocity", getModule(0).getDriveMotor().getVelocity(true).getValueAsDouble());
-        // Logger.recordOutput("NewHopper/SYSID/Motor Voltage", getModule(0).getDriveMotor().getMotorVoltage(true).getValueAsDouble());
+        // Logger.recordOutput("2026Reefscape/SYSID/Motor Position", getModule(0).getDriveMotor().getPosition(true).getValueAsDouble());
+        // Logger.recordOutput("2026Reefscape/SYSID/Motor Velocity", getModule(0).getDriveMotor().getVelocity(true).getValueAsDouble());
+        // Logger.recordOutput("2026Reefscape/SYSID/Motor Voltage", getModule(0).getDriveMotor().getMotorVoltage(true).getValueAsDouble());
 
-        // Logger.recordOutput("NewHopper/SYSID/Steer Motor Position", getModule(0).getSteerMotor().getPosition(true).getValueAsDouble());
-        // Logger.recordOutput("NewHopper/SYSID/Steer Motor Velocity", getModule(0).getSteerMotor().getVelocity(true).getValueAsDouble());
-        // Logger.recordOutput("NewHopper/SYSID/Steer Motor Voltage", getModule(0).getSteerMotor().getMotorVoltage(true).getValueAsDouble());
+        // Logger.recordOutput("2026Reefscape/SYSID/Steer Motor Position", getModule(0).getSteerMotor().getPosition(true).getValueAsDouble());
+        // Logger.recordOutput("2026Reefscape/SYSID/Steer Motor Velocity", getModule(0).getSteerMotor().getVelocity(true).getValueAsDouble());
+        // Logger.recordOutput("2026Reefscape/SYSID/Steer Motor Voltage", getModule(0).getSteerMotor().getMotorVoltage(true).getValueAsDouble());
 
         Logger.recordOutput("Rebuilt/Drive/FL/Drive/Motor Volts", getModule(0).getDriveMotor().getMotorVoltage().getValueAsDouble());
         Logger.recordOutput("Rebuilt/Drive/FL/Drive/Motor Supply Amps", getModule(0).getDriveMotor().getSupplyCurrent().getValueAsDouble());
