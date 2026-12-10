@@ -49,7 +49,8 @@ public class LoggedVoltageOut {
     /** Only controls the first motor in the configured list. */
     public void setVolts(double volts) {
         if (!isInited || cfgMotors.length < 1) return;
-        cfgMotors[0].setControl(coreRequest.withOutput(volts));
+        coreSetpoint = volts;
+        cfgMotors[0].setControl(coreRequest.withOutput(coreSetpoint));
     }
 
     public void publishLogs() {

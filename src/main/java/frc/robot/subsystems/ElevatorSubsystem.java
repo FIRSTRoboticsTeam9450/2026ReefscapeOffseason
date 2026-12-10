@@ -47,7 +47,7 @@ public class ElevatorSubsystem extends SubsystemBase {
 
     private LoggedDynamicMotionMagicVoltage requestPos = new LoggedDynamicMotionMagicVoltage(
         RobotConstants.LOG_TUNE + "/" + logName, RobotConstants.LOG_ROOT + "/" + logName, RobotConstants.ENABLE_FOC, ElevatorConstants.Controls.posStore,
-        0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0
+        100.0, 300.0, 0.2, 0.432, 0.0, 30.0, 0.0, 0.0, 0.0
     ); // TODO: Tuning
     private LoggedTalonFXZeroer requestZero = new LoggedTalonFXZeroer(
         RobotConstants.LOG_TUNE + "/" + logName, RobotConstants.LOG_ROOT + "/" + logName, RobotConstants.ENABLE_FOC, ElevatorConstants.Controls.voltsZeroing,
@@ -73,6 +73,7 @@ public class ElevatorSubsystem extends SubsystemBase {
         motorConfig.SoftwareLimitSwitch.ReverseSoftLimitEnable = true;
         motorConfig.SoftwareLimitSwitch.ForwardSoftLimitThreshold = ElevatorConstants.Encoders.motorLimitForward;
         motorConfig.SoftwareLimitSwitch.ReverseSoftLimitThreshold = ElevatorConstants.Encoders.motorLimitReverse;
+        motorConfig.Feedback.SensorToMechanismRatio = ElevatorConstants.Encoders.motorSensorToMechanism;
         requestPos.applyConfigAndInit(
             motorConfig, GravityTypeValue.Elevator_Static,
             motorFront, motorBackFollow

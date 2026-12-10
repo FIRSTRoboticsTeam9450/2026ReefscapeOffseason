@@ -80,6 +80,7 @@ public class ArmSubsystem extends SubsystemBase {
         motorArmConfig.Feedback.FeedbackSensorSource = FeedbackSensorSourceValue.RemoteCANcoder;
         motorArmConfig.Feedback.FeedbackRemoteSensorID = ArmConstants.DeviceIDs.encoderArm;
         motorArmConfig.Feedback.RotorToSensorRatio = ArmConstants.Encoders.motorArmRotorToSensor;
+        motorArmConfig.Feedback.SensorToMechanismRatio = ArmConstants.Encoders.motorArmSensorToMechanism;
         requestPosArm.applyConfigAndInit(
             motorArmConfig, GravityTypeValue.Arm_Cosine,
             motorArm

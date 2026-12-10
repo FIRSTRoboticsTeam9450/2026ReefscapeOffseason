@@ -55,19 +55,20 @@ public final class Constants {
             public static final int motorBack = 26;
         }
         public static final class Encoders {
-            public static final double motorLimitForward = 0.0; // TODO
+            public static final double motorLimitForward = 11.0; // TODO
             public static final double motorLimitReverse = 0.0;
+            public static final double motorSensorToMechanism = 3.6;
         }
         public static final class Controls {
             public static final double posStore = 0.0; // TODO
-            public static final double posL1 = 0.0; // TODO
-            public static final double posL2 = 0.0; // TODO
-            public static final double posL3 = 0.0; // TODO
-            public static final double posL4 = 0.0; // TODO
-            public static final double posAlgae = 0.0; // TODO
+            public static final double posL1 = 1.0; // TODO
+            public static final double posL2 = 2.5; // TODO
+            public static final double posL3 = 5.0; // TODO
+            public static final double posL4 = 7.5; // TODO
+            public static final double posAlgae = 10.0; // TODO
 
-            public static final double voltsZeroing = 0.0; // TODO
-            public static final double timeZeroing = 0.5;
+            public static final double voltsZeroing = -2.0;
+            public static final double timeZeroing = 0.2;
         }
     }
     public static final class ArmConstants {
@@ -78,6 +79,7 @@ public final class Constants {
         }
         public static final class Encoders {
             public static final double motorArmRotorToSensor = 34.9714285714;
+            public static final double motorArmSensorToMechanism = 0.88235294117647;
 
             public static final double encoderArmDiscontinuityPoint = 0.5;
             public static final double encoderArmMagnetOffset = 0.023681640625;
@@ -89,8 +91,8 @@ public final class Constants {
             public static final double posExtend = 0.0; // TODO
 
             public static final double voltsHold = 0.0;
-            public static final double voltsIntake = 0.0; // TODO
-            public static final double voltsOuttake = 0.0; // TODO
+            public static final double voltsIntake = 2.0; // TODO
+            public static final double voltsOuttake = -2.0; // TODO
         }
     }
 }

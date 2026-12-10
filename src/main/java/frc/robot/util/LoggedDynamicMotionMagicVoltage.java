@@ -180,7 +180,8 @@ public class LoggedDynamicMotionMagicVoltage {
     /** Only controls the first motor in the configured list. */
     public void setPos(double pos) {
         if (!isInited || cfgMotors.length < 1) return;
-        cfgMotors[0].setControl(coreRequest.withPosition(pos));
+        coreSetpoint = pos;
+        cfgMotors[0].setControl(coreRequest.withPosition(coreSetpoint));
     }
 
     public void publishLogs() {
