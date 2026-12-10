@@ -64,15 +64,16 @@ public class Elevator extends SubsystemBase {
 
     TalonFXConfiguration config = new TalonFXConfiguration();
 
-    private LoggedNetworkNumber logMMVeloc = new LoggedNetworkNumber("/Tuning/Intake/Angle/Velocity", 50);
-    private LoggedNetworkNumber logMMAccel = new LoggedNetworkNumber("/Tuning/Intake/Angle/Acceleration", 28);
-    private LoggedNetworkNumber logMMKS = new LoggedNetworkNumber("/Tuning/Intake/Angle/KS", 0);
-    private LoggedNetworkNumber logMMKV = new LoggedNetworkNumber("/Tuning/Intake/Angle/KV", 0);
-    private LoggedNetworkNumber logMMKA = new LoggedNetworkNumber("/Tuning/Intake/Angle/KA", 0);
-    private LoggedNetworkNumber logMMKP = new LoggedNetworkNumber("/Tuning/Intake/Angle/KP", 30);
-    private LoggedNetworkNumber logMMKI = new LoggedNetworkNumber("/Tuning/Intake/Angle/KI", 0);
-    private LoggedNetworkNumber logMMKD = new LoggedNetworkNumber("/Tuning/Intake/Angle/KD", 0);
-    private LoggedNetworkNumber logMMKG = new LoggedNetworkNumber("/Tuning/Intake/Angle/KG", 0);
+    private LoggedNetworkNumber logMMVeloc = new LoggedNetworkNumber("/Tuning/Elevator/Velocity", 60);
+    private LoggedNetworkNumber logMMAccel = new LoggedNetworkNumber("/Tuning/Elevator/Acceleration", 120);
+    private LoggedNetworkNumber logMMKS = new LoggedNetworkNumber("/Tuning/Elevator/KS", 0.15);
+    private LoggedNetworkNumber logMMKV = new LoggedNetworkNumber("/Tuning/Elevator/KV", 0.54);
+    private LoggedNetworkNumber logMMKA = new LoggedNetworkNumber("/Tuning/Elevator/KA", 0.01);
+    private LoggedNetworkNumber logMMKP = new LoggedNetworkNumber("/Tuning/Elevator/KP", 5);
+    private LoggedNetworkNumber logMMKI = new LoggedNetworkNumber("/Tuning/Elevator/KI", 0);
+    private LoggedNetworkNumber logMMKD = new LoggedNetworkNumber("/Tuning/Elevator/KD", 0.1);
+    private LoggedNetworkNumber logMMKG = new LoggedNetworkNumber("/Tuning/Elevator/KG", 0.25);
+
 
     private double Acceleration = logMMAccel.get();
     private double Velocity = logMMVeloc.get();
@@ -170,9 +171,12 @@ public class Elevator extends SubsystemBase {
     // logger
     // -----------------------------
     private void publishLogs() {
-        Logger.recordOutput("Rebuilt/Intake/Arm/position",leaderMotor.getPosition().getValueAsDouble());
-        Logger.recordOutput("Rebuilt/Intake/State/intakePos",selectedPosition);
-        Logger.recordOutput("Rebuilt/Intake/wheels/veloc",leaderMotor.getVelocity().getValueAsDouble());
+        Logger.recordOutput("Rebuilt/Elevator/position",leaderMotor.getPosition().getValueAsDouble());
+        Logger.recordOutput("Rebuilt/Elevator/intakePos",selectedPosition);
+        Logger.recordOutput("Rebuilt/Elevator/veloc",leaderMotor.getVelocity().getValueAsDouble());
+        Logger.recordOutput("Rebuilt/Elevator/motorVoltage",leaderMotor.getMotorVoltage().getValueAsDouble());
+        Logger.recordOutput("Rebuilt/Elevator/supplyCurrent",leaderMotor.getSupplyCurrent().getValueAsDouble());
+        Logger.recordOutput("Rebuilt/Elevator/supplyVoltage",leaderMotor.getSupplyVoltage().getValueAsDouble());
     }
 
     public void updateIntakeConstants() {
