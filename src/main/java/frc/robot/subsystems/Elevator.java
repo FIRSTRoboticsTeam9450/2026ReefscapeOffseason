@@ -2,6 +2,7 @@ package frc.robot.subsystems;
 
 import edu.wpi.first.units.measure.Acceleration;
 import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.CommandScheduler;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import java.util.function.DoubleSupplier;
@@ -79,8 +80,9 @@ public class Elevator extends SubsystemBase {
     private double Velocity = logMMVeloc.get();
 
     public Elevator() {
+        System.err.println("constructed");
         configureMotors();
-        debug().schedule();
+        CommandScheduler.getInstance().schedule(debug());
     }
 
     private void configureMotors() {
@@ -252,6 +254,7 @@ public class Elevator extends SubsystemBase {
         return Commands.run(()-> {
             publishLogs();
             updateIntakeConstants();
+            System.out.println("ran?");
         }).withName("Elevator Debug");
     }
 

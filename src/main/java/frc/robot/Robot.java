@@ -26,6 +26,8 @@ public class Robot extends LoggedRobot {
    * initialization code.
    */
   public Robot() {
+    System.err.println("ROBOT CONSTRUCTOR");
+
     Logger.recordMetadata("ProjectName", "2026Reefscape");
     Logger.addDataReceiver(new NT4Publisher());
     Logger.start();

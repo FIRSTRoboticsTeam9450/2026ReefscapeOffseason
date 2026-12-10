@@ -81,6 +81,8 @@ public class RobotContainer {
   /** The container for the robot. Contains subsystems, IO devices, and commands. */
   public RobotContainer() {
     // Configure the trigger bindings
+    System.err.println("ROBOT CONTAINER CONSTRUCTOR");
+
     configureBindings();
     configureNamedCommands();
     configureAutos();
