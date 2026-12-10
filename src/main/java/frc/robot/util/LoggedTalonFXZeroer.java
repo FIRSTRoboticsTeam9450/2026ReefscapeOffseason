@@ -5,10 +5,10 @@ import org.littletonrobotics.junction.Logger;
 import com.ctre.phoenix6.controls.VoltageOut;
 import com.ctre.phoenix6.hardware.TalonFX;
 
+import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.Timer;
 
 public class LoggedTalonFXZeroer {
-    private double coreSetpoint;
     private double coreTime;
     private VoltageOut coreRequest;
     private Timer coreTimer;
@@ -16,48 +16,61 @@ public class LoggedTalonFXZeroer {
 
     private TalonFX cfgMotor;
 
-    private boolean reqStarted;
+    private boolean reqRunning;
     private boolean reqDone;
+    private boolean reqReset;
 
     public LoggedTalonFXZeroer(
-        String inLog, String outLog, boolean FOC, double volts, double time
+        String inLog, String outLog, boolean FOC, double volts,
+        double time
     ) {
-        coreSetpoint = volts;
         coreTime = time;
         coreRequest = new VoltageOut(volts).withEnableFOC(FOC);
         coreTimer = new Timer();
         coreOutput = outLog;
 
-        reqStarted = false;
+        reqRunning = false;
         reqDone = false;
+        reqReset = false;
     }
 
+    /** This should only be used on one motor at a time (but followers work fine). */
     public void setZeroing(TalonFX motor) {
         cfgMotor = motor;
-        cfgMotor.setControl(coreRequest.withOutput(coreSetpoint));
-        coreTimer.stop();
-        coreTimer.reset();
-        reqStarted = true;
+        cfgMotor.setControl(coreRequest);
+
+        coreTimer.restart();
+
+        reqRunning = true;
         reqDone = false;
+        reqReset = false;
     }
-    public void updateZeroing() {
-        if (!reqStarted || reqDone || cfgMotor == null) return;
+    /** This should be called periodically while zeroing, including while the robot is disabled. Returns if the zeroing is done. Once finished, the motor(s) stop automatically. */
+    public boolean updateZeroing() {
+        if (!reqRunning || cfgMotor == null) return false;
+        else if (reqDone) return true;
 
-        reqDone = true; // TODO: Zeroing (Also only run the timer while the robot is enabled)
+        if (DriverStation.isDisabled()) reqReset = true;
+        else {
+            if (reqReset) {
+                coreTimer.reset();
+                reqReset = false;
+            }
 
-        if (reqDone) {
-            cfgMotor.stopMotor();
-            coreTimer.stop();
-            coreTimer.reset();
-            reqStarted = false;
+            if (coreTimer.get() >= coreTime && Math.abs(cfgMotor.getVelocity().getValueAsDouble()) < 0.05) {
+                cfgMotor.stopMotor();
+                coreTimer.stop();
+
+                reqRunning = false;
+                reqDone = true;
+            }
         }
-    }
-    public boolean getZeroed() {
+        
         return reqDone;
     }
 
     public void publishLogs() {
-        Logger.recordOutput(coreOutput + "/Zero/Running", reqStarted);
+        Logger.recordOutput(coreOutput + "/Zero/Running", reqRunning);
         Logger.recordOutput(coreOutput + "/Zero/Done", reqDone);
     }
 }

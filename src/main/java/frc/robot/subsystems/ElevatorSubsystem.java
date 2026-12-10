@@ -33,6 +33,7 @@ public class ElevatorSubsystem extends SubsystemBase {
         L3,
         L4,
         ALGAE,
+        
         ZEROING,
         MANUAL
     }
@@ -49,7 +50,8 @@ public class ElevatorSubsystem extends SubsystemBase {
         0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0
     ); // TODO: Tuning
     private LoggedTalonFXZeroer requestZero = new LoggedTalonFXZeroer(
-        RobotConstants.LOG_TUNE + "/" + logName, RobotConstants.LOG_ROOT + "/" + logName, RobotConstants.ENABLE_FOC, ElevatorConstants.Controls.voltsZeroing, ElevatorConstants.Controls.timeZeroing
+        RobotConstants.LOG_TUNE + "/" + logName, RobotConstants.LOG_ROOT + "/" + logName, RobotConstants.ENABLE_FOC, ElevatorConstants.Controls.voltsZeroing,
+        ElevatorConstants.Controls.timeZeroing
     );
 
     private LoggedNetworkNumber logManualPos = new LoggedNetworkNumber(
@@ -112,8 +114,7 @@ public class ElevatorSubsystem extends SubsystemBase {
                 break;
 
             case ZEROING:
-                requestZero.updateZeroing();
-                if (requestZero.getZeroed()) {
+                if (requestZero.updateZeroing()) {
                     motorFront.setPosition(0.0);
                     motorBackFollow.setPosition(0.0);
                     state = ElevatorState.STORE;

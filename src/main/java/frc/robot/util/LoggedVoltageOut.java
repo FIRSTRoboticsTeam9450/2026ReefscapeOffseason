@@ -8,7 +8,7 @@ import com.ctre.phoenix6.controls.VoltageOut;
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.signals.MotorAlignmentValue;
 
-import edu.wpi.first.units.Units;
+import static edu.wpi.first.units.Units.Volts;
 
 public class LoggedVoltageOut {
     private double coreSetpoint;
@@ -53,7 +53,7 @@ public class LoggedVoltageOut {
     }
 
     public void publishLogs() {
-        Logger.recordOutput(coreOutput + "/Set Volts", coreSetpoint, Units.Volts);
+        Logger.recordOutput(coreOutput + "/Set Volts", coreSetpoint, Volts);
     }
     
     private boolean isInited = false;

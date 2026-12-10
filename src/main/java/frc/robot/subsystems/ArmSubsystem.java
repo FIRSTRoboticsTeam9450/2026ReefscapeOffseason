@@ -34,6 +34,7 @@ public class ArmSubsystem extends SubsystemBase {
         CORAL_INTAKE,
         ALGAE_INTAKE,
         EXTEND,
+        
         MANUAL
     }
     public enum ArmEndState {
@@ -132,6 +133,7 @@ public class ArmSubsystem extends SubsystemBase {
             case EXTEND:
                 requestPosArm.setPos(ArmConstants.Controls.posExtend);
                 break;
+
             case MANUAL:
                 requestPosArm.setPos(logManualPosArm.get());
                 break;

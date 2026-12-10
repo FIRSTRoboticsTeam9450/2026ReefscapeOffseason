@@ -13,7 +13,7 @@ import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.signals.GravityTypeValue;
 import com.ctre.phoenix6.signals.MotorAlignmentValue;
 
-import edu.wpi.first.units.Units;
+import static edu.wpi.first.units.Units.Degrees;
 
 /** Automatically configures the Motion Magic constants of motors from logs. */
 public class LoggedDynamicMotionMagicVoltage {
@@ -184,7 +184,7 @@ public class LoggedDynamicMotionMagicVoltage {
     }
 
     public void publishLogs() {
-        Logger.recordOutput(coreOutput + "/Set Pos", coreSetpoint * 360.0, Units.Degrees);
+        Logger.recordOutput(coreOutput + "/Set Pos", coreSetpoint * 360.0, Degrees);
     }
     
     private boolean isInited = false;

@@ -67,7 +67,7 @@ public final class Constants {
             public static final double posAlgae = 0.0; // TODO
 
             public static final double voltsZeroing = 0.0; // TODO
-            public static final double timeZeroing = 0.0; // TODO
+            public static final double timeZeroing = 0.5;
         }
     }
     public static final class ArmConstants {

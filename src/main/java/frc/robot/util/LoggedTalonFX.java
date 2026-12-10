@@ -7,7 +7,13 @@ import com.ctre.phoenix6.CANBus;
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.hardware.core.CoreTalonFX;
 
-import edu.wpi.first.units.Units;
+import static edu.wpi.first.units.Units.Amps;
+import static edu.wpi.first.units.Units.Celsius;
+import static edu.wpi.first.units.Units.Degrees;
+import static edu.wpi.first.units.Units.DegreesPerSecond;
+import static edu.wpi.first.units.Units.DegreesPerSecondPerSecond;
+import static edu.wpi.first.units.Units.Fahrenheit;
+import static edu.wpi.first.units.Units.Volts;
 
 /**
  * WPILib-integrated version of {@link CoreTalonFX}.
@@ -92,11 +98,11 @@ public class LoggedTalonFX extends TalonFX {
         if (loggingPath == null || loggingType == null || loggingVerboseToggle == null) return;
 
         if (loggingType == TalonFXLogType.MECHANISM_POSITION) {
-            Logger.recordOutput(loggingPath + "/Rel Pos", this.getPosition().getValueAsDouble() * 360.0, Units.Degrees);
+            Logger.recordOutput(loggingPath + "/Rel Pos", this.getPosition().getValueAsDouble() * 360.0, Degrees);
         } else if (loggingType == TalonFXLogType.FLYWHEEL_VELOCITY) {
-            Logger.recordOutput(loggingPath + "/Vel", this.getVelocity().getValueAsDouble() * 360.0, Units.DegreesPerSecond);
+            Logger.recordOutput(loggingPath + "/Vel", this.getVelocity().getValueAsDouble() * 360.0, DegreesPerSecond);
         }
-        Logger.recordOutput(loggingPath + "/Accel", this.getAcceleration().getValueAsDouble() * 360.0, Units.DegreesPerSecondPerSecond);
+        Logger.recordOutput(loggingPath + "/Accel", this.getAcceleration().getValueAsDouble() * 360.0, DegreesPerSecondPerSecond);
 
         boolean loggingIsVerbose = loggingVerboseToggle.get();
         if (!loggingIsVerbose && loggingWasVerbose) {
@@ -113,16 +119,16 @@ public class LoggedTalonFX extends TalonFX {
         if (loggingPath == null || loggingType == null || loggingVerboseToggle == null) return;
         
         if (loggingType == TalonFXLogType.MECHANISM_POSITION) {
-            Logger.recordOutput(loggingPath + "/Verbose/Vel", this.getVelocity().getValueAsDouble() * 360.0, Units.DegreesPerSecond);
+            Logger.recordOutput(loggingPath + "/Verbose/Vel", this.getVelocity().getValueAsDouble() * 360.0, DegreesPerSecond);
         } else if (loggingType == TalonFXLogType.FLYWHEEL_VELOCITY) {
-            Logger.recordOutput(loggingPath + "/Verbose/Rel Pos", this.getPosition().getValueAsDouble() * 360.0, Units.Degrees);
+            Logger.recordOutput(loggingPath + "/Verbose/Rel Pos", this.getPosition().getValueAsDouble() * 360.0, Degrees);
         }
 
-        Logger.recordOutput(loggingPath + "/Verbose/Voltage", this.getMotorVoltage().getValueAsDouble(), Units.Volts);
-        Logger.recordOutput(loggingPath + "/Verbose/Current", this.getSupplyCurrent().getValueAsDouble(), Units.Amps);
+        Logger.recordOutput(loggingPath + "/Verbose/Voltage", this.getMotorVoltage().getValueAsDouble(), Volts);
+        Logger.recordOutput(loggingPath + "/Verbose/Current", this.getSupplyCurrent().getValueAsDouble(), Amps);
         double tempC = this.getDeviceTemp().getValueAsDouble();
-        Logger.recordOutput(loggingPath + "/Verbose/Temp C", tempC, Units.Celsius);
-        Logger.recordOutput(loggingPath + "/Verbose/Temp F", Units.Fahrenheit.convertFrom(tempC, Units.Celsius), Units.Fahrenheit);
+        Logger.recordOutput(loggingPath + "/Verbose/Temp C", tempC, Celsius);
+        Logger.recordOutput(loggingPath + "/Verbose/Temp F", Fahrenheit.convertFrom(tempC, Celsius), Fahrenheit);
     }
 
     /** Verbose logging latches to true after being set to true once. */

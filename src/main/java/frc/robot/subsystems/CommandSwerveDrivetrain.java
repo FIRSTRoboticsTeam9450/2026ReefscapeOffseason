@@ -1,4 +1,4 @@
-// TODO: Re-generate (And modify slightly (Logs, PathPlanner, etc.)?)
+// TODO: Re-generate swerve code (And modify slightly (Logs, PathPlanner, etc.)?)
 package frc.robot.subsystems;
 
 import static edu.wpi.first.units.Units.*;
