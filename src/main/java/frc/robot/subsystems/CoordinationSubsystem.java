@@ -29,7 +29,7 @@ public class CoordinationSubsystem extends SubsystemBase { // TODO: Coord sub
 
     @Override
     public void periodic() {
-        applyState();
+        // applyState();
         publishLogs();
     }
     private void applyState() {

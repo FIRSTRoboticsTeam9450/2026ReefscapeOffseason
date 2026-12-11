@@ -5,6 +5,7 @@
 package frc.robot.subsystems;
 
 import org.littletonrobotics.junction.Logger;
+import org.littletonrobotics.junction.networktables.LoggedNetworkBoolean;
 import org.littletonrobotics.junction.networktables.LoggedNetworkNumber;
 
 import com.ctre.phoenix6.configs.CANcoderConfiguration;
@@ -56,7 +57,7 @@ public class ArmSubsystem extends SubsystemBase {
     
     private LoggedDynamicMotionMagicVoltage requestPosArm = new LoggedDynamicMotionMagicVoltage(
         RobotConstants.LOG_TUNE + "/" + logName + "/Arm", RobotConstants.LOG_ROOT + "/" + logName + "/Arm", RobotConstants.ENABLE_FOC, ArmConstants.Controls.posStore,
-        0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0
+        10.0, 10.0, 0.0, 0.4, 0.0, 30.0, 0.0, 0.0, 0.0
     ); // TODO: Tuning
     private LoggedVoltageOut requestVoltsEnd = new LoggedVoltageOut(
         RobotConstants.LOG_TUNE + "/" + logName + "/End", RobotConstants.LOG_ROOT + "/" + logName + "/End", RobotConstants.ENABLE_FOC, ArmConstants.Controls.voltsHold
@@ -64,6 +65,10 @@ public class ArmSubsystem extends SubsystemBase {
 
     private LoggedNetworkNumber logManualPosArm = new LoggedNetworkNumber(
         RobotConstants.LOG_TUNE + "/" + logName + "/Arm/Manual Set Pos", 0.0
+    );
+    private boolean logConfigWasCoast = false;
+    private LoggedNetworkBoolean logConfigCoast = new LoggedNetworkBoolean(
+        RobotConstants.LOG_TUNE + "/" + logName + "/Arm/Coast Config", false
     );
 
     private ArmSubsystem() {
@@ -150,6 +155,16 @@ public class ArmSubsystem extends SubsystemBase {
                 requestVoltsEnd.setVolts(ArmConstants.Controls.voltsOuttake);
                 break;
         }
+        
+        boolean configCoast = logConfigCoast.get();
+        if (configCoast && !logConfigWasCoast) {
+            motorArmConfig.MotorOutput.NeutralMode = NeutralModeValue.Coast;
+            requestPosArm.applyConfig();
+        } else if (!configCoast && logConfigWasCoast) {
+            motorArmConfig.MotorOutput.NeutralMode = NeutralModeValue.Brake;
+            requestPosArm.applyConfig();
+        }
+        logConfigWasCoast = configCoast;
     }
     private void publishLogs() {
         Logger.recordOutput(RobotConstants.LOG_ROOT + "/" + logName + "/Arm State", stateArm);
