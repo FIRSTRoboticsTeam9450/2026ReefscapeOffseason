@@ -26,6 +26,7 @@ import edu.wpi.first.math.filter.SlewRateLimiter;
 import edu.wpi.first.math.kinematics.ChassisSpeeds;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
+import edu.wpi.first.wpilibj2.command.button.CommandPS5Controller;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.RobotModeTriggers;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
@@ -45,7 +46,7 @@ public class RobotContainer {
   private final Elevator elevator = Elevator.getInstance();
 
   // Replace with CommandPS4Controller or CommandJoystick if needed
-  public static final CommandXboxController DRIVER = new CommandXboxController(RobotConstants.DRIVER_CONTROLLER_PORT);
+  public static final CommandPS5Controller DRIVER = new CommandPS5Controller(RobotConstants.DRIVER_CONTROLLER_PORT);
   public static final CommandXboxController OPERATOR = new CommandXboxController(RobotConstants.OPERATOR_CONTROLLER_PORT);
   
   public static final boolean enableSysIdKeybinds = false; // Enable SysID keybinds, and disable conflicting keybinds!
@@ -81,7 +82,7 @@ public class RobotContainer {
   /** The container for the robot. Contains subsystems, IO devices, and commands. */
   public RobotContainer() {
     // Configure the trigger bindings
-    System.err.println("ROBOT CONTAINER CONSTRUCTOR");
+    System.out.println("ROBOT CONTAINER CONSTRUCTOR");
 
     configureBindings();
     configureNamedCommands();
@@ -150,7 +151,7 @@ public class RobotContainer {
 
     // No SysID
     if (!enableSysIdKeybinds) {
-        DRIVER.y().onTrue(new ResetIMU(drivetrain));
+        DRIVER.triangle().onTrue(new ResetIMU(drivetrain));    
     }
     
     
@@ -197,10 +198,27 @@ public class RobotContainer {
     /* ========== TESTING KEYBINDS ========== */
     // SysID
     if (enableSysIdKeybinds) {
-      DRIVER.back().and(DRIVER.y()).whileTrue(drivetrain.sysIdDynamic(Direction.kForward));
-      DRIVER.back().and(DRIVER.x()).whileTrue(drivetrain.sysIdDynamic(Direction.kReverse));
-      DRIVER.start().and(DRIVER.y()).whileTrue(drivetrain.sysIdQuasistatic(Direction.kForward));
-      DRIVER.start().and(DRIVER.x()).whileTrue(drivetrain.sysIdQuasistatic(Direction.kReverse));
+      // DRIVER.back().and(DRIVER.y()).whileTrue(drivetrain.sysIdDynamic(Direction.kForward));
+      // DRIVER.back().and(DRIVER.x()).whileTrue(drivetrain.sysIdDynamic(Direction.kReverse));
+      // DRIVER.start().and(DRIVER.y()).whileTrue(drivetrain.sysIdQuasistatic(Direction.kForward));
+      // DRIVER.start().and(DRIVER.x()).whileTrue(drivetrain.sysIdQuasistatic(Direction.kReverse));
+      
+      // Share/Create + Triangle = Dynamic Forward
+      DRIVER.create().and(DRIVER.triangle())
+          .whileTrue(drivetrain.sysIdDynamic(Direction.kForward));
+
+      // Share/Create + Square = Dynamic Reverse
+      DRIVER.create().and(DRIVER.square())
+          .whileTrue(drivetrain.sysIdDynamic(Direction.kReverse));
+
+      // Options + Triangle = Quasistatic Forward
+      DRIVER.options().and(DRIVER.triangle())
+          .whileTrue(drivetrain.sysIdQuasistatic(Direction.kForward));
+
+      // Options + Square = Quasistatic Reverse
+      DRIVER.options().and(DRIVER.square())
+          .whileTrue(drivetrain.sysIdQuasistatic(Direction.kReverse));
+
     }
   }
 

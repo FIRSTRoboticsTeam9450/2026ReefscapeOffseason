@@ -80,7 +80,7 @@ public class Elevator extends SubsystemBase {
     private double Velocity = logMMVeloc.get();
 
     public Elevator() {
-        System.err.println("constructed");
+        System.out.println("constructed");
         configureMotors();
         CommandScheduler.getInstance().schedule(debug());
     }
@@ -173,6 +173,7 @@ public class Elevator extends SubsystemBase {
     // logger
     // -----------------------------
     private void publishLogs() {
+        System.out.println("publishlog");
         Logger.recordOutput("Rebuilt/Elevator/position",leaderMotor.getPosition().getValueAsDouble());
         Logger.recordOutput("Rebuilt/Elevator/intakePos",selectedPosition);
         Logger.recordOutput("Rebuilt/Elevator/veloc",leaderMotor.getVelocity().getValueAsDouble());
@@ -227,6 +228,7 @@ public class Elevator extends SubsystemBase {
     }
 
     public static synchronized Elevator getInstance() {
+        System.out.println("MADE ELEVATOR");
         if (instance == null) {
             instance = new Elevator();
         }
@@ -256,7 +258,7 @@ public class Elevator extends SubsystemBase {
             updateIntakeConstants();
             System.out.println("ran?");
         }).withName("Elevator Debug");
-    }
+    } 
 
     public Command setState(Position position) {
 
