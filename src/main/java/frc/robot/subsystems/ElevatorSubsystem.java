@@ -5,6 +5,7 @@
 package frc.robot.subsystems;
 
 import org.littletonrobotics.junction.Logger;
+import org.littletonrobotics.junction.networktables.LoggedNetworkBoolean;
 import org.littletonrobotics.junction.networktables.LoggedNetworkNumber;
 
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
@@ -56,6 +57,10 @@ public class ElevatorSubsystem extends SubsystemBase {
 
     private LoggedNetworkNumber logManualPos = new LoggedNetworkNumber(
         RobotConstants.LOG_TUNE + "/" + logName + "/Manual Set Pos", 0.0
+    );
+    private boolean logConfigWasCoast = false;
+    private LoggedNetworkBoolean logConfigCoast = new LoggedNetworkBoolean(
+        RobotConstants.LOG_TUNE + "/" + logName + "/Coast Config", false
     );
 
     private ElevatorSubsystem() {
@@ -115,6 +120,7 @@ public class ElevatorSubsystem extends SubsystemBase {
                 break;
 
             case ZEROING:
+                if (requestZero.getZeroed()) requestZero.setZeroing(motorFront);
                 if (requestZero.updateZeroing()) {
                     motorFront.setPosition(0.0);
                     motorBackFollow.setPosition(0.0);
@@ -125,6 +131,16 @@ public class ElevatorSubsystem extends SubsystemBase {
                 requestPos.setPos(logManualPos.get());
                 break;
         }
+
+        boolean configCoast = logConfigCoast.get();
+        if (configCoast && !logConfigWasCoast) {
+            motorConfig.MotorOutput.NeutralMode = NeutralModeValue.Coast;
+            requestPos.applyConfig();
+        } else if (!configCoast && logConfigWasCoast) {
+            motorConfig.MotorOutput.NeutralMode = NeutralModeValue.Brake;
+            requestPos.applyConfig();
+        }
+        logConfigWasCoast = configCoast;
     }
     private void publishLogs() {
         Logger.recordOutput(RobotConstants.LOG_ROOT + "/" + logName + "/State", state);

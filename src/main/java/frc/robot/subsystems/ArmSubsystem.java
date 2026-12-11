@@ -139,7 +139,6 @@ public class ArmSubsystem extends SubsystemBase {
                 requestPosArm.setPos(logManualPosArm.get());
                 break;
         }
-        
         switch (stateEnd) {
             case HOLD:
                 requestVoltsEnd.setVolts(ArmConstants.Controls.voltsHold);

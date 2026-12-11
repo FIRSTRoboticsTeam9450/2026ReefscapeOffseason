@@ -55,7 +55,7 @@ public final class Constants {
             public static final int motorBack = 26;
         }
         public static final class Encoders {
-            public static final double motorLimitForward = 11.0; // TODO
+            public static final double motorLimitForward = 11.616699;
             public static final double motorLimitReverse = 0.0;
             public static final double motorSensorToMechanism = 3.6;
         }

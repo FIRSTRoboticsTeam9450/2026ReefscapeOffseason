@@ -162,7 +162,7 @@ public class RobotContainer { // TODO: Re-generate swerve code (And modify sligh
         contDrive.povUp().onTrue(subElevator.setStateCmd(ElevatorState.L4));
         contDrive.a().onTrue(subElevator.setStateCmd(ElevatorState.STORE));
         contDrive.x().onTrue(subElevator.setStateCmd(ElevatorState.ALGAE));
-        // contDrive.b().onTrue(subElevator.setStateCmd(ElevatorState.));
+        contDrive.b().onTrue(subElevator.setStateCmd(ElevatorState.ZEROING));
         contDrive.leftTrigger().onTrue(subElevator.setStateCmd(ElevatorState.MANUAL));
 
         // No SysID

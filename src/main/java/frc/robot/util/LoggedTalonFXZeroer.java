@@ -68,6 +68,9 @@ public class LoggedTalonFXZeroer {
         
         return reqDone;
     }
+    public boolean getZeroed() {
+        return reqDone;
+    }
 
     public void publishLogs() {
         Logger.recordOutput(coreOutput + "/Zero/Running", reqRunning);
