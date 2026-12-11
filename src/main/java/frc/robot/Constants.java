@@ -61,11 +61,11 @@ public final class Constants {
         }
         public static final class Controls {
             public static final double posStore = 0.0; // TODO
-            public static final double posL1 = 1.0; // TODO
-            public static final double posL2 = 2.5; // TODO
-            public static final double posL3 = 5.0; // TODO
-            public static final double posL4 = 7.5; // TODO
-            public static final double posAlgae = 10.0; // TODO
+            public static final double posL1 = 2.5; // TODO
+            public static final double posL2 = 5.0; // TODO
+            public static final double posL3 = 7.5; // TODO
+            public static final double posL4 = 10.0; // TODO
+            public static final double posAlgae = 11.5; // TODO
 
             public static final double voltsZeroing = -2.0;
             public static final double timeZeroing = 0.2;
