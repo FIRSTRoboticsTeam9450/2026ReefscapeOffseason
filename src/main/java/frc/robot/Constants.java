@@ -16,7 +16,7 @@ import com.ctre.phoenix6.CANBus;
  */
 public final class Constants {
     public static final class RobotConstants {
-        public static final String CANBUS_NAME_DRIVEBASE = "Drivebase";
+        public static final String CANBUS_NAME_DRIVEBASE = "UpperCAN";
         public static final String CANBUS_NAME_MAIN = "CantShoot";
         public static final String CANBUS_NAME_RIO = "rio";
 

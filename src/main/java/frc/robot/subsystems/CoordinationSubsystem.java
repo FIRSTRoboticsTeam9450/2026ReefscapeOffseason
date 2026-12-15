@@ -19,7 +19,15 @@ public class CoordinationSubsystem extends SubsystemBase { // TODO: Coord sub
     public final String logName = "Coord";
 
     public enum RobotState {
-        STORE
+        STORE,
+        CORAL_INTAKE,
+        ALGAE_INTAKE,
+        HOLD,
+        L1,
+        L2,
+        L3,
+        L4,
+        ALGAE
     }
 
     private RobotState state = RobotState.STORE;
@@ -39,6 +47,46 @@ public class CoordinationSubsystem extends SubsystemBase { // TODO: Coord sub
 
         switch (state) {
             case STORE:
+                stateElevator = ElevatorState.STORE;
+                stateArmArm = ArmArmState.STORE;
+                stateArmEnd = ArmEndState.HOLD;
+                break;
+            case CORAL_INTAKE:
+                stateElevator = ElevatorState.STORE;
+                stateArmArm = ArmArmState.STORE;
+                stateArmEnd = ArmEndState.HOLD;
+                break;
+            case ALGAE_INTAKE:
+                stateElevator = ElevatorState.STORE;
+                stateArmArm = ArmArmState.STORE;
+                stateArmEnd = ArmEndState.HOLD;
+                break;
+            case HOLD:
+                stateElevator = ElevatorState.STORE;
+                stateArmArm = ArmArmState.STORE;
+                stateArmEnd = ArmEndState.HOLD;
+                break;
+            case L1:
+                stateElevator = ElevatorState.STORE;
+                stateArmArm = ArmArmState.STORE;
+                stateArmEnd = ArmEndState.HOLD;
+                break;
+            case L2:
+                stateElevator = ElevatorState.STORE;
+                stateArmArm = ArmArmState.STORE;
+                stateArmEnd = ArmEndState.HOLD;
+                break;
+            case L3:
+                stateElevator = ElevatorState.STORE;
+                stateArmArm = ArmArmState.STORE;
+                stateArmEnd = ArmEndState.HOLD;
+                break;
+            case L4:
+                stateElevator = ElevatorState.STORE;
+                stateArmArm = ArmArmState.STORE;
+                stateArmEnd = ArmEndState.HOLD;
+                break;
+            case ALGAE:
                 stateElevator = ElevatorState.STORE;
                 stateArmArm = ArmArmState.STORE;
                 stateArmEnd = ArmEndState.HOLD;

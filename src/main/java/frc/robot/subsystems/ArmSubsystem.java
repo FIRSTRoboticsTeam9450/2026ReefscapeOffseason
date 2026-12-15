@@ -57,8 +57,8 @@ public class ArmSubsystem extends SubsystemBase {
     
     private LoggedDynamicMotionMagicVoltage requestPosArm = new LoggedDynamicMotionMagicVoltage(
         RobotConstants.LOG_TUNE + "/" + logName + "/Arm", RobotConstants.LOG_ROOT + "/" + logName + "/Arm", RobotConstants.ENABLE_FOC, ArmConstants.Controls.posStore,
-        10.0, 10.0, 0.0, 0.4, 0.0, 30.0, 0.0, 0.0, 0.0
-    ); // TODO: Tuning
+        9.0, 7.0, 0.0, 0.3, 0.0, 30.0, 0.0, 0.07, 0.3
+    );
     private LoggedVoltageOut requestVoltsEnd = new LoggedVoltageOut(
         RobotConstants.LOG_TUNE + "/" + logName + "/End", RobotConstants.LOG_ROOT + "/" + logName + "/End", RobotConstants.ENABLE_FOC, ArmConstants.Controls.voltsHold
     );

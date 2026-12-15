@@ -49,7 +49,7 @@ public class ElevatorSubsystem extends SubsystemBase {
     private LoggedDynamicMotionMagicVoltage requestPos = new LoggedDynamicMotionMagicVoltage(
         RobotConstants.LOG_TUNE + "/" + logName, RobotConstants.LOG_ROOT + "/" + logName, RobotConstants.ENABLE_FOC, ElevatorConstants.Controls.posStore,
         400.0, 900.0, 0, 0.3, 0.0, 15.0, 0.0, 0.1, 0.476
-    ); // TODO: Tuning
+    );
     private LoggedTalonFXZeroer requestZero = new LoggedTalonFXZeroer(
         RobotConstants.LOG_TUNE + "/" + logName, RobotConstants.LOG_ROOT + "/" + logName, RobotConstants.ENABLE_FOC, ElevatorConstants.Controls.voltsZeroing,
         ElevatorConstants.Controls.timeZeroing
