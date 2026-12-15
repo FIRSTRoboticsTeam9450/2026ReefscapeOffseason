@@ -1,7 +1,7 @@
 package frc.robot.subsystems.elevator;
 
-import com.ctre.phoenix6.signals.MotorAlignmentValue;
 import com.ctre.phoenix6.signals.InvertedValue;
+import com.ctre.phoenix6.signals.MotorAlignmentValue;
 
 import edu.wpi.first.math.util.Units;
 
@@ -56,10 +56,28 @@ public final class ElevatorConstants {
     public static final double kBargeNonIntakeSideHeightMeters = kTotalTravelMeters;
 
     // Motion Magic values are in motor rotations and motor rotations per second.
+    public static final double kS = 0.0;
+    public static final double kV = 0.0;
+    public static final double kA = 0.0;
     public static final double kP = 0.0; // TODO: Tune on the robot.
     public static final double kI = 0.0;
     public static final double kD = 0.0;
     public static final double kG = 0.0; // TODO: Tune gravity feedforward in volts.
     public static final double kMotionMagicCruiseVelocity = 0.0;
     public static final double kMotionMagicAcceleration = 0.0;
+    public static final double kMotionMagicJerk = 0.0;
+
+    // Replace these model estimates with measurements from the finished robot.
+    public static final int kSimulationLeaderMotorID = 3;
+    public static final int kSimulationFollowerMotorID = 4;
+    public static final double kSimulationCarriageMassKg = 12.0;
+    public static final double kSimulationStartingHeightMeters = kStoreHeightMeters;
+    public static final double kSimulationS = 0.1;
+    public static final double kSimulationV = 0.12;
+    public static final double kSimulationA = 0.01;
+    public static final double kSimulationP = 0.12;
+    public static final double kSimulationG = 0.35;
+    public static final double kSimulationCruiseVelocityRotationsPerSecond = 6.0;
+    public static final double kSimulationAccelerationRotationsPerSecondSquared = 12.0;
+    public static final double kSimulationJerkRotationsPerSecondCubed = 60.0;
 }

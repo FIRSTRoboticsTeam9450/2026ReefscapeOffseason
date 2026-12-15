@@ -11,9 +11,7 @@ import frc.robot.subsystems.arm.Arm;
 import frc.robot.subsystems.coordination.Coordination;
 import frc.robot.subsystems.endeffector.EndEffector;
 import frc.robot.subsystems.elevator.Elevator;
-import frc.robot.subsystems.intake.Intake;
 import frc.robot.subsystems.swerve.CommandSwerveDrivetrain;
-import frc.robot.subsystems.transfer.Transfer;
 import frc.robot.util.BezierCurve;
 import frc.robot.util.Telemetry;
 
@@ -28,6 +26,7 @@ import com.ctre.phoenix6.swerve.SwerveRequest;
 
 import edu.wpi.first.math.filter.SlewRateLimiter;
 import edu.wpi.first.math.kinematics.ChassisSpeeds;
+import edu.wpi.first.wpilibj.RobotBase;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.InstantCommand;
@@ -41,8 +40,6 @@ public class RobotContainer {
   public static final CommandXboxController DRIVER = new CommandXboxController(RobotConstants.DRIVER_CONTROLLER_PORT);
   public static final CommandXboxController OPERATOR = new CommandXboxController(RobotConstants.OPERATOR_CONTROLLER_PORT);
 
-  private final Intake intake = new Intake();
-  private final Transfer transfer = new Transfer();
   private final Elevator elevator = new Elevator();
   private final Arm arm = new Arm();
   private final EndEffector endEffector = new EndEffector();
@@ -138,14 +135,16 @@ public class RobotContainer {
   }
 
   private void configureMechanismBindings() {
-    OPERATOR.a().onTrue(new InstantCommand(intake::deploy, intake));
-    OPERATOR.b().onTrue(new InstantCommand(intake::stow, intake));
-    OPERATOR.rightBumper()
-        .onTrue(new InstantCommand(intake::intake, intake))
-        .onFalse(new InstantCommand(intake::stopRollers, intake));
-    OPERATOR.leftBumper()
-        .onTrue(new InstantCommand(intake::outtake, intake))
-        .onFalse(new InstantCommand(intake::stopRollers, intake));
+    if (RobotBase.isSimulation()) {
+      OPERATOR.a().onTrue(new InstantCommand(() -> arm.setTargetAngleDegrees(60.0), arm));
+      OPERATOR.b().onTrue(new InstantCommand(() -> arm.setTargetAngleDegrees(0.0), arm));
+      OPERATOR.leftBumper().onTrue(new InstantCommand(() -> elevator.setTargetHeightMeters(0.8), elevator));
+      OPERATOR.rightBumper().onTrue(new InstantCommand(() -> elevator.setTargetHeightMeters(0.2), elevator));
+      OPERATOR.start().onTrue(new InstantCommand(() -> {
+        arm.stop();
+        elevator.stop();
+      }, arm, elevator));
+    }
 
     OPERATOR.povUp().onTrue(new InstantCommand(
         () -> coordination.selectCoralLevel(Coordination.CoralLevel.L1), coordination));
@@ -155,13 +154,6 @@ public class RobotContainer {
         () -> coordination.selectCoralLevel(Coordination.CoralLevel.L3), coordination));
     OPERATOR.povLeft().onTrue(new InstantCommand(
         () -> coordination.selectCoralLevel(Coordination.CoralLevel.L4), coordination));
-
-    OPERATOR.start()
-        .onTrue(new InstantCommand(transfer::intake, transfer))
-        .onFalse(new InstantCommand(transfer::stop, transfer));
-    OPERATOR.back()
-        .onTrue(new InstantCommand(transfer::outtake, transfer))
-        .onFalse(new InstantCommand(transfer::stop, transfer));
 
     OPERATOR.x()
         .onTrue(new InstantCommand(endEffector::intakeCoral, endEffector))
