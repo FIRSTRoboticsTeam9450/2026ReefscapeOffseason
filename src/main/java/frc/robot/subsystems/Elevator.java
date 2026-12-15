@@ -52,7 +52,7 @@ public class Elevator extends SubsystemBase {
     private static Elevator instance;
     
     // CAN hardware
-    private final CANBus canBus = new CANBus(RobotConstants.RIO_BUS_NAME);
+    private final CANBus canBus = RobotConstants.MAIN_SYSTEMS_CANBUS;
 
     private final TalonFX leaderMotor = new TalonFX(ElevatorConstants.LEADER_ID, canBus);
 
@@ -173,7 +173,6 @@ public class Elevator extends SubsystemBase {
     // logger
     // -----------------------------
     private void publishLogs() {
-        System.out.println("publishlog");
         Logger.recordOutput("Rebuilt/Elevator/position",leaderMotor.getPosition().getValueAsDouble());
         Logger.recordOutput("Rebuilt/Elevator/intakePos",selectedPosition);
         Logger.recordOutput("Rebuilt/Elevator/veloc",leaderMotor.getVelocity().getValueAsDouble());
@@ -256,8 +255,7 @@ public class Elevator extends SubsystemBase {
         return Commands.run(()-> {
             publishLogs();
             updateIntakeConstants();
-            System.out.println("ran?");
-        }).withName("Elevator Debug");
+        }).ignoringDisable(true).withName("Elevator Debug");
     } 
 
     public Command setState(Position position) {

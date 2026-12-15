@@ -10,6 +10,8 @@ public class ElevatorConstants {
         public static final double PULLEY_DIAMETER = 1.5;
         public static final double CARRIAGE_WEIGHT_LBS = 13.0;
 
+        public static final double motorToPivot = 36;
+
         public static final double INCHES_PER_ROTATION = Math.PI * PULLEY_DIAMETER;
 
         // Travel limits
@@ -27,16 +29,6 @@ public class ElevatorConstants {
         public static final double VELOCITY = 60.0;
         public static final double ACCELERATION = 120.0;
         public static final double JERK = 600.0;
-
-        // PID and feedforward - initial estimates
-        public static final double KP = 5.0;
-        public static final double KI = 0.0;
-        public static final double KD = 0.1;
-
-        public static final double KS = 0.15;
-        public static final double KG = 0.25;
-        public static final double KV = 0.54;
-        public static final double KA = 0.01;
 
         // Current limits
         public static final double STATOR_LIMIT = 60.0;

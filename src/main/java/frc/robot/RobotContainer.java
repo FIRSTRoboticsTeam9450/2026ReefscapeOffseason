@@ -26,6 +26,7 @@ import edu.wpi.first.math.filter.SlewRateLimiter;
 import edu.wpi.first.math.kinematics.ChassisSpeeds;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
+import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.button.CommandPS5Controller;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.RobotModeTriggers;
@@ -159,36 +160,40 @@ public class RobotContainer {
     /* ========== elevtor KEYBINDS ========== */
     // Normal
     // D-pad down: Level 1
-    OPERATOR.povDown().onTrue(
-        Commands.runOnce(
-            () -> elevator.setState(Position.L1), 
-            elevator
-        ).withName("Select L1")
-    );
-
+    // OPERATOR.povDown().onTrue(
+    //     Commands.runOnce(
+    //         () -> elevator.setState(Position.L1), 
+    //         elevator
+    //     ).withName("Select L1")
+    // );
+    
+    OPERATOR.povDown().onTrue(new InstantCommand(() -> elevator.setState(Position.L1)).withName("Select L1"));
+    OPERATOR.povDown().onTrue(new InstantCommand(() -> elevator.setState(Position.L2)).withName("Select L2"));
+    OPERATOR.povDown().onTrue(new InstantCommand(() -> elevator.setState(Position.L3)).withName("Select L3"));
+    OPERATOR.povDown().onTrue(new InstantCommand(() -> elevator.setState(Position.L4)).withName("Select L4"));
     // D-pad left: Level 2
-    OPERATOR.povLeft().onTrue(
-        Commands.runOnce(
-            () -> elevator.setState(Position.L2), 
-            elevator
-        ).withName("Select L2")
-    );
+    // OPERATOR.povLeft().onTrue(
+    //     Commands.runOnce(
+    //         () -> elevator.setState(Position.L2), 
+    //         elevator
+    //     ).withName("Select L2")
+    // );
 
-    // D-pad right: Level 3
-    OPERATOR.povRight().onTrue(
-        Commands.runOnce(
-            () -> elevator.setState(Position.L3), 
-            elevator
-        ).withName("Select L3")
-    );
+    // // D-pad right: Level 3
+    // OPERATOR.povRight().onTrue(
+    //     Commands.runOnce(
+    //         () -> elevator.setState(Position.L3), 
+    //         elevator
+    //     ).withName("Select L3")
+    // );
 
-    // D-pad up: Level 4
-    OPERATOR.povUp().onTrue(
-        Commands.runOnce(
-            () -> elevator.setState(Position.L4), 
-            elevator
-        ).withName("Select L4")
-    );
+    // // D-pad up: Level 4
+    // OPERATOR.povUp().onTrue(
+    //     Commands.runOnce(
+    //         () -> elevator.setState(Position.L4), 
+    //         elevator
+    //     ).withName("Select L4")
+    // );
 
     // No SysID
     if (!enableSysIdKeybinds) {
