@@ -40,6 +40,7 @@ public class ArmSubsystem extends SubsystemBase {
         CORAL_SCORE,
         ALGAE_SCORE,
         
+        HOLD,
         MANUAL
     }
     public enum ArmEndState {
@@ -48,7 +49,7 @@ public class ArmSubsystem extends SubsystemBase {
         OUTTAKE
     }
     
-    private ArmArmState stateArm = ArmArmState.STORE;
+    private ArmArmState stateArm = ArmArmState.HOLD;
     private ArmEndState stateEnd = ArmEndState.HOLD;
 
     private LoggedTalonFX motorArm = new LoggedTalonFX(ArmConstants.DeviceIDs.motorArm, RobotConstants.CANBUS_MAIN);
@@ -156,6 +157,9 @@ public class ArmSubsystem extends SubsystemBase {
                 requestPosArm.setPos(ArmConstants.Controls.posAlgaeScore);
                 break;
 
+            case HOLD:
+                motorArm.stopMotor();
+                break;
             case MANUAL:
                 requestPosArm.setPos(logManualPosArm.get());
                 break;
@@ -168,7 +172,7 @@ public class ArmSubsystem extends SubsystemBase {
                 requestVoltsEnd.setVolts(ArmConstants.Controls.voltsIntake);
                 break;
             case OUTTAKE:
-                requestVoltsEnd.setVolts(ArmConstants.Controls.voltsOuttake);
+                requestVoltsEnd.setVolts(-ArmConstants.Controls.voltsOuttake);
                 break;
         }
         
@@ -190,6 +194,12 @@ public class ArmSubsystem extends SubsystemBase {
         motorArm.publishLogs();
         motorEnd.publishLogs();
         encoderArm.publishLogs();
+    }
+
+    public boolean isSafe() {
+        double pos = motorArm.getPosition().getValueAsDouble();
+        if (pos < 0.0 || pos > 1.0) return false;
+        return pos <= ArmConstants.Extras.posMinSafe || 1 - pos <= ArmConstants.Extras.posMinSafe;
     }
 
     public void setStateArm(ArmArmState newStateArm) {

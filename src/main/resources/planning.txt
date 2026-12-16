@@ -20,6 +20,7 @@ Elevator
     L3
     L4
     Algae
+    Hold
     Zeroing
     Manual
 

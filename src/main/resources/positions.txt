@@ -39,7 +39,7 @@ L2 Ready:
 L2 Score:
 	Elevator: 4
 	Arm: 0.25
-    End: Outtake
+    End: Hold
 L3 Ready:
 	Elevator: 7.5
 	Arm: 0.15
@@ -47,7 +47,7 @@ L3 Ready:
 L3 Score:
 	Elevator: 7.5
 	Arm: 0.25
-    End: Outtake
+    End: Hold
 L4 Ready:
 	Elevator: 11
 	Arm: 0.15
@@ -55,12 +55,12 @@ L4 Ready:
 L4 Score:
 	Elevator: 11
 	Arm: 0.25
-    End: Outtake
+    End: Hold
 Algae Score:
 	Elevator: 11.4
 	Arm: 0.07
     End: Outtake
 
 
-Elevator minimum height to not have arm hit bumpers: 5
+Elevator minimum height to not have arm hit bumpers: TODO
 Arm minimum height to safely ignore elevator position: TODO

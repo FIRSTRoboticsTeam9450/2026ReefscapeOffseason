@@ -10,11 +10,13 @@ import edu.wpi.first.wpilibj.Timer;
 
 public class LoggedTalonFXZeroer {
     private double coreTime;
+    private double coreDist;
     private VoltageOut coreRequest;
     private Timer coreTimer;
     private String coreOutput;
 
     private TalonFX cfgMotor;
+    private double cfgStart;
 
     private boolean reqRunning;
     private boolean reqDone;
@@ -22,9 +24,10 @@ public class LoggedTalonFXZeroer {
 
     public LoggedTalonFXZeroer(
         String inLog, String outLog, boolean FOC, double volts,
-        double time
+        double minTime, double maxDist
     ) {
-        coreTime = time;
+        coreTime = minTime;
+        coreDist = maxDist;
         coreRequest = new VoltageOut(volts).withEnableFOC(FOC);
         coreTimer = new Timer();
         coreOutput = outLog;
@@ -37,6 +40,7 @@ public class LoggedTalonFXZeroer {
     /** This should only be used on one motor at a time (but followers work fine). */
     public void setZeroing(TalonFX motor) {
         cfgMotor = motor;
+        cfgStart = cfgMotor.getPosition().getValueAsDouble();
         cfgMotor.setControl(coreRequest);
 
         coreTimer.restart();
@@ -57,7 +61,10 @@ public class LoggedTalonFXZeroer {
                 reqReset = false;
             }
 
-            if (coreTimer.get() >= coreTime && Math.abs(cfgMotor.getVelocity().getValueAsDouble()) < 0.05) {
+            if (
+                (coreTimer.get() >= coreTime && Math.abs(cfgMotor.getVelocity().getValueAsDouble()) < 0.05) ||
+                (coreDist != 0 && Math.abs(cfgMotor.getPosition().getValueAsDouble() - cfgStart) > coreDist)
+            ) {
                 cfgMotor.stopMotor();
                 coreTimer.stop();
 
@@ -68,12 +75,15 @@ public class LoggedTalonFXZeroer {
         
         return reqDone;
     }
+    public boolean getZeroing() {
+        return reqRunning;
+    }
     public boolean getZeroed() {
         return reqDone;
     }
 
     public void publishLogs() {
-        Logger.recordOutput(coreOutput + "/Zero/Running", reqRunning);
-        Logger.recordOutput(coreOutput + "/Zero/Done", reqDone);
+        Logger.recordOutput(coreOutput + "/Running", reqRunning);
+        Logger.recordOutput(coreOutput + "/Done", reqDone);
     }
 }

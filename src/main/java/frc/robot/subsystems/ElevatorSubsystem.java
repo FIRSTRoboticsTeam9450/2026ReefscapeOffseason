@@ -40,11 +40,13 @@ public class ElevatorSubsystem extends SubsystemBase {
         L4,
         ALGAE,
         
+        HOLD,
+        INIT,
         ZEROING,
         MANUAL
     }
 
-    private ElevatorState state = ElevatorState.ZEROING;
+    private ElevatorState state = ElevatorState.HOLD;
 
     private LoggedTalonFX motorFront = new LoggedTalonFX(ElevatorConstants.DeviceIDs.motorFront, RobotConstants.CANBUS_MAIN);
     private LoggedTalonFX motorBackFollow = new LoggedTalonFX(ElevatorConstants.DeviceIDs.motorBack, RobotConstants.CANBUS_MAIN);
@@ -55,9 +57,14 @@ public class ElevatorSubsystem extends SubsystemBase {
         RobotConstants.LOG_TUNE + "/" + logName, RobotConstants.LOG_ROOT + "/" + logName, RobotConstants.ENABLE_FOC, ElevatorConstants.Controls.posStore,
         400.0, 900.0, 0, 0.3, 0.0, 15.0, 0.0, 0.1, 0.476
     );
+    private boolean requestInitDone = false;
+    private LoggedTalonFXZeroer requestInit = new LoggedTalonFXZeroer(
+        RobotConstants.LOG_TUNE + "/" + logName + "/Init", RobotConstants.LOG_ROOT + "/" + logName + "/Init", RobotConstants.ENABLE_FOC, ElevatorConstants.Controls.voltsInit,
+        ElevatorConstants.Controls.timeInit, ElevatorConstants.Controls.distInit
+    );
     private LoggedTalonFXZeroer requestZero = new LoggedTalonFXZeroer(
-        RobotConstants.LOG_TUNE + "/" + logName, RobotConstants.LOG_ROOT + "/" + logName, RobotConstants.ENABLE_FOC, ElevatorConstants.Controls.voltsZeroing,
-        ElevatorConstants.Controls.timeZeroing
+        RobotConstants.LOG_TUNE + "/" + logName + "/Zero", RobotConstants.LOG_ROOT + "/" + logName + "/Zero", RobotConstants.ENABLE_FOC, -ElevatorConstants.Controls.voltsZeroing,
+        ElevatorConstants.Controls.timeZeroing, ElevatorConstants.Controls.distZeroing
     );
 
     private LoggedNetworkNumber logManualPos = new LoggedNetworkNumber(
@@ -93,7 +100,6 @@ public class ElevatorSubsystem extends SubsystemBase {
             RobotConstants.LOG_TUNE + "/" + logName, RobotConstants.LOG_ROOT + "/" + logName,
             TalonFXLogType.MECHANISM_POSITION, false
         );
-        requestZero.setZeroing(motorFront);
     }
     private void configureEncoders() {
     }
@@ -139,8 +145,17 @@ public class ElevatorSubsystem extends SubsystemBase {
                 requestPos.setPos(ElevatorConstants.Controls.posAlgae);
                 break;
 
+            case HOLD:
+                motorFront.stopMotor();
+                break;
+            case INIT:
+                if (!requestInitDone) {
+                    if (!requestInit.getZeroing()) requestInit.setZeroing(motorFront);
+                    if (requestInit.updateZeroing()) requestInitDone = true;
+                }
+                break;
             case ZEROING:
-                if (requestZero.getZeroed()) requestZero.setZeroing(motorFront);
+                if (!requestZero.getZeroing()) requestZero.setZeroing(motorFront);
                 if (requestZero.updateZeroing()) {
                     motorFront.setPosition(0.0);
                     motorBackFollow.setPosition(0.0);
@@ -165,6 +180,7 @@ public class ElevatorSubsystem extends SubsystemBase {
     private void publishLogs() {
         Logger.recordOutput(RobotConstants.LOG_ROOT + "/" + logName + "/State", state);
         requestPos.publishLogs();
+        requestInit.publishLogs();
         requestZero.publishLogs();
         motorFront.publishLogs();
     }
@@ -172,9 +188,16 @@ public class ElevatorSubsystem extends SubsystemBase {
     public boolean isZeroed() {
         return requestZero.getZeroed();
     }
+    public boolean isSafe() {
+        if (requestInitDone) return true;
+        else if (!isZeroed()) return false;
+        double pos = motorFront.getPosition().getValueAsDouble();
+        return pos >= ElevatorConstants.Extras.posArmSafe;
+    }
 
     public void setState(ElevatorState newState) {
         state = newState;
+        if (state != ElevatorState.INIT) requestInitDone = false;
     }
     public Command setStateCmd(ElevatorState newState) {
         return new InstantCommand(() -> setState(newState));

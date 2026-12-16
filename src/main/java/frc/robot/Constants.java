@@ -76,11 +76,15 @@ public final class Constants {
             public static final double posL4 = 11.0;
             public static final double posAlgae = 11.4;
 
-            public static final double voltsZeroing = -2.0;
+            public static final double voltsInit = 3.0;
+            public static final double timeInit = 0.2;
+            public static final double distInit = 0.0; // TODO
+            public static final double voltsZeroing = 2.0;
             public static final double timeZeroing = 0.2;
+            public static final double distZeroing = 12.0;
         }
         public static final class Extras {
-            public static final double posArmSafe = 5.0;
+            public static final double posArmSafe = 0.0; // TODO
         }
     }
     public static final class ArmConstants {
@@ -108,7 +112,7 @@ public final class Constants {
 
             public static final double voltsHold = 0.0;
             public static final double voltsIntake = 4.0;
-            public static final double voltsOuttake = -4.0;
+            public static final double voltsOuttake = 4.0;
         }
         public static final class Extras {
             public static final double posMinSafe = 0.0; // TODO

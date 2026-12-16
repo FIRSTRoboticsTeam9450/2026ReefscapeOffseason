@@ -1,1 +1,10 @@
+> Init > Zeroing > Store
 
+Store > Coral Wait > Coral Intake > Store
+Store > Algae Wait > Algae Intake > Algae Store
+
+Store > L1 Ready > L1 Score > Store
+Store > L2 Ready > L2 Score > Store
+Store > L3 Ready > L3 Score > Store
+Store > L4 Ready > L4 Score > Store
+Algae Store > Algae Score > Store
