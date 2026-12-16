@@ -40,6 +40,8 @@ public final class Constants {
         }
         public static final class Controls {
         }
+        public static final class Extras {
+        }
     }
     public static final class FunnelConstants {
         public static final class DeviceIDs {
@@ -47,6 +49,8 @@ public final class Constants {
         public static final class Encoders {
         }
         public static final class Controls {
+        }
+        public static final class Extras {
         }
     }
     public static final class ElevatorConstants {
@@ -60,15 +64,23 @@ public final class Constants {
             public static final double motorSensorToMechanism = 3.6;
         }
         public static final class Controls {
-            public static final double posStore = 0.0; // TODO
-            public static final double posL1 = 2.5; // TODO
-            public static final double posL2 = 5.0; // TODO
-            public static final double posL3 = 7.5; // TODO
-            public static final double posL4 = 10.0; // TODO
-            public static final double posAlgae = 11.5; // TODO
+            public static final double posStore = 0.5;
+            public static final double posAlgaeStore = 4.4;
+            public static final double posCoralWait = 5.08;
+            public static final double posCoralIntake = 4.53;
+            public static final double posAlgaeWait = 0.0; // TODO
+            public static final double posAlgaeIntake = 0.0; // TODO
+            public static final double posL1 = 0.5;
+            public static final double posL2 = 4.0;
+            public static final double posL3 = 7.5;
+            public static final double posL4 = 11.0;
+            public static final double posAlgae = 11.4;
 
             public static final double voltsZeroing = -2.0;
             public static final double timeZeroing = 0.2;
+        }
+        public static final class Extras {
+            public static final double posArmSafe = 5.0;
         }
     }
     public static final class ArmConstants {
@@ -85,14 +97,21 @@ public final class Constants {
             public static final double encoderArmMagnetOffset = 0.023681640625;
         }
         public static final class Controls {
-            public static final double posStore = 0.0; // TODO
-            public static final double posCoralIntake = 0.5; // TODO
-            public static final double posAlgaeIntake = 0.25; // TODO
-            public static final double posExtend = 0.75; // TODO
+            public static final double posStore = 0.0;
+            public static final double posCoralWait = 0.5;
+            public static final double posCoralIntake = 0.5;
+            public static final double posAlgaeWait = 0.0; // TODO
+            public static final double posAlgaeIntake = 0.0; // TODO
+            public static final double posCoralReady = 0.15;
+            public static final double posCoralScore = 0.25;
+            public static final double posAlgaeScore = 0.07;
 
             public static final double voltsHold = 0.0;
-            public static final double voltsIntake = 2.0; // TODO
-            public static final double voltsOuttake = -2.0; // TODO
+            public static final double voltsIntake = 4.0;
+            public static final double voltsOuttake = -4.0;
+        }
+        public static final class Extras {
+            public static final double posMinSafe = 0.0; // TODO
         }
     }
 }

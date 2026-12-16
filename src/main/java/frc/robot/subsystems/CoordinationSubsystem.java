@@ -15,32 +15,43 @@ import frc.robot.subsystems.ArmSubsystem.ArmArmState;
 import frc.robot.subsystems.ArmSubsystem.ArmEndState;
 import frc.robot.subsystems.ElevatorSubsystem.ElevatorState;
 
-public class CoordinationSubsystem extends SubsystemBase { // TODO: Coord sub
+public class CoordinationSubsystem extends SubsystemBase { // TODO: Coord sub (Also make controller triggers that set the robot state with this)
     public final String logName = "Coord";
 
     public enum RobotState {
         STORE,
+        ALGAE_STORE,
+
+        CORAL_WAIT,
         CORAL_INTAKE,
+        ALGAE_WAIT,
         ALGAE_INTAKE,
-        HOLD,
-        L1,
-        L2,
-        L3,
-        L4,
-        ALGAE
+
+        L1_READY,
+        L1_SCORE,
+        L2_READY,
+        L2_SCORE,
+        L3_READY,
+        L3_SCORE,
+        L4_READY,
+        L4_SCORE,
+        ALGAE_SCORE,
+
+        INIT,
+        ZEROING,
     }
 
-    private RobotState state = RobotState.STORE;
+    private RobotState state = RobotState.INIT;
 
     private CoordinationSubsystem() {
     }
 
     @Override
     public void periodic() {
-        // applyState();
+        applyState();
         publishLogs();
     }
-    private void applyState() {
+    private void applyState() { // TODO: Wait until elevator gets to posElevatorArmSafe (Constants) before moving arm below/across bumpers (different for init/zeroing states), wait until arm gets to position (setpoint) before moving end effector (but stop end effector right after state done)
         ElevatorState stateElevator = ElevatorState.STORE;
         ArmArmState stateArmArm = ArmArmState.STORE;
         ArmEndState stateArmEnd = ArmEndState.HOLD;
@@ -51,45 +62,87 @@ public class CoordinationSubsystem extends SubsystemBase { // TODO: Coord sub
                 stateArmArm = ArmArmState.STORE;
                 stateArmEnd = ArmEndState.HOLD;
                 break;
-            case CORAL_INTAKE:
-                stateElevator = ElevatorState.STORE;
+            case ALGAE_STORE:
+                stateElevator = ElevatorState.ALGAE_STORE;
                 stateArmArm = ArmArmState.STORE;
+                stateArmEnd = ArmEndState.HOLD;
+                break;
+
+            case CORAL_WAIT:
+                stateElevator = ElevatorState.CORAL_WAIT;
+                stateArmArm = ArmArmState.CORAL_WAIT;
+                stateArmEnd = ArmEndState.HOLD;
+                break;
+            case CORAL_INTAKE:
+                stateElevator = ElevatorState.CORAL_INTAKE;
+                stateArmArm = ArmArmState.CORAL_INTAKE;
+                stateArmEnd = ArmEndState.INTAKE;
+                break;
+            case ALGAE_WAIT:
+                stateElevator = ElevatorState.ALGAE_WAIT;
+                stateArmArm = ArmArmState.ALGAE_WAIT;
                 stateArmEnd = ArmEndState.HOLD;
                 break;
             case ALGAE_INTAKE:
-                stateElevator = ElevatorState.STORE;
-                stateArmArm = ArmArmState.STORE;
+                stateElevator = ElevatorState.ALGAE_INTAKE;
+                stateArmArm = ArmArmState.ALGAE_INTAKE;
+                stateArmEnd = ArmEndState.INTAKE;
+                break;
+                
+            case L1_READY:
+                stateElevator = ElevatorState.L1;
+                stateArmArm = ArmArmState.CORAL_READY;
                 stateArmEnd = ArmEndState.HOLD;
                 break;
-            case HOLD:
-                stateElevator = ElevatorState.STORE;
-                stateArmArm = ArmArmState.STORE;
+            case L1_SCORE:
+                stateElevator = ElevatorState.L1;
+                stateArmArm = ArmArmState.CORAL_SCORE;
+                stateArmEnd = ArmEndState.OUTTAKE;
+                break;
+            case L2_READY:
+                stateElevator = ElevatorState.L2;
+                stateArmArm = ArmArmState.CORAL_READY;
                 stateArmEnd = ArmEndState.HOLD;
                 break;
-            case L1:
-                stateElevator = ElevatorState.STORE;
-                stateArmArm = ArmArmState.STORE;
+            case L2_SCORE:
+                stateElevator = ElevatorState.L2;
+                stateArmArm = ArmArmState.CORAL_SCORE;
+                stateArmEnd = ArmEndState.OUTTAKE;
+                break;
+            case L3_READY:
+                stateElevator = ElevatorState.L3;
+                stateArmArm = ArmArmState.CORAL_READY;
                 stateArmEnd = ArmEndState.HOLD;
                 break;
-            case L2:
-                stateElevator = ElevatorState.STORE;
-                stateArmArm = ArmArmState.STORE;
+            case L3_SCORE:
+                stateElevator = ElevatorState.L3;
+                stateArmArm = ArmArmState.CORAL_SCORE;
+                stateArmEnd = ArmEndState.OUTTAKE;
+                break;
+            case L4_READY:
+                stateElevator = ElevatorState.L4;
+                stateArmArm = ArmArmState.CORAL_READY;
                 stateArmEnd = ArmEndState.HOLD;
                 break;
-            case L3:
-                stateElevator = ElevatorState.STORE;
-                stateArmArm = ArmArmState.STORE;
-                stateArmEnd = ArmEndState.HOLD;
+            case L4_SCORE:
+                stateElevator = ElevatorState.L4;
+                stateArmArm = ArmArmState.CORAL_SCORE;
+                stateArmEnd = ArmEndState.OUTTAKE;
                 break;
-            case L4:
-                stateElevator = ElevatorState.STORE;
-                stateArmArm = ArmArmState.STORE;
-                stateArmEnd = ArmEndState.HOLD;
+            case ALGAE_SCORE:
+                stateElevator = ElevatorState.ALGAE;
+                stateArmArm = ArmArmState.ALGAE_SCORE;
+                stateArmEnd = ArmEndState.OUTTAKE;
                 break;
-            case ALGAE:
-                stateElevator = ElevatorState.STORE;
+            
+            case INIT:
+                stateElevator = ElevatorState.ZEROING;
                 stateArmArm = ArmArmState.STORE;
                 stateArmEnd = ArmEndState.HOLD;
+                state = RobotState.ZEROING;
+                break;
+            case ZEROING:
+                if (RobotContainer.subElevator.isZeroed()) state = RobotState.STORE;
                 break;
         }
 
@@ -102,6 +155,7 @@ public class CoordinationSubsystem extends SubsystemBase { // TODO: Coord sub
     }
 
     public void setState(RobotState newState) {
+        if (state == RobotState.INIT || state == RobotState.ZEROING) return;
         state = newState;
     }
     public Command setStateCmd(RobotState newState) {

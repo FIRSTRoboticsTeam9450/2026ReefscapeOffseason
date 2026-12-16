@@ -32,9 +32,13 @@ public class ArmSubsystem extends SubsystemBase {
 
     public enum ArmArmState {
         STORE,
+        CORAL_WAIT,
         CORAL_INTAKE,
+        ALGAE_WAIT,
         ALGAE_INTAKE,
-        EXTEND,
+        CORAL_READY,
+        CORAL_SCORE,
+        ALGAE_SCORE,
         
         MANUAL
     }
@@ -130,14 +134,26 @@ public class ArmSubsystem extends SubsystemBase {
             case STORE:
                 requestPosArm.setPos(ArmConstants.Controls.posStore);
                 break;
+            case CORAL_WAIT:
+                requestPosArm.setPos(ArmConstants.Controls.posCoralWait);
+                break;
             case CORAL_INTAKE:
                 requestPosArm.setPos(ArmConstants.Controls.posCoralIntake);
+                break;
+            case ALGAE_WAIT:
+                requestPosArm.setPos(ArmConstants.Controls.posAlgaeWait);
                 break;
             case ALGAE_INTAKE:
                 requestPosArm.setPos(ArmConstants.Controls.posAlgaeIntake);
                 break;
-            case EXTEND:
-                requestPosArm.setPos(ArmConstants.Controls.posExtend);
+            case CORAL_READY:
+                requestPosArm.setPos(ArmConstants.Controls.posCoralReady);
+                break;
+            case CORAL_SCORE:
+                requestPosArm.setPos(ArmConstants.Controls.posCoralScore);
+                break;
+            case ALGAE_SCORE:
+                requestPosArm.setPos(ArmConstants.Controls.posAlgaeScore);
                 break;
 
             case MANUAL:

@@ -1,33 +1,60 @@
 Intake
-    Storing
-    Intaking
+    Store
+    Intake
+    Outtake
 
 Funnel
-    Not running
-    Running
+    Hold
+    Intake
+    Outtake
 
 Elevator
-    Storing
+    Store
+    Algae store
+    Coral wait
+    Coral intake
+    Algae wait
+    Algae intake
     L1
     L2
     L3
     L4
-    Algae level
+    Algae
+    Zeroing
+    Manual
 
 Arm
-    Storing
+    Store
+    Coral wait
     Coral intake
+    Algae wait
     Algae intake
-    Extended
+    Coral ready
+    Coral score
+    Algae score
+    Manual
+
+End effector
+    Hold
+    Intake
+    Outtake
 
 
 Coordination
-    Storing
-    Intaking coral
-    Intaking algae
-    Holding coral/algae
-    L1 level
-    L2 level
-    L3 level
-    L4 level
-    Algae level
+    Store
+    Algae store
+    Coral wait
+    Coral intake
+    Algae wait
+    Algae intake
+    L1 ready
+    L1 score
+    L2 ready
+    L2 score
+    L3 ready
+    L3 score
+    L4 ready
+    L4 score
+    Algae score
+    Init
+    Zeroing

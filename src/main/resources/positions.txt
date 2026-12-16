@@ -1,0 +1,66 @@
+Store:
+	Elevator: 0.5
+	Arm: 0
+    End: Hold
+Algae Store:
+	Elevator: 4.4
+	Arm: 0
+    End: Hold
+
+Coral Wait:
+	Elevator: 5.08
+	Arm: 0.5
+    End: Hold
+Coral Intake:
+	Elevator: 4.53
+	Arm: 0.5
+    End: Intake
+Algae Wait:
+    Elevator: TODO
+    Arm: TODO
+    End: Hold
+Algae Intake:
+    Elevator: TODO
+    Arm: TODO
+    End: Intake
+
+L1 Ready:
+	Elevator: 0.5
+	Arm: 0.15
+    End: Hold
+L1 Score:
+	Elevator: 0.5
+	Arm: 0.25
+    End: Outtake
+L2 Ready:
+	Elevator: 4
+	Arm: 0.15
+    End: Hold
+L2 Score:
+	Elevator: 4
+	Arm: 0.25
+    End: Outtake
+L3 Ready:
+	Elevator: 7.5
+	Arm: 0.15
+    End: Hold
+L3 Score:
+	Elevator: 7.5
+	Arm: 0.25
+    End: Outtake
+L4 Ready:
+	Elevator: 11
+	Arm: 0.15
+    End: Hold
+L4 Score:
+	Elevator: 11
+	Arm: 0.25
+    End: Outtake
+Algae Score:
+	Elevator: 11.4
+	Arm: 0.07
+    End: Outtake
+
+
+Elevator minimum height to not have arm hit bumpers: 5
+Arm minimum height to safely ignore elevator position: TODO

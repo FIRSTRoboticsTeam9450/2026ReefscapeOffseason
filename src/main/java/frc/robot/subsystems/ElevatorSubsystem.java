@@ -29,6 +29,11 @@ public class ElevatorSubsystem extends SubsystemBase {
 
     public enum ElevatorState {
         STORE,
+        ALGAE_STORE,
+        CORAL_WAIT,
+        CORAL_INTAKE,
+        ALGAE_WAIT,
+        ALGAE_INTAKE,
         L1,
         L2,
         L3,
@@ -103,6 +108,21 @@ public class ElevatorSubsystem extends SubsystemBase {
             case STORE:
                 requestPos.setPos(ElevatorConstants.Controls.posStore);
                 break;
+            case ALGAE_STORE:
+                requestPos.setPos(ElevatorConstants.Controls.posAlgaeStore);
+                break;
+            case CORAL_WAIT:
+                requestPos.setPos(ElevatorConstants.Controls.posCoralWait);
+                break;
+            case CORAL_INTAKE:
+                requestPos.setPos(ElevatorConstants.Controls.posCoralIntake);
+                break;
+            case ALGAE_WAIT:
+                requestPos.setPos(ElevatorConstants.Controls.posAlgaeWait);
+                break;
+            case ALGAE_INTAKE:
+                requestPos.setPos(ElevatorConstants.Controls.posAlgaeIntake);
+                break;
             case L1:
                 requestPos.setPos(ElevatorConstants.Controls.posL1);
                 break;
@@ -147,6 +167,10 @@ public class ElevatorSubsystem extends SubsystemBase {
         requestPos.publishLogs();
         requestZero.publishLogs();
         motorFront.publishLogs();
+    }
+
+    public boolean isZeroed() {
+        return requestZero.getZeroed();
     }
 
     public void setState(ElevatorState newState) {

@@ -100,6 +100,7 @@ public class RobotContainer { // TODO: Re-generate swerve code (And modify sligh
      */
     private void configureBindings() {
         /* ========== SWERVE KEYBINDS ========== */
+
         // Drive
         subDrivetrain.setDefaultCommand(
             subDrivetrain.applyRequest(() -> {
@@ -155,40 +156,26 @@ public class RobotContainer { // TODO: Re-generate swerve code (And modify sligh
         
 
         /* ========== DRIVER KEYBINDS ========== */
+
         // Normal
-        contDrive.povDown().onTrue(subElevator.setStateCmd(ElevatorState.L1));
-        contDrive.povLeft().onTrue(subElevator.setStateCmd(ElevatorState.L2));
-        contDrive.povRight().onTrue(subElevator.setStateCmd(ElevatorState.L3));
-        contDrive.povUp().onTrue(subElevator.setStateCmd(ElevatorState.L4));
-        contDrive.a().onTrue(subElevator.setStateCmd(ElevatorState.STORE));
-        contDrive.x().onTrue(subElevator.setStateCmd(ElevatorState.ALGAE));
-        contDrive.b().onTrue(subElevator.setStateCmd(ElevatorState.ZEROING));
-        contDrive.leftTrigger().onTrue(subElevator.setStateCmd(ElevatorState.MANUAL));
 
         // No SysID
         if (!enableSysIdKeybinds) {
             contDrive.y().onTrue(new ResetIMUCommand(subDrivetrain));
         }
         
-        
 
         /* ========== OPERATOR KEYBINDS ========== */
+
         // Normal
-        contOp.povDown().onTrue(subArm.setStateArmCmd(ArmArmState.CORAL_INTAKE));
-        contOp.povLeft().onTrue(subArm.setStateArmCmd(ArmArmState.EXTEND));
-        contOp.povRight().onTrue(subArm.setStateArmCmd(ArmArmState.ALGAE_INTAKE));
-        contOp.povUp().onTrue(subArm.setStateArmCmd(ArmArmState.STORE));
-        contOp.a().onTrue(subArm.setStateEndCmd(ArmEndState.HOLD));
-        contOp.x().onTrue(subArm.setStateEndCmd(ArmEndState.INTAKE));
-        contOp.b().onTrue(subArm.setStateEndCmd(ArmEndState.OUTTAKE));
-        contOp.leftTrigger().onTrue(subArm.setStateArmCmd(ArmArmState.MANUAL));
 
         // No SysID
         if (!enableSysIdKeybinds) {
         }
-        
+
 
         /* ========== TESTING KEYBINDS ========== */
+
         // SysID
         if (enableSysIdKeybinds) {
             contDrive.back().and(contDrive.y()).whileTrue(subDrivetrain.sysIdDynamic(Direction.kForward));
@@ -196,6 +183,24 @@ public class RobotContainer { // TODO: Re-generate swerve code (And modify sligh
             contDrive.start().and(contDrive.y()).whileTrue(subDrivetrain.sysIdQuasistatic(Direction.kForward));
             contDrive.start().and(contDrive.x()).whileTrue(subDrivetrain.sysIdQuasistatic(Direction.kReverse));
         }
+
+        // States
+        // contDrive.povDown().onTrue(subElevator.setStateCmd(ElevatorState.L1));
+        // contDrive.povLeft().onTrue(subElevator.setStateCmd(ElevatorState.L2));
+        // contDrive.povRight().onTrue(subElevator.setStateCmd(ElevatorState.L3));
+        // contDrive.povUp().onTrue(subElevator.setStateCmd(ElevatorState.L4));
+        // contDrive.a().onTrue(subElevator.setStateCmd(ElevatorState.STORE));
+        // contDrive.x().onTrue(subElevator.setStateCmd(ElevatorState.ALGAE));
+        // contDrive.b().onTrue(subElevator.setStateCmd(ElevatorState.ZEROING));
+        // contDrive.leftTrigger().onTrue(subElevator.setStateCmd(ElevatorState.MANUAL));
+        // contOp.povDown().onTrue(subArm.setStateArmCmd(ArmArmState.CORAL_INTAKE));
+        // contOp.povLeft().onTrue(subArm.setStateArmCmd(ArmArmState.CORAL_READY));
+        // contOp.povRight().onTrue(subArm.setStateArmCmd(ArmArmState.ALGAE_INTAKE));
+        // contOp.povUp().onTrue(subArm.setStateArmCmd(ArmArmState.STORE));
+        // contOp.a().onTrue(subArm.setStateEndCmd(ArmEndState.HOLD));
+        // contOp.x().onTrue(subArm.setStateEndCmd(ArmEndState.INTAKE));
+        // contOp.b().onTrue(subArm.setStateEndCmd(ArmEndState.OUTTAKE));
+        // contOp.leftTrigger().onTrue(subArm.setStateArmCmd(ArmArmState.MANUAL));
     }
     private void configureNamedCommands() {
     }
