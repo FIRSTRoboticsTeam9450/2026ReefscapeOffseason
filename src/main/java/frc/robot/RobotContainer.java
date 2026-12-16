@@ -11,9 +11,6 @@ import frc.robot.subsystems.ArmSubsystem;
 import frc.robot.subsystems.CommandSwerveDrivetrain;
 import frc.robot.subsystems.CoordinationSubsystem;
 import frc.robot.subsystems.ElevatorSubsystem;
-import frc.robot.subsystems.ArmSubsystem.ArmArmState;
-import frc.robot.subsystems.ArmSubsystem.ArmEndState;
-import frc.robot.subsystems.ElevatorSubsystem.ElevatorState;
 import frc.robot.util.BezierCurve;
 import frc.robot.util.Telemetry;
 
