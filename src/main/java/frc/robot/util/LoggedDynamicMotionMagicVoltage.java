@@ -184,6 +184,10 @@ public class LoggedDynamicMotionMagicVoltage {
         cfgMotors[0].setControl(coreRequest.withPosition(coreSetpoint));
     }
 
+    public double getSetpoint() {
+        return coreSetpoint;
+    }
+
     public void publishLogs() {
         Logger.recordOutput(coreOutput + "/Set Pos", coreSetpoint * 360.0, Degrees);
     }

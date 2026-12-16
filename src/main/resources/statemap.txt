@@ -1,10 +1,82 @@
-> Init > Zeroing > Store
+Store
+    Algae Store
+    Coral Wait, Algae Wait
+    L1 Ready, L2 Ready, L3 Ready, L4 Ready, Algae Score
+    Init
+Algae Store
+    Store
+    Coral Wait, Algae Wait
+    L1 Ready, L2 Ready, L3 Ready, L4 Ready, Algae Score
+    Init
 
-Store > Coral Wait > Coral Intake > Store
-Store > Algae Wait > Algae Intake > Algae Store
+Coral Wait
+    Store, Algae Store
+    Coral Intake, Algae Wait
+    L1 Ready, L2 Ready, L3 Ready, L4 Ready, Algae Score
+    Init
+Coral Intake
+    Store, Algae Store
+    Coral Wait, Algae Wait
+    L1 Ready, L2 Ready, L3 Ready, L4 Ready, Algae Score
+    Init
+Algae Wait
+    Store, Algae Store
+    Coral Wait, Algae Intake
+    L1 Ready, L2 Ready, L3 Ready, L4 Ready, Algae Score
+    Init
+Algae Intake
+    Store, Algae Store
+    Coral Wait, Algae Wait
+    L1 Ready, L2 Ready, L3 Ready, L4 Ready, Algae Score
+    Init
 
-Store > L1 Ready > L1 Score > Store
-Store > L2 Ready > L2 Score > Store
-Store > L3 Ready > L3 Score > Store
-Store > L4 Ready > L4 Score > Store
-Algae Store > Algae Score > Store
+L1 Ready
+    Store, Algae Store
+    Coral Wait, Algae Wait
+    L1 Score, L2 Ready, L3 Ready, L4 Ready, Algae Score
+    Init
+L1 Score
+    Store, Algae Store
+    Coral Wait, Algae Wait
+    L1 Ready, L2 Ready, L3 Ready, L4 Ready, Algae Score
+    Init
+L2 Ready
+    Store, Algae Store
+    Coral Wait, Algae Wait
+    L1 Ready, L2 Score, L3 Ready, L4 Ready, Algae Score
+    Init
+L2 Score
+    Store, Algae Store
+    Coral Wait, Algae Wait
+    L1 Ready, L2 Ready, L3 Ready, L4 Ready, Algae Score
+    Init
+L3 Ready
+    Store, Algae Store
+    Coral Wait, Algae Wait
+    L1 Ready, L2 Ready, L3 Score, L4 Ready, Algae Score
+    Init
+L3 Score
+    Store, Algae Store
+    Coral Wait, Algae Wait
+    L1 Ready, L2 Ready, L3 Ready, L4 Ready, Algae Score
+    Init
+L4 Ready
+    Store, Algae Store
+    Coral Wait, Algae Wait
+    L1 Ready, L2 Ready, L3 Ready, L4 Score, Algae Score
+    Init
+L4 Score
+    Store, Algae Store
+    Coral Wait, Algae Wait
+    L1 Ready, L2 Ready, L3 Ready, L4 Ready, Algae Score
+    Init
+Algae Score
+    Store, Algae Store
+    Coral Wait, Algae Wait
+    L1 Ready, L2 Ready, L3 Ready, L4 Ready
+    Init
+
+Init (default)
+    Zeroing
+Zeroing
+    Store

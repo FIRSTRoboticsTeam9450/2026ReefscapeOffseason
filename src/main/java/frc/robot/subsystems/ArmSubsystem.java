@@ -196,10 +196,14 @@ public class ArmSubsystem extends SubsystemBase {
         encoderArm.publishLogs();
     }
 
-    public boolean isSafe() {
+    public boolean isSafeArm() {
         double pos = motorArm.getPosition().getValueAsDouble();
         if (pos < 0.0 || pos > 1.0) return false;
         return pos <= ArmConstants.Extras.posMinSafe || 1 - pos <= ArmConstants.Extras.posMinSafe;
+    }
+    public boolean isAtSetpointArm() {
+        if (stateArm == ArmArmState.HOLD) return true;
+        else return Math.abs(motorArm.getPosition().getValueAsDouble() - requestPosArm.getSetpoint()) <= ArmConstants.Extras.distSetpointCheck;
     }
 
     public void setStateArm(ArmArmState newStateArm) {

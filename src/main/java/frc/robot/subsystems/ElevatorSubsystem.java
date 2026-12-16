@@ -194,6 +194,12 @@ public class ElevatorSubsystem extends SubsystemBase {
         double pos = motorFront.getPosition().getValueAsDouble();
         return pos >= ElevatorConstants.Extras.posArmSafe;
     }
+    public boolean isAtSetpoint() {
+        if (state == ElevatorState.HOLD) return true;
+        else if (state == ElevatorState.INIT) return requestInitDone;
+        else if (state == ElevatorState.ZEROING) return false;
+        else return Math.abs(motorFront.getPosition().getValueAsDouble() - requestPos.getSetpoint()) <= ElevatorConstants.Extras.distSetpointCheck;
+    }
 
     public void setState(ElevatorState newState) {
         state = newState;
