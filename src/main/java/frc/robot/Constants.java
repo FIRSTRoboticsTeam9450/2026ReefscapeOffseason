@@ -78,14 +78,14 @@ public final class Constants {
 
             public static final double voltsInit = 3.0;
             public static final double timeInit = 0.2;
-            public static final double distInit = 0.0; // TODO
+            public static final double distInit = 2.0;
             public static final double voltsZeroing = 2.0;
             public static final double timeZeroing = 0.2;
             public static final double distZeroing = 12.0;
         }
         public static final class Extras {
-            public static final double posArmSafe = 0.0; // TODO
-            public static final double distSetpointCheck = 0.05; // TODO
+            public static final double posArmSafe = 5.0;
+            public static final double distSetpointCheck = 0.05;
         }
     }
     public static final class ArmConstants {
@@ -99,7 +99,7 @@ public final class Constants {
             public static final double motorArmSensorToMechanism = 0.88235294117647;
 
             public static final double encoderArmDiscontinuityPoint = 0.5;
-            public static final double encoderArmMagnetOffset = 0.023681640625;
+            public static final double encoderArmMagnetOffset = -0.39697265625;
         }
         public static final class Controls {
             public static final double posStore = 0.0;
@@ -117,8 +117,8 @@ public final class Constants {
             public static final double voltsOuttake = 4.0;
         }
         public static final class Extras {
-            public static final double posMinSafe = 0.0; // TODO
-            public static final double distSetpointCheck = 0.05; // TODO
+            public static final double posMinSafe = 0.27;
+            public static final double distSetpointCheck = 0.05;
 
             public static final boolean doOuttakeL234 = false;
         }

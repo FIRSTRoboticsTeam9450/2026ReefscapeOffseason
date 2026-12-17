@@ -44,6 +44,17 @@ public class CoordinationSubsystem extends SubsystemBase {
     }
 
     private RobotState state = RobotState.INIT;
+    
+    boolean elevatorZeroed = false;
+    boolean elevatorSafe = false;
+    boolean elevatorAtSetpoint = false;
+    boolean armSafe = false;
+    boolean armAtSetpoint = false;
+
+    boolean dontSetSubsystemStates = false;
+    boolean safetyArmSetpointSafe = false;
+    boolean safetyArmSetpointUnsafe = false;
+    boolean safetyArmSetpointSafeIgnoreZero = false;
 
     private CoordinationSubsystem() {
     }
@@ -59,20 +70,16 @@ public class CoordinationSubsystem extends SubsystemBase {
         ArmArmState stateArmArm = ArmArmState.HOLD;
         ArmEndState stateArmEnd = ArmEndState.HOLD;
 
-        ElevatorState currentStateElevator = RobotContainer.subElevator.getState();
-        ArmArmState currentStateArmArm = RobotContainer.subArm.getStateArm();
-        ArmEndState currentStateArmEnd = RobotContainer.subArm.getStateEnd();
-        
-        boolean elevatorZeroed = RobotContainer.subElevator.isZeroed();
-        boolean elevatorSafe = RobotContainer.subElevator.isSafe();
-        boolean elevatorAtSetpoint = RobotContainer.subElevator.isAtSetpoint();
-        boolean armSafe = RobotContainer.subArm.isSafeArm();
-        boolean armAtSetpoint = RobotContainer.subArm.isAtSetpointArm();
+        elevatorZeroed = RobotContainer.subElevator.isZeroed();
+        elevatorSafe = RobotContainer.subElevator.isSafe();
+        elevatorAtSetpoint = RobotContainer.subElevator.isAtSetpoint();
+        armSafe = RobotContainer.subArm.isSafeArm();
+        armAtSetpoint = RobotContainer.subArm.isAtSetpointArm();
 
-        boolean dontSetSubsystemStates = false;
-        boolean safetyArmSetpointSafe = false;
-        boolean safetyArmSetpointUnsafe = false;
-        boolean safetyArmSetpointSafeIgnoreZero = false;
+        dontSetSubsystemStates = false;
+        safetyArmSetpointSafe = false;
+        safetyArmSetpointUnsafe = false;
+        safetyArmSetpointSafeIgnoreZero = false;
 
         switch (state) {
             case STORE:
@@ -204,6 +211,17 @@ public class CoordinationSubsystem extends SubsystemBase {
     }
     private void publishLogs() {
         Logger.recordOutput(RobotConstants.LOG_ROOT + "/" + logName + "/State", state);
+        
+        Logger.recordOutput(RobotConstants.LOG_ROOT + "/" + logName + "/Subsystems/Elevator/Zeroed", elevatorZeroed);
+        Logger.recordOutput(RobotConstants.LOG_ROOT + "/" + logName + "/Subsystems/Elevator/Safe", elevatorSafe);
+        Logger.recordOutput(RobotConstants.LOG_ROOT + "/" + logName + "/Subsystems/Elevator/At Setpoint", elevatorAtSetpoint);
+        Logger.recordOutput(RobotConstants.LOG_ROOT + "/" + logName + "/Subsystems/Arm/Safe", armSafe);
+        Logger.recordOutput(RobotConstants.LOG_ROOT + "/" + logName + "/Subsystems/Arm/At Setpoint", armAtSetpoint);
+        
+        Logger.recordOutput(RobotConstants.LOG_ROOT + "/" + logName + "/States/Don't Set Subsystems", dontSetSubsystemStates);
+        Logger.recordOutput(RobotConstants.LOG_ROOT + "/" + logName + "/States/Safety (Safe Setpoint)", safetyArmSetpointSafe);
+        Logger.recordOutput(RobotConstants.LOG_ROOT + "/" + logName + "/States/Safety (Unsafe Setpoint)", safetyArmSetpointUnsafe);
+        Logger.recordOutput(RobotConstants.LOG_ROOT + "/" + logName + "/States/Safety (Safe Setpoint, Ignore Zero)", safetyArmSetpointSafeIgnoreZero);
     }
 
     /** allowHoldStates should default to false */

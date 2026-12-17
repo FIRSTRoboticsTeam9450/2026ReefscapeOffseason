@@ -187,6 +187,8 @@ public class ElevatorSubsystem extends SubsystemBase {
         requestInit.publishLogs();
         requestZero.publishLogs();
         motorFront.publishLogs();
+
+        Logger.recordOutput(RobotConstants.LOG_ROOT + "/" + logName + "/Init/State Done", requestInitDone);
     }
 
     public boolean isZeroed() {
@@ -210,7 +212,7 @@ public class ElevatorSubsystem extends SubsystemBase {
     }
     public void setState(ElevatorState newState) {
         state = newState;
-        if (state != ElevatorState.INIT) requestInitDone = false;
+        if (state != ElevatorState.INIT && state != ElevatorState.HOLD) requestInitDone = false;
     }
     public Command setStateCmd(ElevatorState newState) {
         return new InstantCommand(() -> setState(newState));

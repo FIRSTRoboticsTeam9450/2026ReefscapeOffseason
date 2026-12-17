@@ -163,11 +163,13 @@ public class RobotContainer { // TODO: Re-generate swerve code (And modify sligh
         contDrive.rightBumper()
             .onTrue(subCoord.setStateCmd(RobotState.ALGAE_STORE));
         contDrive.leftTrigger(0.2)
-            .onTrue(subCoord.setStateCmd(RobotState.CORAL_WAIT));
+            .onTrue(subCoord.setStateCmd(RobotState.CORAL_WAIT))
+            .onFalse(subCoord.setStateCmd(RobotState.STORE));
         contDrive.leftTrigger(0.8)
             .onTrue(subCoord.setStateCmd(RobotState.CORAL_INTAKE));
         contDrive.rightTrigger(0.2)
-            .onTrue(subCoord.setStateCmd(RobotState.ALGAE_WAIT));
+            .onTrue(subCoord.setStateCmd(RobotState.ALGAE_WAIT))
+            .onFalse(subCoord.setStateCmd(RobotState.ALGAE_STORE));
         contDrive.rightTrigger(0.8)
             .onTrue(subCoord.setStateCmd(RobotState.ALGAE_INTAKE));
 

@@ -66,5 +66,5 @@ Algae Score:
     End: Outtake
 
 
-Elevator minimum height to not have arm hit bumpers: TODO
-Arm minimum height to safely ignore elevator position: TODO
+Elevator minimum height to not have arm hit bumpers: 5.0
+Arm minimum height to safely ignore elevator position: 0.27
