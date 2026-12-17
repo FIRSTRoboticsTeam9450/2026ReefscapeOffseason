@@ -69,6 +69,7 @@ public class CoordinationSubsystem extends SubsystemBase {
         boolean armSafe = RobotContainer.subArm.isSafeArm();
         boolean armAtSetpoint = RobotContainer.subArm.isAtSetpointArm();
 
+        boolean dontSetSubsystemStates = false;
         boolean safetyArmSetpointSafe = false;
         boolean safetyArmSetpointUnsafe = false;
         boolean safetyArmSetpointSafeIgnoreZero = false;
@@ -182,8 +183,7 @@ public class CoordinationSubsystem extends SubsystemBase {
                 break;
             case ZEROING:
                 // Elevator state is automatically set to STORE after zeroing
-                stateArmArm = ArmArmState.STORE;
-                stateArmEnd = ArmEndState.HOLD;
+                dontSetSubsystemStates = true;
                 if (elevatorZeroed) state = RobotState.STORE;
                 break;
         }
@@ -196,9 +196,11 @@ public class CoordinationSubsystem extends SubsystemBase {
             if (!elevatorSafe && armSafe) stateArmArm = ArmArmState.HOLD;
         }
 
-        RobotContainer.subElevator.setState(stateElevator);
-        RobotContainer.subArm.setStateArm(stateArmArm);
-        RobotContainer.subArm.setStateEnd(stateArmEnd);
+        if (!dontSetSubsystemStates) {
+            RobotContainer.subElevator.setState(stateElevator);
+            RobotContainer.subArm.setStateArm(stateArmArm);
+            RobotContainer.subArm.setStateEnd(stateArmEnd);
+        }
     }
     private void publishLogs() {
         Logger.recordOutput(RobotConstants.LOG_ROOT + "/" + logName + "/State", state);
