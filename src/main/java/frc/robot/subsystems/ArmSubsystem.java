@@ -38,6 +38,7 @@ public class ArmSubsystem extends SubsystemBase {
         ALGAE_INTAKE,
         CORAL_READY,
         CORAL_SCORE,
+        ALGAE_READY,
         ALGAE_SCORE,
         
         HOLD,
@@ -152,6 +153,9 @@ public class ArmSubsystem extends SubsystemBase {
                 break;
             case CORAL_SCORE:
                 requestPosArm.setPos(ArmConstants.Controls.posCoralScore);
+                break;
+            case ALGAE_READY:
+                requestPosArm.setPos(ArmConstants.Controls.posAlgaeReady);
                 break;
             case ALGAE_SCORE:
                 requestPosArm.setPos(ArmConstants.Controls.posAlgaeScore);

@@ -1,0 +1,17 @@
+Store: Press
+Algae Store: Press
+Coral Wait: Press
+    Coral Intake: Hold
+Algae Wait: Press
+    Algae Intake: Hold
+L1 Ready: Hold
+    L1 Score: Release
+L2 Ready: Hold
+    L2 Score: Release
+L3 Ready: Hold
+    L3 Score: Release
+L4 Ready: Hold
+    L4 Score: Release
+Algae Ready: Hold
+    Algae Score: Release
+Init: Press multiple

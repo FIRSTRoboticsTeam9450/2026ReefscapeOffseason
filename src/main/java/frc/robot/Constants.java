@@ -109,6 +109,7 @@ public final class Constants {
             public static final double posAlgaeIntake = 0.0; // TODO
             public static final double posCoralReady = 0.15;
             public static final double posCoralScore = 0.25;
+            public static final double posAlgaeReady = 0.07;
             public static final double posAlgaeScore = 0.07;
 
             public static final double voltsHold = 0.0;

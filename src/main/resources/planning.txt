@@ -34,6 +34,7 @@ Arm
     Algae intake
     Coral ready
     Coral score
+    Algae ready
     Algae score
     Hold
     Manual
@@ -59,6 +60,7 @@ Coordination
     L3 score
     L4 ready
     L4 score
+    Algae ready
     Algae score
     Init
     Zeroing

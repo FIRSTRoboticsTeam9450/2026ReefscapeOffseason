@@ -56,6 +56,10 @@ L4 Score:
 	Elevator: 11
 	Arm: 0.25
     End: Hold
+Algae Ready:
+	Elevator: 11.4
+	Arm: 0.07
+	End: Hold
 Algae Score:
 	Elevator: 11.4
 	Arm: 0.07

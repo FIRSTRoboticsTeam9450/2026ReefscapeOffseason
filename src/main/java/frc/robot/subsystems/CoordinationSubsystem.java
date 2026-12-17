@@ -36,10 +36,11 @@ public class CoordinationSubsystem extends SubsystemBase { // TODO: Make control
         L3_SCORE,
         L4_READY,
         L4_SCORE,
+        ALGAE_READY,
         ALGAE_SCORE,
 
         INIT,
-        ZEROING,
+        ZEROING
     }
 
     private RobotState state = RobotState.INIT;
@@ -157,6 +158,12 @@ public class CoordinationSubsystem extends SubsystemBase { // TODO: Make control
                 stateElevator = ElevatorState.L4;
                 stateArmArm = ArmArmState.CORAL_SCORE;
                 stateArmEnd = elevatorAtSetpoint && currentStateElevator != ElevatorState.HOLD && armAtSetpoint && currentStateArmArm != ArmArmState.HOLD && ArmConstants.Extras.doOuttakeL234 ? ArmEndState.OUTTAKE : ArmEndState.HOLD;
+                safetyArmSetpointSafe = true;
+                break;
+            case ALGAE_READY:
+                stateElevator = ElevatorState.ALGAE;
+                stateArmArm = ArmArmState.ALGAE_READY;
+                stateArmEnd = ArmEndState.HOLD;
                 safetyArmSetpointSafe = true;
                 break;
             case ALGAE_SCORE:
