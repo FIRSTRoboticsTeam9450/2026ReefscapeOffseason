@@ -85,7 +85,7 @@ public final class Constants {
         }
         public static final class Extras {
             public static final double posArmSafe = 0.0; // TODO
-            public static final double distSetpointCheck = 0.0; // TODO
+            public static final double distSetpointCheck = 0.05; // TODO
         }
     }
     public static final class ArmConstants {
@@ -117,7 +117,9 @@ public final class Constants {
         }
         public static final class Extras {
             public static final double posMinSafe = 0.0; // TODO
-            public static final double distSetpointCheck = 0.0; // TODO
+            public static final double distSetpointCheck = 0.05; // TODO
+
+            public static final boolean doOuttakeL234 = false;
         }
     }
 }

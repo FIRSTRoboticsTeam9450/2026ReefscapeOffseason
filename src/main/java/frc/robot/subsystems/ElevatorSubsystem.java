@@ -43,6 +43,7 @@ public class ElevatorSubsystem extends SubsystemBase {
         HOLD,
         INIT,
         ZEROING,
+        SAFE,
         MANUAL
     }
 
@@ -162,6 +163,9 @@ public class ElevatorSubsystem extends SubsystemBase {
                     state = ElevatorState.STORE;
                 }
                 break;
+            case SAFE:
+                requestPos.setPos(ElevatorConstants.Extras.posArmSafe);
+                break;
             case MANUAL:
                 requestPos.setPos(logManualPos.get());
                 break;
@@ -201,6 +205,9 @@ public class ElevatorSubsystem extends SubsystemBase {
         else return Math.abs(motorFront.getPosition().getValueAsDouble() - requestPos.getSetpoint()) <= ElevatorConstants.Extras.distSetpointCheck;
     }
 
+    public ElevatorState getState() {
+        return state;
+    }
     public void setState(ElevatorState newState) {
         state = newState;
         if (state != ElevatorState.INIT) requestInitDone = false;

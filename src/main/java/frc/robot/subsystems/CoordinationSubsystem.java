@@ -9,13 +9,14 @@ import org.littletonrobotics.junction.Logger;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import frc.robot.Constants.ArmConstants;
 import frc.robot.Constants.RobotConstants;
 import frc.robot.RobotContainer;
 import frc.robot.subsystems.ArmSubsystem.ArmArmState;
 import frc.robot.subsystems.ArmSubsystem.ArmEndState;
 import frc.robot.subsystems.ElevatorSubsystem.ElevatorState;
 
-public class CoordinationSubsystem extends SubsystemBase { // TODO: Coord sub (Also make controller triggers that set the robot state with this)
+public class CoordinationSubsystem extends SubsystemBase { // TODO: Make controller triggers that set robot state using coord sub
     public final String logName = "Coord";
 
     public enum RobotState {
@@ -51,10 +52,15 @@ public class CoordinationSubsystem extends SubsystemBase { // TODO: Coord sub (A
         applyState();
         publishLogs();
     }
-    private void applyState() { // TODO: Wait until elevator gets to posArmSafe (Constants) before moving arm below/across bumpers (different for init/zeroing states)
+    @SuppressWarnings("unused")
+    private void applyState() {
         ElevatorState stateElevator = ElevatorState.HOLD;
         ArmArmState stateArmArm = ArmArmState.HOLD;
         ArmEndState stateArmEnd = ArmEndState.HOLD;
+
+        ElevatorState currentStateElevator = RobotContainer.subElevator.getState();
+        ArmArmState currentStateArmArm = RobotContainer.subArm.getStateArm();
+        ArmEndState currentStateArmEnd = RobotContainer.subArm.getStateEnd();
         
         boolean elevatorZeroed = RobotContainer.subElevator.isZeroed();
         boolean elevatorSafe = RobotContainer.subElevator.isSafe();
@@ -62,89 +68,109 @@ public class CoordinationSubsystem extends SubsystemBase { // TODO: Coord sub (A
         boolean armSafe = RobotContainer.subArm.isSafeArm();
         boolean armAtSetpoint = RobotContainer.subArm.isAtSetpointArm();
 
+        boolean safetyArmSetpointSafe = false;
+        boolean safetyArmSetpointUnsafe = false;
+        boolean safetyArmSetpointSafeIgnoreZero = false;
+
         switch (state) {
             case STORE:
                 stateElevator = ElevatorState.STORE;
                 stateArmArm = ArmArmState.STORE;
                 stateArmEnd = ArmEndState.HOLD;
+                safetyArmSetpointSafe = true;
                 break;
             case ALGAE_STORE:
                 stateElevator = ElevatorState.ALGAE_STORE;
                 stateArmArm = ArmArmState.STORE;
                 stateArmEnd = ArmEndState.HOLD;
+                safetyArmSetpointSafe = true;
                 break;
 
             case CORAL_WAIT:
                 stateElevator = ElevatorState.CORAL_WAIT;
                 stateArmArm = ArmArmState.CORAL_WAIT;
                 stateArmEnd = ArmEndState.HOLD;
+                safetyArmSetpointUnsafe = true;
                 break;
             case CORAL_INTAKE:
                 stateElevator = ElevatorState.CORAL_INTAKE;
                 stateArmArm = ArmArmState.CORAL_INTAKE;
                 stateArmEnd = ArmEndState.INTAKE;
+                safetyArmSetpointUnsafe = true;
                 break;
             case ALGAE_WAIT:
                 stateElevator = ElevatorState.ALGAE_WAIT;
                 stateArmArm = ArmArmState.ALGAE_WAIT;
                 stateArmEnd = ArmEndState.HOLD;
+                safetyArmSetpointSafe = true; // TODO: Safety type
                 break;
             case ALGAE_INTAKE:
                 stateElevator = ElevatorState.ALGAE_INTAKE;
                 stateArmArm = ArmArmState.ALGAE_INTAKE;
                 stateArmEnd = ArmEndState.INTAKE;
+                safetyArmSetpointSafe = true; // TODO: Safety type
                 break;
                 
             case L1_READY:
                 stateElevator = ElevatorState.L1;
                 stateArmArm = ArmArmState.CORAL_READY;
                 stateArmEnd = ArmEndState.HOLD;
+                safetyArmSetpointSafe = true;
                 break;
             case L1_SCORE:
                 stateElevator = ElevatorState.L1;
                 stateArmArm = ArmArmState.CORAL_SCORE;
-                stateArmEnd = elevatorAtSetpoint && armAtSetpoint ? ArmEndState.OUTTAKE : ArmEndState.HOLD;
+                stateArmEnd = elevatorAtSetpoint && currentStateElevator != ElevatorState.HOLD && armAtSetpoint && currentStateArmArm != ArmArmState.HOLD ? ArmEndState.OUTTAKE : ArmEndState.HOLD;
+                safetyArmSetpointSafe = true;
                 break;
             case L2_READY:
                 stateElevator = ElevatorState.L2;
                 stateArmArm = ArmArmState.CORAL_READY;
                 stateArmEnd = ArmEndState.HOLD;
+                safetyArmSetpointSafe = true;
                 break;
             case L2_SCORE:
                 stateElevator = ElevatorState.L2;
                 stateArmArm = ArmArmState.CORAL_SCORE;
-                stateArmEnd = elevatorAtSetpoint && armAtSetpoint ? ArmEndState.HOLD : ArmEndState.HOLD;
+                stateArmEnd = elevatorAtSetpoint && currentStateElevator != ElevatorState.HOLD && armAtSetpoint && currentStateArmArm != ArmArmState.HOLD && ArmConstants.Extras.doOuttakeL234 ? ArmEndState.OUTTAKE : ArmEndState.HOLD;
+                safetyArmSetpointSafe = true;
                 break;
             case L3_READY:
                 stateElevator = ElevatorState.L3;
                 stateArmArm = ArmArmState.CORAL_READY;
                 stateArmEnd = ArmEndState.HOLD;
+                safetyArmSetpointSafe = true;
                 break;
             case L3_SCORE:
                 stateElevator = ElevatorState.L3;
                 stateArmArm = ArmArmState.CORAL_SCORE;
-                stateArmEnd = elevatorAtSetpoint && armAtSetpoint ? ArmEndState.HOLD : ArmEndState.HOLD;
+                stateArmEnd = elevatorAtSetpoint && currentStateElevator != ElevatorState.HOLD && armAtSetpoint && currentStateArmArm != ArmArmState.HOLD && ArmConstants.Extras.doOuttakeL234 ? ArmEndState.OUTTAKE : ArmEndState.HOLD;
+                safetyArmSetpointSafe = true;
                 break;
             case L4_READY:
                 stateElevator = ElevatorState.L4;
                 stateArmArm = ArmArmState.CORAL_READY;
                 stateArmEnd = ArmEndState.HOLD;
+                safetyArmSetpointSafe = true;
                 break;
             case L4_SCORE:
                 stateElevator = ElevatorState.L4;
                 stateArmArm = ArmArmState.CORAL_SCORE;
-                stateArmEnd = elevatorAtSetpoint && armAtSetpoint ? ArmEndState.HOLD : ArmEndState.HOLD;
+                stateArmEnd = elevatorAtSetpoint && currentStateElevator != ElevatorState.HOLD && armAtSetpoint && currentStateArmArm != ArmArmState.HOLD && ArmConstants.Extras.doOuttakeL234 ? ArmEndState.OUTTAKE : ArmEndState.HOLD;
+                safetyArmSetpointSafe = true;
                 break;
             case ALGAE_SCORE:
                 stateElevator = ElevatorState.ALGAE;
                 stateArmArm = ArmArmState.ALGAE_SCORE;
-                stateArmEnd = elevatorAtSetpoint && armAtSetpoint ? ArmEndState.OUTTAKE : ArmEndState.HOLD;
+                stateArmEnd = elevatorAtSetpoint && currentStateElevator != ElevatorState.HOLD && armAtSetpoint && currentStateArmArm != ArmArmState.HOLD ? ArmEndState.OUTTAKE : ArmEndState.HOLD;
+                safetyArmSetpointSafe = true;
                 break;
             
             case INIT:
-                stateElevator = armSafe ? ElevatorState.ZEROING : (elevatorSafe ? ElevatorState.HOLD : ElevatorState.INIT);
-                stateArmArm = elevatorSafe || armSafe ? ArmArmState.STORE : ArmArmState.HOLD;
+                stateElevator = ElevatorState.ZEROING;
+                stateArmArm = ArmArmState.STORE;
                 stateArmEnd = ArmEndState.HOLD;
+                safetyArmSetpointSafeIgnoreZero = true;
                 if (armSafe) state = RobotState.ZEROING;
                 break;
             case ZEROING:
@@ -153,6 +179,14 @@ public class CoordinationSubsystem extends SubsystemBase { // TODO: Coord sub (A
                 stateArmEnd = ArmEndState.HOLD;
                 if (elevatorZeroed) state = RobotState.STORE;
                 break;
+        }
+
+        if (safetyArmSetpointSafe || safetyArmSetpointSafeIgnoreZero) {
+            if (!armSafe) stateElevator = elevatorSafe ? ElevatorState.HOLD : (safetyArmSetpointSafeIgnoreZero ? ElevatorState.INIT : ElevatorState.SAFE);
+            if (!elevatorSafe && !armSafe) stateArmArm = ArmArmState.HOLD;
+        } else if (safetyArmSetpointUnsafe) {
+            if (armSafe || !armAtSetpoint) stateElevator = elevatorSafe ? ElevatorState.HOLD : ElevatorState.SAFE;
+            if (!elevatorSafe && armSafe) stateArmArm = ArmArmState.HOLD;
         }
 
         RobotContainer.subElevator.setState(stateElevator);

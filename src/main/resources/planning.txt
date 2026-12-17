@@ -21,7 +21,9 @@ Elevator
     L4
     Algae
     Hold
+    Init
     Zeroing
+    Safe
     Manual
 
 Arm
@@ -33,6 +35,7 @@ Arm
     Coral ready
     Coral score
     Algae score
+    Hold
     Manual
 
 End effector

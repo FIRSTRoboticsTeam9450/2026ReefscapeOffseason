@@ -206,11 +206,17 @@ public class ArmSubsystem extends SubsystemBase {
         else return Math.abs(motorArm.getPosition().getValueAsDouble() - requestPosArm.getSetpoint()) <= ArmConstants.Extras.distSetpointCheck;
     }
 
+    public ArmArmState getStateArm() {
+        return stateArm;
+    }
     public void setStateArm(ArmArmState newStateArm) {
         stateArm = newStateArm;
     }
     public Command setStateArmCmd(ArmArmState newStateArm) {
         return new InstantCommand(() -> setStateArm(newStateArm));
+    }
+    public ArmEndState getStateEnd() {
+        return stateEnd;
     }
     public void setStateEnd(ArmEndState newStateEnd) {
         stateEnd = newStateEnd;
