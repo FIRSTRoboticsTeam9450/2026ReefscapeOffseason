@@ -1,17 +1,50 @@
-Store: Press
-Algae Store: Press
-Coral Wait: Press
-    Coral Intake: Hold
-Algae Wait: Press
-    Algae Intake: Hold
-L1 Ready: Hold
-    L1 Score: Release
-L2 Ready: Hold
-    L2 Score: Release
-L3 Ready: Hold
-    L3 Score: Release
-L4 Ready: Hold
-    L4 Score: Release
-Algae Ready: Hold
-    Algae Score: Release
-Init: Press multiple
+Driver
+    LX
+        Axis: Swerve
+    LY
+        Axis: Swerve
+    RX
+        Axis: Swerve
+    Y
+        Press: Swerve
+            If: SysId controls off
+        Hold: SysId
+            If: SysId controls on
+    X
+        Hold: SysId
+            If: SysId controls on
+    Back
+        Hold: SysId
+            If: SysId controls on
+    Start
+        Hold: SysId
+            If: SysId controls on
+    LB
+        Press: Store
+    RB
+        Press: Algae Store
+    LT
+        Hold (Partial): Coral Wait
+        Hold: Coral Intake
+    RT
+        Hold (Partial): Algae Wait
+        Hold: Algae Intake
+
+Operator
+    Left
+        Hold: L1 Ready
+        Release: L1 Score
+    Up
+        Hold: L2 Ready
+        Release: L2 Score
+    X
+        Hold: L3 Ready
+        Release: L3 Score
+    Y
+        Hold: L4 Ready
+        Release: L4 Score
+    B
+        Hold: Algae Ready
+        Release: Algae Score
+    Back + Start
+        Press: Init

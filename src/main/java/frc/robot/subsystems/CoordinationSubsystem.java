@@ -16,7 +16,7 @@ import frc.robot.subsystems.ArmSubsystem.ArmArmState;
 import frc.robot.subsystems.ArmSubsystem.ArmEndState;
 import frc.robot.subsystems.ElevatorSubsystem.ElevatorState;
 
-public class CoordinationSubsystem extends SubsystemBase { // TODO: Make controller triggers that set robot state using coord sub
+public class CoordinationSubsystem extends SubsystemBase {
     public final String logName = "Coord";
 
     public enum RobotState {
@@ -121,7 +121,7 @@ public class CoordinationSubsystem extends SubsystemBase { // TODO: Make control
             case L1_SCORE:
                 stateElevator = ElevatorState.L1;
                 stateArmArm = ArmArmState.CORAL_SCORE;
-                stateArmEnd = elevatorAtSetpoint && currentStateElevator != ElevatorState.HOLD && armAtSetpoint && currentStateArmArm != ArmArmState.HOLD ? ArmEndState.OUTTAKE : ArmEndState.HOLD;
+                stateArmEnd = isElevatorAndArmAtSetpoint(false) ? ArmEndState.OUTTAKE : ArmEndState.HOLD;
                 safetyArmSetpointSafe = true;
                 break;
             case L2_READY:
@@ -133,7 +133,7 @@ public class CoordinationSubsystem extends SubsystemBase { // TODO: Make control
             case L2_SCORE:
                 stateElevator = ElevatorState.L2;
                 stateArmArm = ArmArmState.CORAL_SCORE;
-                stateArmEnd = elevatorAtSetpoint && currentStateElevator != ElevatorState.HOLD && armAtSetpoint && currentStateArmArm != ArmArmState.HOLD && ArmConstants.Extras.doOuttakeL234 ? ArmEndState.OUTTAKE : ArmEndState.HOLD;
+                stateArmEnd = isElevatorAndArmAtSetpoint(false) && ArmConstants.Extras.doOuttakeL234 ? ArmEndState.OUTTAKE : ArmEndState.HOLD;
                 safetyArmSetpointSafe = true;
                 break;
             case L3_READY:
@@ -145,7 +145,7 @@ public class CoordinationSubsystem extends SubsystemBase { // TODO: Make control
             case L3_SCORE:
                 stateElevator = ElevatorState.L3;
                 stateArmArm = ArmArmState.CORAL_SCORE;
-                stateArmEnd = elevatorAtSetpoint && currentStateElevator != ElevatorState.HOLD && armAtSetpoint && currentStateArmArm != ArmArmState.HOLD && ArmConstants.Extras.doOuttakeL234 ? ArmEndState.OUTTAKE : ArmEndState.HOLD;
+                stateArmEnd = isElevatorAndArmAtSetpoint(false) && ArmConstants.Extras.doOuttakeL234 ? ArmEndState.OUTTAKE : ArmEndState.HOLD;
                 safetyArmSetpointSafe = true;
                 break;
             case L4_READY:
@@ -157,7 +157,7 @@ public class CoordinationSubsystem extends SubsystemBase { // TODO: Make control
             case L4_SCORE:
                 stateElevator = ElevatorState.L4;
                 stateArmArm = ArmArmState.CORAL_SCORE;
-                stateArmEnd = elevatorAtSetpoint && currentStateElevator != ElevatorState.HOLD && armAtSetpoint && currentStateArmArm != ArmArmState.HOLD && ArmConstants.Extras.doOuttakeL234 ? ArmEndState.OUTTAKE : ArmEndState.HOLD;
+                stateArmEnd = isElevatorAndArmAtSetpoint(false) && ArmConstants.Extras.doOuttakeL234 ? ArmEndState.OUTTAKE : ArmEndState.HOLD;
                 safetyArmSetpointSafe = true;
                 break;
             case ALGAE_READY:
@@ -169,7 +169,7 @@ public class CoordinationSubsystem extends SubsystemBase { // TODO: Make control
             case ALGAE_SCORE:
                 stateElevator = ElevatorState.ALGAE;
                 stateArmArm = ArmArmState.ALGAE_SCORE;
-                stateArmEnd = elevatorAtSetpoint && currentStateElevator != ElevatorState.HOLD && armAtSetpoint && currentStateArmArm != ArmArmState.HOLD ? ArmEndState.OUTTAKE : ArmEndState.HOLD;
+                stateArmEnd = isElevatorAndArmAtSetpoint(false) ? ArmEndState.OUTTAKE : ArmEndState.HOLD;
                 safetyArmSetpointSafe = true;
                 break;
             
@@ -204,8 +204,24 @@ public class CoordinationSubsystem extends SubsystemBase { // TODO: Make control
         Logger.recordOutput(RobotConstants.LOG_ROOT + "/" + logName + "/State", state);
     }
 
+    /** allowHoldStates should default to false */
+    public boolean isElevatorAndArmAtSetpoint(boolean allowHoldStates) {
+        return (
+            RobotContainer.subElevator.isAtSetpoint() &&
+            RobotContainer.subArm.isAtSetpointArm()
+        ) &&
+        (allowHoldStates || (
+            RobotContainer.subElevator.getState() != ElevatorState.HOLD &&
+            RobotContainer.subArm.getStateArm() != ArmArmState.HOLD
+        ));
+    }
+
+    public RobotState getState() {
+        return state;
+    }
     public void setState(RobotState newState) {
         if (state == RobotState.INIT || state == RobotState.ZEROING) return;
+        if (newState == RobotState.ZEROING) newState = RobotState.INIT;
         state = newState;
     }
     public Command setStateCmd(RobotState newState) {
