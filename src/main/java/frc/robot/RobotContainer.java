@@ -13,7 +13,6 @@ import frc.robot.subsystems.CoordinationSubsystem;
 import frc.robot.subsystems.ElevatorSubsystem;
 import frc.robot.subsystems.CoordinationSubsystem.RobotState;
 import frc.robot.util.BezierCurve;
-import frc.robot.util.Telemetry;
 
 import static edu.wpi.first.units.Units.MetersPerSecond;
 import static edu.wpi.first.units.Units.RadiansPerSecond;
@@ -39,7 +38,7 @@ import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine.Direction;
  * periodic methods (other than the scheduler calls). Instead, the structure of the robot (including
  * subsystems, commands, and trigger mappings) should be declared here.
  */
-public class RobotContainer { // TODO: Re-generate swerve code (And modify slightly (Logs, PathPlanner, etc.)?)?
+public class RobotContainer {
     // The robot's subsystems and commands are defined here...
     public static final CommandSwerveDrivetrain subDrivetrain = TunerConstants.createDrivetrain();
     public static final ElevatorSubsystem subElevator = ElevatorSubsystem.getInstance();
